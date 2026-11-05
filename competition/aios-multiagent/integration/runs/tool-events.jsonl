@@ -1,0 +1,10 @@
+{"time": 1793873020.5904002, "kind": "test_account", "username": "aios_it_1793873020", "user_id": 1, "credentials_persisted": false}
+{"time": 1793873020.6605284, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 303}
+{"time": 1793873020.7212758, "kind": "tool_result", "action": "disk", "success": false, "error_type": "AdapterError", "error": "ThreshCore HTTP 403: {\"code\":403,\"securityCode\":\"CSRF_ORIGIN_DENIED\",\"message\":\"请求来源未通过校验，请使用官方控制台访问\"}"}
+{"time": 1793873134.1083586, "kind": "test_account", "username": "aios_it_1793873133", "user_id": 2, "credentials_persisted": false}
+{"time": 1793873134.154095, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 194}
+{"time": 1793873135.651203, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1490}
+{"time": 1793873572.9946806, "kind": "test_account", "username": "aios_it_1793873572", "user_id": 3, "credentials_persisted": false}
+{"time": 1793873573.0395195, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 232}
+{"time": 1793873574.2026007, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1154}
+{"time": 1793873574.210169, "kind": "tool_denied", "action": "delete"}

@@ -1,0 +1,758 @@
+{
+  "scope": "two independent synthetic LLM tasks through AIOS; not complete contest workflow",
+  "model": "qwen2.5:7b",
+  "kernel": "http://127.0.0.1:8001",
+  "temperature": 0,
+  "max_new_tokens": 128,
+  "workers": 2,
+  "retry_policy": "none; retain all failures",
+  "started_at": 1793873154.5780406,
+  "versions": {
+    "litellm": "1.108.0",
+    "aios-agent-sdk": "0.0.3",
+    "requests": "2.34.2"
+  },
+  "warmup": [
+    {
+      "role": "disk",
+      "success": true,
+      "elapsed_ms": 799.0463349997299,
+      "response": {
+        "role": "disk",
+        "used_percent": 93,
+        "risk": "high",
+        "evidence_ref": "fixture.disk"
+      },
+      "error": null
+    },
+    {
+      "role": "log",
+      "success": true,
+      "elapsed_ms": 1597.0183610006643,
+      "response": {
+        "role": "log",
+        "growth_mb_10m": 640,
+        "correlation": "unconfirmed",
+        "evidence_ref": "fixture.log"
+      },
+      "error": null
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": 1,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3160.9823839989986,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1533.3253139997396,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1627.5990850008384,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2019.2588339996291,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2017.7495539992378,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2016.8840650003403,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.36119263295449333
+    },
+    {
+      "pair_id": 2,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 1978.5099170003377,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1977.8428900008294,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1976.7864700006612,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3112.861422001515,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1505.3867690003244,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1607.4263079990487,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.3644079678535157
+    },
+    {
+      "pair_id": 3,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3130.1697729995794,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1516.857725000591,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1613.2725319985184,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2022.1211180014507,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2021.6864840003836,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2019.2844350003725,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.35398995433283087
+    },
+    {
+      "pair_id": 4,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2028.107853999245,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2027.4866149993613,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2025.6532309995237,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3097.1391389994096,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1499.861996000618,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1597.2335290007322,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.3451673421897138
+    },
+    {
+      "pair_id": 5,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3099.690004999502,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1513.421069999822,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1586.2297780004155,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 1977.6930600000924,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1977.0313240005635,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1975.610024001071,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.361970694872628
+    },
+    {
+      "pair_id": 6,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 1990.422815999409,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1989.9305970011483,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1988.818445999641,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3097.2555210009887,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1492.9284439986077,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1604.2688269990322,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.3573591837989095
+    },
+    {
+      "pair_id": 7,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3121.7073110001365,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1506.2502679993486,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1615.4188419986895,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2008.0037009993248,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2007.6188019993424,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2006.9388499996421,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.3567610602302116
+    },
+    {
+      "pair_id": 8,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2015.9398020005028,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2015.0234709999495,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2014.731274000951,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3155.1233110003523,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1528.0557719997887,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1626.9811660004052,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.36105831585982096
+    },
+    {
+      "pair_id": 9,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3123.128948000158,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1529.8759769993922,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1593.21402400019,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2002.1442790002766,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2000.9223550005117,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2000.0770740007283,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.3589299986213136
+    },
+    {
+      "pair_id": 10,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 1991.645422000147,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1990.9754399996018,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1989.438605000032,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 3099.243407999893,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1509.3871030003356,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1589.8088949998055,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.35737689499984715
+    }
+  ],
+  "serial": {
+    "median_ms": 3117.284366500826,
+    "p90_ms": 3155.1233110003523,
+    "success_runs": 10
+  },
+  "parallel": {
+    "median_ms": 2005.0739899998007,
+    "p90_ms": 2022.1211180014507,
+    "success_runs": 10
+  },
+  "saving": 0.35678823159450457,
+  "all_success": true,
+  "microbenchmark_20pct_passed": true,
+  "finished_at": 1793873208.2090132,
+  "p90_definition": "nearest-rank ceil(0.9*N), statistics recomputed from unchanged raw pairs"
+}

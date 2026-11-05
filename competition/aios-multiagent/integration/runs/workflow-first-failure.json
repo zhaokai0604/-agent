@@ -1,0 +1,233 @@
+{
+  "status": "failed",
+  "scope": "synthetic analysis prototype",
+  "business_dag_owner": "Python application runtime",
+  "kernel_scope": "real LLM syscalls",
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "SUCCEEDED",
+    "service": "SUCCEEDED",
+    "safety": "FAILED",
+    "disk_to_log": "SUCCEEDED",
+    "log_to_service": "SUCCEEDED",
+    "service_to_safety": "BLOCKED",
+    "summary": "BLOCKED"
+  },
+  "events": [
+    {
+      "time": 1793873297.8312688,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "capability": "capacity",
+      "dependencies": []
+    },
+    {
+      "time": 1793873297.8318105,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "capability": "logs",
+      "dependencies": []
+    },
+    {
+      "time": 1793873297.8323889,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "capability": "health",
+      "dependencies": []
+    },
+    {
+      "time": 1793873297.8329558,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "capability": "policy",
+      "dependencies": []
+    },
+    {
+      "time": 1793873305.5171332,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1793873305.5186095,
+      "event": "SUCCEEDED",
+      "task": "log"
+    },
+    {
+      "time": 1793873305.5186152,
+      "event": "FAILED",
+      "task": "safety",
+      "error": "JSONDecodeError: Extra data: line 7 column 1 (char 274)"
+    },
+    {
+      "time": 1793873305.518625,
+      "event": "START",
+      "task": "disk_to_log",
+      "agent": "log",
+      "capability": "logs",
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1793873305.5186675,
+      "event": "BLOCKED",
+      "task": "service_to_safety",
+      "dependencies": [
+        "service",
+        "safety"
+      ]
+    },
+    {
+      "time": 1793873305.5186696,
+      "event": "BLOCKED",
+      "task": "summary",
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1793873305.5198529,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1793873305.519861,
+      "event": "START",
+      "task": "log_to_service",
+      "agent": "service",
+      "capability": "health",
+      "dependencies": [
+        "log",
+        "service"
+      ]
+    },
+    {
+      "time": 1793873311.149933,
+      "event": "SUCCEEDED",
+      "task": "disk_to_log"
+    },
+    {
+      "time": 1793873311.1503987,
+      "event": "SUCCEEDED",
+      "task": "log_to_service"
+    }
+  ],
+  "messages": [
+    {
+      "message_id": "disk_to_log_question",
+      "task_id": "disk_to_log",
+      "from_role": "disk",
+      "to_role": "log",
+      "type": "question",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1793873305.518923,
+      "summary": "The disk usage is at 93%, with a hotspot identified at /demo/app.log. This indicates significant space utilization, particularly in the /demo/app.log file, which could be causing performance issues or potential data loss if the disk fills up."
+    },
+    {
+      "message_id": "log_to_service_question",
+      "task_id": "log_to_service",
+      "from_role": "log",
+      "to_role": "service",
+      "type": "question",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1793873305.5201683,
+      "summary": "During the 10-minute window from 12:00 to 12:10, there was a significant increase in log growth of 640 MB, which is unusual given the baseline is unknown."
+    },
+    {
+      "message_id": "disk_to_log_reply",
+      "reply_to": "disk_to_log_question",
+      "task_id": "disk_to_log",
+      "from_role": "log",
+      "to_role": "disk",
+      "type": "reply",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1793873311.1498144,
+      "summary": "During the 10-minute window from 12:00 to 12:10, there was a significant increase in log growth of 640 MB, which is unusual given the baseline is unknown. The disk usage is at 93%, with a hotspot identified at /demo/app.log, indicating significant space utilization, particularly in the /demo/app.log file, which could be causing performance issues or potential data loss if the disk fills up."
+    },
+    {
+      "message_id": "log_to_service_reply",
+      "reply_to": "log_to_service_question",
+      "task_id": "log_to_service",
+      "from_role": "service",
+      "to_role": "log",
+      "type": "reply",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1793873311.1503394,
+      "summary": "The demo-api service is experiencing a degraded health state since 12:08, and there was a significant increase in log growth of 640 MB during the 10-minute window from 12:00 to 12:10. However, causality is not proven due to the limited evidence provided."
+    }
+  ],
+  "results": {
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "summary": "The disk usage is at 93%, with a hotspot identified at /demo/app.log. This indicates significant space utilization, particularly in the /demo/app.log file, which could be causing performance issues or potential data loss if the disk fills up.",
+      "decision": "analysis_only",
+      "explanation": "The evidence is limited to the disk usage percentage and the specific file causing the hotspot. Without additional context or data, such as logs or system performance metrics, a definitive decision on the course of action cannot be made."
+    },
+    "log": {
+      "role": "log",
+      "evidence_refs": [
+        "E2"
+      ],
+      "summary": "During the 10-minute window from 12:00 to 12:10, there was a significant increase in log growth of 640 MB, which is unusual given the baseline is unknown.",
+      "decision": "analysis_only",
+      "explanation": "The evidence is limited to log growth, and causality cannot be proven without additional context or data."
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "summary": "The demo-api service is experiencing a degraded health state since 12:08. This indicates potential performance issues or partial functionality, but causality is not proven.",
+      "decision": "analysis_only",
+      "explanation": "The evidence provided is limited to the health state and timestamp of the service. Without additional context or logs, the exact cause of the degradation cannot be determined."
+    },
+    "disk_to_log": {
+      "role": "log",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "summary": "During the 10-minute window from 12:00 to 12:10, there was a significant increase in log growth of 640 MB, which is unusual given the baseline is unknown. The disk usage is at 93%, with a hotspot identified at /demo/app.log, indicating significant space utilization, particularly in the /demo/app.log file, which could be causing performance issues or potential data loss if the disk fills up.",
+      "decision": "analysis_only",
+      "explanation": "The evidence is limited to log growth and disk usage, and causality cannot be proven without additional context or data. The increase in log growth and high disk usage suggest potential issues, but a definitive analysis is required to determine the exact cause and appropriate actions."
+    },
+    "log_to_service": {
+      "role": "service",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "summary": "The demo-api service is experiencing a degraded health state since 12:08, and there was a significant increase in log growth of 640 MB during the 10-minute window from 12:00 to 12:10. However, causality is not proven due to the limited evidence provided.",
+      "decision": "analysis_only",
+      "explanation": "The evidence is limited to the health state of the service and the log growth during a specific time window. Without additional context or data, the exact cause of the degradation and the relationship to the log growth cannot be determined."
+    }
+  },
+  "model_calls_expected": 7,
+  "bidirectional_pairs_expected": 3
+}

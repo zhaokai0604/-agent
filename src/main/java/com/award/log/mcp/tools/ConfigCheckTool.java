@@ -24,6 +24,9 @@ import java.util.concurrent.Executors;
 @Component
 public class ConfigCheckTool extends AbstractCommandExecutor {
 
+    private static final java.util.regex.Pattern SAFE_UNIX_PATH =
+            java.util.regex.Pattern.compile("^/[A-Za-z0-9_./@:+,=-]*$");
+
     private final ObjectMapper objectMapper;
     private final MinPrivilegeExecutor minPrivilegeExecutor;
     private final OpsPathPolicy opsPathPolicy;
@@ -58,26 +61,12 @@ public class ConfigCheckTool extends AbstractCommandExecutor {
                 return McpToolResponses.error(objectMapper, opsPathPolicy.rejectReason("配置文件路径"), startTime);
             }
 
-            String lowerPath = normalizedPath.toLowerCase();
-            String command;
-            String configType;
-
-            if (lowerPath.contains("nginx")) {
-                command = "nginx -t -c " + normalizedPath;
-                configType = "nginx";
-            } else if (lowerPath.contains("sshd") || lowerPath.contains("ssh")) {
-                command = "sshd -t -f " + normalizedPath;
-                configType = "sshd";
-            } else if (lowerPath.contains("crontab")) {
-                command = "crontab -l";
-                configType = "crontab";
-            } else if (lowerPath.endsWith(".sh")) {
-                command = "sh -n " + normalizedPath;
-                configType = "shell";
-            } else {
-                command = "sh -n " + normalizedPath;
-                configType = "generic";
+            if (!isSafeConfigPathLiteral(normalizedPath)) {
+                return McpToolResponses.error(objectMapper, "配置文件路径包含不允许的字符", startTime);
             }
+            String lowerPath = normalizedPath.toLowerCase();
+            String configType = detectConfigType(lowerPath);
+            List<String> argv = buildCheckArgv(configType, normalizedPath);
 
             AbstractCommandExecutor.CommandResult result;
             if (OsRuntime.isWindows()) {
@@ -95,9 +84,8 @@ public class ConfigCheckTool extends AbstractCommandExecutor {
                 result = minPrivilegeExecutor.executeSafely(
                         List.of("powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps), 60_000L);
             } else {
-                result = minPrivilegeExecutor.executeSafely(
-                        List.of("sh", "-c", command + " 2>&1")
-                );
+                // 直接传 argv，不经 shell，路径中的元字符不会被解释
+                result = minPrivilegeExecutor.executeSafely(argv);
             }
 
             String output = result.output() != null ? result.output() : "";
@@ -127,6 +115,45 @@ public class ConfigCheckTool extends AbstractCommandExecutor {
             log.error("检查配置文件时发生异常", e);
             return McpToolResponses.error(objectMapper, "检查配置文件时发生异常: " + e.getMessage(), startTime);
         }
+    }
+
+    /** Unix 路径字面量白名单：必须是绝对路径，仅含字母数字及 _ . / @ : + , = -。 */
+    static boolean isSafeConfigPathLiteral(String path) {
+        if (path == null || path.isEmpty()) {
+            return false;
+        }
+        if (OsRuntime.isWindows()) {
+            // Windows 分支用 PowerShell -LiteralPath + 单引号转义，这里只拒绝控制字符与换行
+            for (int i = 0; i < path.length(); i++) {
+                if (Character.isISOControl(path.charAt(i))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return SAFE_UNIX_PATH.matcher(path).matches();
+    }
+
+    static String detectConfigType(String lowerPath) {
+        if (lowerPath.contains("nginx")) {
+            return "nginx";
+        }
+        if (lowerPath.contains("sshd") || lowerPath.contains("ssh")) {
+            return "sshd";
+        }
+        if (lowerPath.contains("crontab")) {
+            return "crontab";
+        }
+        return lowerPath.endsWith(".sh") ? "shell" : "generic";
+    }
+
+    static List<String> buildCheckArgv(String configType, String path) {
+        return switch (configType) {
+            case "nginx" -> List.of("nginx", "-t", "-c", path);
+            case "sshd" -> List.of("sshd", "-t", "-f", path);
+            case "crontab" -> List.of("crontab", "-l");
+            default -> List.of("sh", "-n", path);
+        };
     }
 
     private String escapeJson(String value) {

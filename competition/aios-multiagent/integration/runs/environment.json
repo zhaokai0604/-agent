@@ -1,0 +1,91 @@
+{
+  "captured_at": 1793874026.930574,
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "packages": {
+    "litellm": "1.108.0",
+    "aios-agent-sdk": "0.0.3",
+    "pydantic": "2.14.2",
+    "requests": "2.34.2"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "modified_at": "2026-11-05T16:16:22.564741+08:00",
+        "size": 4683087332,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      },
+      {
+        "name": "qwen3-coder:30b",
+        "model": "qwen3-coder:30b",
+        "modified_at": "2026-06-23T11:57:56.9398161+08:00",
+        "size": 18556700761,
+        "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3moe",
+          "families": [
+            "qwen3moe"
+          ],
+          "parameter_size": "30.5B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    ]
+  },
+  "ollama_runtime": {
+    "models": []
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti, 610.74, 16311 MiB",
+  "repository_head": "f2db74502f4d3553aff06b81eb3af70244f17133",
+  "source_state": "dirty working tree; hashes identify current integration files and backend artifact",
+  "hashes_sha256": {
+    "competition/aios-multiagent/integration/benchmark.py": "0b45b1cd390b1c436c4bdb8bd53e2e178576e92c7b5e26e5da2d838b5072e1b8",
+    "competition/aios-multiagent/integration/capture_environment.py": "308158af96808ae184e79192bcf980074efcb179d61c3d7620f8d310453df9ec",
+    "competition/aios-multiagent/integration/kernel.py": "807f9109ab41a348b714316e7122c245987d6942933bb42d392a5c118685e411",
+    "competition/aios-multiagent/integration/probe.py": "6c3099b792237aabf93f4666239788ed05573ad4d3b9ecc25667329504773c32",
+    "competition/aios-multiagent/integration/test_contracts.py": "747f38e5cc944e66899c54143bae8d1af1e4ee74497f9eb9094bece3461b3264",
+    "competition/aios-multiagent/integration/workflow.py": "2a36b9a982792b019b3e6e10fc9b4a487a5c5ff6f2dff1f617441c79515dc2c1",
+    "competition/aios-multiagent/integration/demo.sh": "90118cf451e6b50cbd1e6ea0fb21ee4d4ba7f921d0f4b7915cf031037e7318c2",
+    "competition/aios-multiagent/integration/start_kernel.sh": "1ce3eaa047a966e94a8abb49d1a6b19f99f6fced41b722cb022898509a6b1b30",
+    "competition/aios-multiagent/integration/start.ps1": "50c8dfebfb2acfb4f651f8a6d1208f132b344b830457b45302b29dd0233b487c",
+    "competition/aios-multiagent/integration/start_backend.ps1": "352e2c26a1b1d1cbed6057c7c9561294f0a9f722f2a907367298bc2f60fb0af3",
+    "competition/aios-multiagent/adapter/client.py": "70f7e3b904e4d71f1c7c2537c68ab1ab2caf57896c7aab040d2dee314b495356",
+    "target/award-log-1.0-SNAPSHOT.jar": "ea6ca834a8c755b7d87d1e3a2d495986d4ed73b05be3b163f7490685a5724e3b"
+  },
+  "topology": {
+    "backend": "http://172.23.0.1:8088/award-log",
+    "wsl_loopback_relay": "127.0.0.1:18088",
+    "integration_kernel": "127.0.0.1:8001",
+    "baseline_kernel": "127.0.0.1:8000"
+  },
+  "database": "isolated MySQL schema threshcore_aios_20261105",
+  "data_scope": "real read-only DiskTool integration; synthetic model benchmark/workflow"
+}

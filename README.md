@@ -277,7 +277,7 @@ JaCoCo 报告：`target/site/jacoco/index.html`。
 - [应用方案六组实验报告](docs/demo/应用方案六组实验报告.md)
 - [功能说明](docs/功能说明.md)
 - [部署文档](docs/deployment/部署文档.md)
-- [部署指南](部署指南.md)
+- [部署指南](docs/deployment/部署指南.md)
 - [版权与使用限制](版权声明与使用限制声明.md)
 
 ## 维护约定

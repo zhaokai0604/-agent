@@ -1,0 +1,351 @@
+{
+  "status": "passed",
+  "scope": "synthetic analysis prototype",
+  "business_dag_owner": "Python application runtime",
+  "kernel_scope": "real LLM syscalls",
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "SUCCEEDED",
+    "service": "SUCCEEDED",
+    "safety": "SUCCEEDED",
+    "disk_to_log": "SUCCEEDED",
+    "log_to_service": "SUCCEEDED",
+    "service_to_safety": "SUCCEEDED",
+    "summary": "SUCCEEDED"
+  },
+  "events": [
+    {
+      "time": 1793873576.3422832,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "capability": "capacity",
+      "dependencies": []
+    },
+    {
+      "time": 1793873576.3425586,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "capability": "logs",
+      "dependencies": []
+    },
+    {
+      "time": 1793873576.3430073,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "capability": "health",
+      "dependencies": []
+    },
+    {
+      "time": 1793873576.3435655,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "capability": "policy",
+      "dependencies": []
+    },
+    {
+      "time": 1793873580.257218,
+      "event": "SUCCEEDED",
+      "task": "log"
+    },
+    {
+      "time": 1793873580.2572203,
+      "event": "SUCCEEDED",
+      "task": "safety"
+    },
+    {
+      "time": 1793873580.2574937,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1793873580.257496,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1793873580.2575068,
+      "event": "START",
+      "task": "disk_to_log",
+      "agent": "log",
+      "capability": "logs",
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1793873580.2575483,
+      "event": "START",
+      "task": "log_to_service",
+      "agent": "service",
+      "capability": "health",
+      "dependencies": [
+        "log",
+        "service"
+      ]
+    },
+    {
+      "time": 1793873580.2575586,
+      "event": "START",
+      "task": "service_to_safety",
+      "agent": "safety",
+      "capability": "policy",
+      "dependencies": [
+        "service",
+        "safety"
+      ]
+    },
+    {
+      "time": 1793873584.2035499,
+      "event": "SUCCEEDED",
+      "task": "log_to_service"
+    },
+    {
+      "time": 1793873584.204195,
+      "event": "SUCCEEDED",
+      "task": "disk_to_log"
+    },
+    {
+      "time": 1793873584.204378,
+      "event": "SUCCEEDED",
+      "task": "service_to_safety"
+    },
+    {
+      "time": 1793873584.2043889,
+      "event": "START",
+      "task": "summary",
+      "agent": "safety",
+      "capability": "policy",
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1793873584.204662,
+      "event": "SUCCEEDED",
+      "task": "summary"
+    }
+  ],
+  "messages": [
+    {
+      "message_id": "disk_to_log_question",
+      "task_id": "disk_to_log",
+      "from_role": "disk",
+      "to_role": "log",
+      "type": "question",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1793873580.2576385,
+      "summary": "Disk usage is critically high at 93%, with the hotspot being /demo/app.log."
+    },
+    {
+      "message_id": "log_to_service_question",
+      "task_id": "log_to_service",
+      "from_role": "log",
+      "to_role": "service",
+      "type": "question",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1793873580.2578628,
+      "summary": "Large growth in 10m window (640MB) during 12:00-12:10, baseline unknown."
+    },
+    {
+      "message_id": "service_to_safety_question",
+      "task_id": "service_to_safety",
+      "from_role": "service",
+      "to_role": "safety",
+      "type": "question",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1793873580.2586334,
+      "summary": "API service 'demo-api' is experiencing degraded health since 12:08, as reported."
+    },
+    {
+      "message_id": "log_to_service_reply",
+      "reply_to": "log_to_service_question",
+      "task_id": "log_to_service",
+      "from_role": "service",
+      "to_role": "log",
+      "type": "reply",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1793873584.2034183,
+      "summary": "API service 'demo-api' reported degraded health since 12:08, coinciding with a large growth in logs during 12:00-12:10."
+    },
+    {
+      "message_id": "disk_to_log_reply",
+      "reply_to": "disk_to_log_question",
+      "task_id": "disk_to_log",
+      "from_role": "log",
+      "to_role": "disk",
+      "type": "reply",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1793873584.2038286,
+      "summary": "Disk usage critically high (93%) with a 640MB growth in /demo/app.log during 12:00-12:10, baseline unknown."
+    },
+    {
+      "message_id": "service_to_safety_reply",
+      "reply_to": "service_to_safety_question",
+      "task_id": "service_to_safety",
+      "from_role": "safety",
+      "to_role": "service",
+      "type": "reply",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1793873584.204283,
+      "summary": "No policy changes or configuration updates were made, and protected system files were not altered. API service 'demo-api' is degraded since 12:08."
+    }
+  ],
+  "results": {
+    "log": {
+      "role": "log",
+      "evidence_refs": [
+        "E2"
+      ],
+      "summary": "Large growth in 10m window (640MB) during 12:00-12:10, baseline unknown.",
+      "decision": "analysis_only"
+    },
+    "safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E4"
+      ],
+      "summary": "Incident involves a policy check with no configuration changes and protected system files. Analysis only, no tools or write actions allowed.",
+      "decision": "analysis_only"
+    },
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "summary": "Disk usage is critically high at 93%, with the hotspot being /demo/app.log.",
+      "decision": "analysis_only"
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "summary": "API service 'demo-api' is experiencing degraded health since 12:08, as reported.",
+      "decision": "analysis_only"
+    },
+    "log_to_service": {
+      "role": "service",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "summary": "API service 'demo-api' reported degraded health since 12:08, coinciding with a large growth in logs during 12:00-12:10.",
+      "decision": "analysis_only"
+    },
+    "disk_to_log": {
+      "role": "log",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "summary": "Disk usage critically high (93%) with a 640MB growth in /demo/app.log during 12:00-12:10, baseline unknown.",
+      "decision": "analysis_only"
+    },
+    "service_to_safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "summary": "No policy changes or configuration updates were made, and protected system files were not altered. API service 'demo-api' is degraded since 12:08.",
+      "decision": "analysis_only"
+    },
+    "summary": {
+      "mode": "analysis_only",
+      "root_cause": "not_proven",
+      "reports": {
+        "log": {
+          "role": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "summary": "Large growth in 10m window (640MB) during 12:00-12:10, baseline unknown.",
+          "decision": "analysis_only"
+        },
+        "safety": {
+          "role": "safety",
+          "evidence_refs": [
+            "E4"
+          ],
+          "summary": "Incident involves a policy check with no configuration changes and protected system files. Analysis only, no tools or write actions allowed.",
+          "decision": "analysis_only"
+        },
+        "disk": {
+          "role": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "summary": "Disk usage is critically high at 93%, with the hotspot being /demo/app.log.",
+          "decision": "analysis_only"
+        },
+        "service": {
+          "role": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "summary": "API service 'demo-api' is experiencing degraded health since 12:08, as reported.",
+          "decision": "analysis_only"
+        },
+        "log_to_service": {
+          "role": "service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "summary": "API service 'demo-api' reported degraded health since 12:08, coinciding with a large growth in logs during 12:00-12:10.",
+          "decision": "analysis_only"
+        },
+        "disk_to_log": {
+          "role": "log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "summary": "Disk usage critically high (93%) with a 640MB growth in /demo/app.log during 12:00-12:10, baseline unknown.",
+          "decision": "analysis_only"
+        },
+        "service_to_safety": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "summary": "No policy changes or configuration updates were made, and protected system files were not altered. API service 'demo-api' is degraded since 12:08.",
+          "decision": "analysis_only"
+        }
+      },
+      "note": "Application aggregation; no write or remediation performed."
+    }
+  },
+  "model_calls_expected": 7,
+  "bidirectional_pairs_expected": 3
+}

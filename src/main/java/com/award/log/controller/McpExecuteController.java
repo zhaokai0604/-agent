@@ -8,6 +8,7 @@ import com.award.log.mcp.WriteToolResultSupport;
 import com.award.log.security.HttpAuditSubject;
 import com.award.log.security.McpInvocationSecurityGate.GateDecision;
 import com.award.log.security.effect.SessionRiskBudgetService;
+import com.award.log.security.effect.ToolOperationPolicy;
 import com.award.log.security.effect.ToolEffectResolver;
 import com.award.log.service.mcp.McpAuditService;
 import com.award.log.service.mcp.McpExecutionService;
@@ -84,6 +85,73 @@ public class McpExecuteController {
                 ? opsExecutionPipeline.preview(toolName, parameters, userMessage, requester)
                 : opsExecutionPipeline.executeDirect(toolName, parameters, userMessage, requester);
         return decoratePipelineResult(result, toolName);
+    }
+
+    /**
+     * 创建写操作审批提案。该入口始终先做 dry-run 预览，再创建绑定预览的确认凭证；
+     * 它本身绝不调用 executeDirect，也不会执行真实写操作。
+     */
+    @PostMapping("/propose")
+    public Map<String, Object> proposeTool(@RequestBody Map<String, Object> request) {
+        if (request == null) {
+            return errorResponse("请求体不能为空");
+        }
+
+        String toolName = stringField(request, "toolName");
+        Map<String, Object> parameters = extractParameters(request);
+        String userMessage = stringField(request, "userMessage");
+        String sessionId = stringField(request, "sessionId");
+        if (!ToolOperationPolicy.isWriteOperation(toolName, parameters)) {
+            return errorResponse("审批提案只接受写操作；只读操作请使用 /api/mcp/execute");
+        }
+
+        String requester = currentRequester();
+        OpsExecutionPipeline.PipelineResult preview = opsExecutionPipeline.preview(
+                toolName, parameters, userMessage, requester);
+        if (!Boolean.TRUE.equals(preview.body().get("success"))) {
+            return decoratePipelineResult(preview, toolName);
+        }
+
+        OpsExecutionPipeline.PipelineResult proposal = opsExecutionPipeline.propose(
+                toolName, parameters, userMessage, requester, preview.dryRunPreviewJson(), sessionId);
+        if (!Boolean.TRUE.equals(proposal.body().get("needConfirm"))) {
+            return decoratePipelineResult(proposal, toolName);
+        }
+
+        Map<String, Object> proposalBody = proposal.body();
+        String confirmationId = stringField(proposalBody, "confirmationId");
+        String capabilityToken = stringField(proposalBody, "capabilityToken");
+        String confirmToken = stringField(proposalBody, "confirmToken");
+        String previewHash = stringField(proposalBody, "dryRunPreviewHash");
+        if (confirmationId.isBlank() || capabilityToken.isBlank() || confirmToken.isBlank()
+                || previewHash.isBlank() || !(proposalBody.get("expiresAtMs") instanceof Number)) {
+            return errorResponse("审批凭证未完整签发，拒绝返回提案");
+        }
+        Map<String, Object> ticket = new LinkedHashMap<>();
+        ticket.put("confirmationId", confirmationId);
+        ticket.put("capabilityToken", capabilityToken);
+        ticket.put("confirmToken", confirmToken);
+        ticket.put("dryRunPreviewHash", previewHash);
+        ticket.put("expiresAtMs", proposalBody.get("expiresAtMs"));
+        if (!sessionId.isBlank()) {
+            ticket.put("sessionId", sessionId);
+        }
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", true);
+        body.put("needConfirm", true);
+        body.put("phase", "approval");
+        body.put("toolName", toolName);
+        body.put("preview", preview.body());
+        body.put("approvalTicket", ticket);
+        body.put("remediationContract", proposalBody.get("remediationContract"));
+        body.put("expectedEffect", proposalBody.get("expectedEffect"));
+        body.put("approval", proposalBody.get("approval"));
+        body.put("recover", proposalBody.get("recover"));
+        if (proposalBody.containsKey("irreversibleWarning")) {
+            body.put("irreversibleWarning", proposalBody.get("irreversibleWarning"));
+        }
+        return decorateEnvelope(body, toolName, proposal.traceId(), 202);
     }
 
     /** 确认写：核销 pending 与能力凭证后强制实写参数，并再次过安全门。 */

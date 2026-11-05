@@ -1,0 +1,979 @@
+{
+  "started_at": 1793873020.3273435,
+  "kernel": "http://127.0.0.1:8001",
+  "checks": [
+    {
+      "action": "catalog",
+      "elapsed_ms": 338,
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "catalog",
+        "data": [
+          {
+            "name": "DiskInsightTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "CleanTempTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ConfigCheckTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ConfigDriftTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ContainerOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "restart": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "inspect": "READ_ONLY",
+              "stop": "WRITE_REQUESTED",
+              "list": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "docker"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "CronJobTool",
+            "status": "online",
+            "operationPermissions": {
+              "system": "READ_ONLY",
+              "default": "READ_ONLY",
+              "user": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "schtasks"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskAnalyzeTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "df": "READ_ONLY",
+              "analyze": "READ_ONLY",
+              "hotspots": "READ_ONLY",
+              "default": "READ_ONLY",
+              "clean-temp": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DockerTool",
+            "status": "online",
+            "operationPermissions": {
+              "restart": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "inspect": "READ_ONLY",
+              "stop": "WRITE_REQUESTED",
+              "list": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "docker"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "FirewallTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "netsh"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "K8sTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogAnalysisTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogCleanupTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "cleanup": "WRITE_REQUESTED",
+              "analyze": "READ_ONLY",
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "NetworkTool",
+            "status": "online",
+            "operationPermissions": {
+              "ping": "READ_ONLY",
+              "default": "READ_ONLY",
+              "traceroute": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "OpsAnalysisSkillTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "OsInsightTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "ss": "READ_ONLY",
+              "journal": "READ_ONLY",
+              "lsof": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "powershell"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "PortHealthTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "PrivilegeTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ProcessOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "list": "READ_ONLY",
+              "default": "READ_ONLY",
+              "kill": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ProcessTool",
+            "status": "online",
+            "operationPermissions": {
+              "list": "READ_ONLY",
+              "default": "READ_ONLY",
+              "kill": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "RecycleBinTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ServiceOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "status": "READ_ONLY",
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED",
+              "failed": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "powershell",
+                "getService"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ServiceRestartTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "powershell",
+                "getService"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SslCertTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemLoadTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemdTool",
+            "status": "online",
+            "operationPermissions": {
+              "status": "READ_ONLY",
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED",
+              "failed": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "powershell",
+                "getService"
+              ],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "AutonomousOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "windows",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": true,
+                "linux": false,
+                "powershell": true,
+                "systemctl": false,
+                "journalctl": false,
+                "docker": true,
+                "schtasks": true,
+                "netsh": true,
+                "getService": true
+              },
+              "implementation": "Windows 原生接口 / PowerShell",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "disk",
+      "elapsed_ms": 58,
+      "success": false,
+      "result": {
+        "ok": false,
+        "error_type": "AdapterError",
+        "error": "ThreshCore HTTP 403: {\"code\":403,\"securityCode\":\"CSRF_ORIGIN_DENIED\",\"message\":\"请求来源未通过校验，请使用官方控制台访问\"}"
+      }
+    }
+  ],
+  "write_tool_denied": true,
+  "status": "failed",
+  "finished_at": 1793873020.7254972
+}
