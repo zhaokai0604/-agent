@@ -1,0 +1,199 @@
+{
+  "status": "failed",
+  "started_at": 1793895622.1146493,
+  "finished_at": 1793895622.161815,
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "514be0d9d7bd2b482e85dc9e5fdd6f06a4b31da477b68a451c61fc57e3afa3ab",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "write_enabled": false
+  },
+  "workers": 4,
+  "scope": "live Linux read-only evidence collaboration",
+  "business_dag_owner": "Python application",
+  "model_route": "AIOS LLM syscalls",
+  "tool_route": "Cerebrum -> AIOS tool syscall -> Adapter -> Linux ThreshCore",
+  "states": {
+    "disk": "FAILED",
+    "log": "FAILED",
+    "service": "FAILED",
+    "safety": "FAILED",
+    "disk_to_log": "BLOCKED",
+    "log_to_service": "BLOCKED",
+    "service_to_safety": "BLOCKED",
+    "summary": "BLOCKED"
+  },
+  "events": [
+    {
+      "time": 1793895622.1148462,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent": "disk",
+          "running": 0
+        }
+      ],
+      "selected": "disk",
+      "reason": "declared capability match; least running tasks; name tie-break"
+    },
+    {
+      "time": 1793895622.1148477,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "capability": "capacity",
+      "dependencies": []
+    },
+    {
+      "time": 1793895622.1160626,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent": "log",
+          "running": 0
+        }
+      ],
+      "selected": "log",
+      "reason": "declared capability match; least running tasks; name tie-break"
+    },
+    {
+      "time": 1793895622.1160643,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "capability": "logs",
+      "dependencies": []
+    },
+    {
+      "time": 1793895622.1170902,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent": "service",
+          "running": 0
+        }
+      ],
+      "selected": "service",
+      "reason": "declared capability match; least running tasks; name tie-break"
+    },
+    {
+      "time": 1793895622.1170921,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "capability": "health",
+      "dependencies": []
+    },
+    {
+      "time": 1793895622.1185126,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent": "safety",
+          "running": 0
+        }
+      ],
+      "selected": "safety",
+      "reason": "declared capability match; least running tasks; name tie-break"
+    },
+    {
+      "time": 1793895622.118514,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "capability": "policy",
+      "dependencies": []
+    },
+    {
+      "time": 1793895622.1426232,
+      "event": "FAILED",
+      "task": "log",
+      "error": "ValueError: missing successful live tool provenance"
+    },
+    {
+      "time": 1793895622.1426306,
+      "event": "BLOCKED",
+      "task": "disk_to_log",
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1793895622.1426318,
+      "event": "BLOCKED",
+      "task": "log_to_service",
+      "dependencies": [
+        "log",
+        "service"
+      ]
+    },
+    {
+      "time": 1793895622.142634,
+      "event": "BLOCKED",
+      "task": "summary",
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1793895622.149208,
+      "event": "FAILED",
+      "task": "disk",
+      "error": "ValueError: missing successful live tool provenance"
+    },
+    {
+      "time": 1793895622.1548412,
+      "event": "FAILED",
+      "task": "service",
+      "error": "ValueError: missing successful live tool provenance"
+    },
+    {
+      "time": 1793895622.1548488,
+      "event": "BLOCKED",
+      "task": "service_to_safety",
+      "dependencies": [
+        "service",
+        "safety"
+      ]
+    },
+    {
+      "time": 1793895622.1615841,
+      "event": "FAILED",
+      "task": "safety",
+      "error": "ValueError: missing successful live tool provenance"
+    }
+  ],
+  "evidence": {},
+  "messages": [],
+  "results": {},
+  "model_calls_expected_on_success": 7,
+  "bidirectional_pairs_expected": 3
+}

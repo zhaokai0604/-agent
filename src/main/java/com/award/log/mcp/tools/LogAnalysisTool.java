@@ -92,6 +92,17 @@ public class LogAnalysisTool extends AbstractCommandExecutor {
             @ToolParam(description = "仅保留约最近 N 小时内能解析到时间的行（可选，与关键词可同时使用）", required = false) Integer sinceHours,
             @ToolParam(description = "仅保留包含任一关键词子串的行（忽略大小写；多个关键词用竖线 | 分隔表示 OR）", required = false) String keywordContains
     ) throws JsonProcessingException {
+        return analyzeInternal(logPath, lines, sinceHours, keywordContains, true);
+    }
+
+    /** Uncached observation for external orchestrators; never invokes AiDiagnosisService. */
+    public String collectEvidence(String logPath, Integer lines, Integer sinceHours, String keywordContains)
+            throws JsonProcessingException {
+        return analyzeInternal(logPath, lines, sinceHours, keywordContains, false);
+    }
+
+    private String analyzeInternal(String logPath, Integer lines, Integer sinceHours, String keywordContains,
+                                   boolean includeDiagnosis) throws JsonProcessingException {
         long startTime = System.currentTimeMillis();
         String targetPath = logPath != null && !logPath.isBlank() ? logPath.trim()
                 : (OsRuntime.isWindows() ? "C:\\Windows\\setupact.log" : "/var/log/syslog");
@@ -136,7 +147,8 @@ public class LogAnalysisTool extends AbstractCommandExecutor {
             List<EnhancedLogParseResultEntity> anomalies = filterAnomalies(parsedLogs);
             
             // 生成AI诊断
-            String diagnosis = generateAiDiagnosis(parsedLogs, anomalies);
+            String diagnosis = includeDiagnosis ? generateAiDiagnosis(parsedLogs, anomalies)
+                    : "未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因";
             String recommendation = generateFixRecommendation(anomalies);
             
             // 提取模板信息
@@ -169,6 +181,14 @@ public class LogAnalysisTool extends AbstractCommandExecutor {
             payload.put("lineTimeStats", lineTimeStats);
             payload.put("severityHistogram", severityHistogram);
             payload.put("rootCause", diagnosis);
+            payload.put("diagnosisMode", includeDiagnosis ? "LEGACY_INTERNAL" : "EVIDENCE_ONLY");
+            payload.put("modelInvocationAllowed", includeDiagnosis);
+            payload.put("sourceEvidence", Map.of(
+                    "observedAt", java.time.Instant.now().toString(),
+                    "sampleSha256", java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                            .digest(String.join("\n", logEntries).getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                    "sampleLines", logEntries.size(), "readCap", readCap,
+                    "sourceKind", "LOCAL_LOG_FILE", "platform", OsRuntime.isWindows() ? "windows" : "linux"));
             payload.put("recommendation", recommendation);
             payload.put("integrationStatus", "INTEGRATED");
             String data = objectMapper.writeValueAsString(payload);

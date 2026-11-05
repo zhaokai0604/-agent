@@ -1,0 +1,32 @@
+{
+  "started_at": 1793895621.4659219,
+  "kernel": "http://127.0.0.1:8002",
+  "sentinel": "local 127.0.0.1:19090; all requests return 503; bodies are discarded",
+  "events": [],
+  "log_evidence_probe_exit": 1,
+  "log_evidence_probe_output": "Traceback (most recent call last):\n  File \"/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_evidence_probe.py\", line 15, in <module>\n    data = raw[\"data\"][\"businessData\"]\nKeyError: 'data'\n",
+  "boundary_calls": 0,
+  "workflow_exit": 2,
+  "workflow_output": "{\"status\": \"failed\", \"states\": {\"disk\": \"FAILED\", \"log\": \"FAILED\", \"service\": \"FAILED\", \"safety\": \"FAILED\", \"disk_to_log\": \"BLOCKED\", \"log_to_service\": \"BLOCKED\", \"service_to_safety\": \"BLOCKED\", \"summary\": \"BLOCKED\"}, \"duration_seconds\": 0.047165632247924805, \"record\": \"/mnt/d/\\u8f6f\\u4ef6\\u676f\\u5386\\u53f2\\u4ee3\\u7801/53011976\\u6e90\\u7801/ThreshCore\\u4ee3\\u7801/competition/aios-multiagent/integration/runs/live-workflow-20261106-002022-1c85dc.json\"}\n",
+  "workflow_record": "/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/runs/live-workflow-20261106-002022-1c85dc.json",
+  "workflow": {
+    "status": "failed",
+    "states": {
+      "disk": "FAILED",
+      "log": "FAILED",
+      "service": "FAILED",
+      "safety": "FAILED",
+      "disk_to_log": "BLOCKED",
+      "log_to_service": "BLOCKED",
+      "service_to_safety": "BLOCKED",
+      "summary": "BLOCKED"
+    },
+    "evidence_ids": [],
+    "messages": 0,
+    "model_calls_expected": 7,
+    "duration_seconds": 0.047165632247924805
+  },
+  "backend_ai_calls_total": 0,
+  "status": "failed",
+  "finished_at": 1793895622.185847
+}

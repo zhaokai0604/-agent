@@ -348,6 +348,7 @@ public class McpToolCatalog {
 
     private static List<String> operationsFor(String toolName) {
         return switch (toolName) {
+            case "LogAnalysisTool" -> List.of("analyze", "evidence");
             case "DiskOpsTool" -> List.of("df", "hotspots", "analyze", "clean-temp");
             case "LogOpsTool" -> List.of("analyze", "cleanup");
             case "ServiceOpsTool", "SystemdTool" -> List.of("failed", "status", "restart");

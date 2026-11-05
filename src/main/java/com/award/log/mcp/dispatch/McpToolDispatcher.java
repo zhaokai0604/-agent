@@ -214,6 +214,9 @@ public class McpToolDispatcher {
         Integer lines = getInteger(parameters, "lines");
         Integer sinceHours = getInteger(parameters, "sinceHours");
         String keywordContains = getString(parameters, "keywordContains");
+        if ("evidence".equalsIgnoreCase(getString(parameters, "operation"))) {
+            return logAnalysisTool.collectEvidence(logPath, lines, sinceHours, keywordContains);
+        }
         if ((sinceHours != null && sinceHours > 0)
                 || (keywordContains != null && !keywordContains.isBlank())) {
             return logAnalysisTool.analyzeLogs(logPath, lines, sinceHours, keywordContains);

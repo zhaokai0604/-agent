@@ -55,6 +55,16 @@ class McpToolDispatcherCoverageTest {
 
     private McpToolDispatcher dispatcher;
 
+    @Test
+    void evidenceOperationCannotEnterLegacyModelDiagnosis() throws Exception {
+        when(logAnalysisTool.collectEvidence("/tmp/demo.log", 20, null, null)).thenReturn("{\"success\":true}");
+        assertTrue(dispatcher.dispatch("LogAnalysisTool", Map.of(
+                "operation", "evidence", "logPath", "/tmp/demo.log", "lines", 20)).success());
+        verify(logAnalysisTool).collectEvidence("/tmp/demo.log", 20, null, null);
+        verify(logAnalysisTool, never()).analyzeLogs(any(), any());
+        verify(logAnalysisTool, never()).analyzeLogs(any(), any(), any(), any());
+    }
+
     @BeforeEach
     void setUp() throws JsonProcessingException {
         dispatcher = new McpToolDispatcher(

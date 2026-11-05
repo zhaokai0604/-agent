@@ -1,0 +1,189 @@
+{
+  "captured_at": 1793896948.0024784,
+  "system": "Linux WIN-5QU60A7JFD8 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux",
+  "java_version": "openjdk version \"17.0.20.1\" 2026-08-18",
+  "mariadb_version": "mariadb  Ver 15.1 Distrib 10.6.23-MariaDB, for debian-linux-gnu (x86_64) using  EditLine wrapper",
+  "instances": [
+    {
+      "name": "g1fresh_a",
+      "port": 8091,
+      "schema": "threshcore_g1fresh_a",
+      "initial_table_count": 0,
+      "database_preexisted": false,
+      "database_collation": "utf8mb4_unicode_ci",
+      "provisioned_at": 1793887462.2153053,
+      "flyway_migrations": [
+        {
+          "version": "1",
+          "description": "Structural baseline",
+          "success": true
+        },
+        {
+          "version": "2",
+          "description": "Durable log tasks",
+          "success": true
+        },
+        {
+          "version": "3",
+          "description": "Versioned module schema",
+          "success": true
+        },
+        {
+          "version": "4",
+          "description": "Persistent skill releases",
+          "success": true
+        },
+        {
+          "version": "5",
+          "description": "Tracked log diagnosis",
+          "success": true
+        },
+        {
+          "version": "6",
+          "description": "Durable agent teams",
+          "success": true
+        },
+        {
+          "version": "7",
+          "description": "Upload idempotency",
+          "success": true
+        },
+        {
+          "version": "8",
+          "description": "Align log task id collation",
+          "success": true
+        }
+      ],
+      "task_id_collations": {
+        "log_task_runtime": "utf8mb4_general_ci",
+        "log_analysis_task": "utf8mb4_general_ci"
+      },
+      "task_runtime_join_count": 0,
+      "native_jar_sha256": "ac2249bb46476c8baf9464f493538e941ba90a8cf95ae5472bf18c8abaaa902a",
+      "source_jar_sha256": "ac2249bb46476c8baf9464f493538e941ba90a8cf95ae5472bf18c8abaaa902a",
+      "all_eight_migrations_succeeded": true,
+      "collations_aligned": true
+    },
+    {
+      "name": "g1fresh_b",
+      "port": 8092,
+      "schema": "threshcore_g1fresh_b",
+      "initial_table_count": 0,
+      "database_preexisted": false,
+      "database_collation": "utf8mb4_bin",
+      "provisioned_at": 1793887464.4418647,
+      "flyway_migrations": [
+        {
+          "version": "1",
+          "description": "Structural baseline",
+          "success": true
+        },
+        {
+          "version": "2",
+          "description": "Durable log tasks",
+          "success": true
+        },
+        {
+          "version": "3",
+          "description": "Versioned module schema",
+          "success": true
+        },
+        {
+          "version": "4",
+          "description": "Persistent skill releases",
+          "success": true
+        },
+        {
+          "version": "5",
+          "description": "Tracked log diagnosis",
+          "success": true
+        },
+        {
+          "version": "6",
+          "description": "Durable agent teams",
+          "success": true
+        },
+        {
+          "version": "7",
+          "description": "Upload idempotency",
+          "success": true
+        },
+        {
+          "version": "8",
+          "description": "Align log task id collation",
+          "success": true
+        }
+      ],
+      "task_id_collations": {
+        "log_task_runtime": "utf8mb4_general_ci",
+        "log_analysis_task": "utf8mb4_general_ci"
+      },
+      "task_runtime_join_count": 0,
+      "native_jar_sha256": "ac2249bb46476c8baf9464f493538e941ba90a8cf95ae5472bf18c8abaaa902a",
+      "source_jar_sha256": "ac2249bb46476c8baf9464f493538e941ba90a8cf95ae5472bf18c8abaaa902a",
+      "all_eight_migrations_succeeded": true,
+      "collations_aligned": true
+    },
+    {
+      "name": "g1fresh_c",
+      "port": 8093,
+      "schema": "threshcore_g1fresh_c",
+      "initial_table_count": 0,
+      "database_preexisted": false,
+      "database_collation": "utf8mb4_bin",
+      "provisioned_at": 1793888887.101303,
+      "flyway_migrations": [
+        {
+          "version": "1",
+          "description": "Structural baseline",
+          "success": true
+        },
+        {
+          "version": "2",
+          "description": "Durable log tasks",
+          "success": true
+        },
+        {
+          "version": "3",
+          "description": "Versioned module schema",
+          "success": true
+        },
+        {
+          "version": "4",
+          "description": "Persistent skill releases",
+          "success": true
+        },
+        {
+          "version": "5",
+          "description": "Tracked log diagnosis",
+          "success": true
+        },
+        {
+          "version": "6",
+          "description": "Durable agent teams",
+          "success": true
+        },
+        {
+          "version": "7",
+          "description": "Upload idempotency",
+          "success": true
+        },
+        {
+          "version": "8",
+          "description": "Align log task id collation",
+          "success": true
+        }
+      ],
+      "task_id_collations": {
+        "log_task_runtime": "utf8mb4_general_ci",
+        "log_analysis_task": "utf8mb4_general_ci"
+      },
+      "task_runtime_join_count": 0,
+      "native_jar_sha256": "ac2249bb46476c8baf9464f493538e941ba90a8cf95ae5472bf18c8abaaa902a",
+      "source_jar_sha256": "ac2249bb46476c8baf9464f493538e941ba90a8cf95ae5472bf18c8abaaa902a",
+      "all_eight_migrations_succeeded": true,
+      "collations_aligned": true
+    }
+  ],
+  "scope": "three isolated WSL MariaDB schemas; no production schema inspection"
+}

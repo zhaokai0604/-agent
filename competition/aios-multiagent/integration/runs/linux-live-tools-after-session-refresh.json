@@ -1,0 +1,1926 @@
+{
+  "started_at": 1793896830.6079533,
+  "client_os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "backend": "http://127.0.0.1:8091/award-log",
+  "kernel": "http://127.0.0.1:8002",
+  "checks": [
+    {
+      "action": "catalog",
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "catalog",
+        "data": [
+          {
+            "name": "DiskInsightTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "CleanTempTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ConfigCheckTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ConfigDriftTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ContainerOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "restart": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "inspect": "READ_ONLY",
+              "stop": "WRITE_REQUESTED",
+              "list": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "docker"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "CronJobTool",
+            "status": "online",
+            "operationPermissions": {
+              "system": "READ_ONLY",
+              "default": "READ_ONLY",
+              "user": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskAnalyzeTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "df": "READ_ONLY",
+              "analyze": "READ_ONLY",
+              "hotspots": "READ_ONLY",
+              "default": "READ_ONLY",
+              "clean-temp": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DockerTool",
+            "status": "online",
+            "operationPermissions": {
+              "restart": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "inspect": "READ_ONLY",
+              "stop": "WRITE_REQUESTED",
+              "list": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "docker"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "FirewallTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "K8sTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogAnalysisTool",
+            "status": "online",
+            "operationPermissions": {
+              "evidence": "READ_ONLY",
+              "analyze": "READ_ONLY",
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogCleanupTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "cleanup": "WRITE_REQUESTED",
+              "analyze": "READ_ONLY",
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "NetworkTool",
+            "status": "online",
+            "operationPermissions": {
+              "ping": "READ_ONLY",
+              "default": "READ_ONLY",
+              "traceroute": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "OpsAnalysisSkillTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "OsInsightTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "ss": "READ_ONLY",
+              "journal": "READ_ONLY",
+              "lsof": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "PortHealthTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "PrivilegeTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ProcessOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "list": "READ_ONLY",
+              "default": "READ_ONLY",
+              "kill": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ProcessTool",
+            "status": "online",
+            "operationPermissions": {
+              "list": "READ_ONLY",
+              "default": "READ_ONLY",
+              "kill": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "RecycleBinTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ServiceOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED",
+              "failed": "READ_ONLY",
+              "status": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ServiceRestartTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SslCertTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemLoadTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemdTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED",
+              "failed": "READ_ONLY",
+              "status": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "AutonomousOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          }
+        ],
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "7c97bbbea73a20344d3e9e47981d8c420a137bbde0fd9f9ced338a3e39777d82",
+          "observed_at": 1793896832.3801107,
+          "source": "live ThreshCore HTTP response"
+        }
+      }
+    },
+    {
+      "action": "disk",
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "disk",
+        "data": {
+          "traceId": "525a6414-61aa-4d6f-9f7d-fd94902ebb4d",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"268G\\\",\\\"available\\\":\\\"33G\\\",\\\"usePercent\\\":\\\"90%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"941G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"96K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"544K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"}]\",\"durationMs\":8,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "4",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "4",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 103,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": [
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "4.0K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wsl"
+            },
+            {
+              "filesystem": "drivers",
+              "size": "301G",
+              "used": "268G",
+              "available": "33G",
+              "usePercent": "90%",
+              "mountedOn": "/usr/lib/wsl/drivers"
+            },
+            {
+              "filesystem": "/dev/sdd",
+              "size": "1007G",
+              "used": "15G",
+              "available": "941G",
+              "usePercent": "2%",
+              "mountedOn": "/"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "96K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/wsl/lib"
+            },
+            {
+              "filesystem": "rootfs",
+              "size": "7.6G",
+              "used": "2.7M",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/init"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "544K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/lock"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/shm"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/versions.txt"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/doc"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/qemu"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/1000"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/0"
+            }
+          ],
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "DiskTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "4",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"268G\\\",\\\"available\\\":\\\"33G\\\",\\\"usePercent\\\":\\\"90%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"941G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"96K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"544K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"}]\",\"durationMs\":8,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "HOST",
+            "targetId": "local",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "3083723c354bc24d7619a035938ab44ac86a9d683e37c10943b0ef2e049def19",
+          "toolName": "DiskTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "当前应用运行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "7c97bbbea73a20344d3e9e47981d8c420a137bbde0fd9f9ced338a3e39777d82",
+          "observed_at": 1793896834.2663524,
+          "source": "live ThreshCore HTTP response"
+        }
+      }
+    },
+    {
+      "action": "log",
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "log",
+        "data": {
+          "traceId": "18d92ca3-96ea-438a-b48a-188c0a98bd38",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"{\\\"logPath\\\":\\\"/home/dministrator/threshcore-g1fresh_a/logs/backend.log\\\",\\\"filters\\\":{\\\"keywordContains\\\":\\\"none\\\",\\\"sinceHours\\\":\\\"none\\\"},\\\"status\\\":\\\"HEALTHY\\\",\\\"linesAnalyzed\\\":40,\\\"errorCount\\\":0,\\\"novelTemplateCountThisRun\\\":25,\\\"drainTemplateSignal\\\":{\\\"novelTemplateKindsLastHour\\\":25,\\\"distinctTemplatesTracked\\\":25},\\\"distinctTemplateIds\\\":25,\\\"templateSummary\\\":[{\\\"templateId\\\":\\\"TMP-1\\\",\\\"lineCount\\\":4,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:06.559 [ops-deferred-4] DEBUG com.award.log.service.impl.RuleRegistryServiceImpl - 获取规则列表，当前规则数量: 2\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-2\\\",\\\"lineCount\\\":4,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.152 [realtime-analyzer-mem-check] INFO com.award.log.analyzer.RealTimeLogAnalyzer - 内存使用率低 (0.09), 缓冲区大小调整为: 300\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-7\\\",\\\"lineCount\\\":4,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.098 [http-nio-127.0.***.***-8091-exec-9] INFO com.award.log.config.AiAuditFilter - AI_AUDIT userId=4 role=0 authMode=SES…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-4\\\",\\\"lineCount\\\":3,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:30.626 [http-nio-127.0.***.***-8091-exec-4] INFO com.award.log.config.AiAuditFilter - AI_AUDIT userId=null role=null authMo…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-11\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: AIOS competition r…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-12\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 训练意图模型预测: HIGH conf=0.959\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-13\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 训练模型判 HIGH 但规则为 LOW，保持 LOW（conf…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-14\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 风险评估完成，指令: AIOS competition rea…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-3\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:24.517 [http-nio-127.0.***.***-8091-exec-1] INFO org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/award-log] -…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-5\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:30.687 [http-nio-127.0.***.***-8091-exec-5] INFO com.award.log.controller.SysUserController - 用户登录: aios_it_fc904b7299a09da…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-6\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:30.746 [http-nio-127.0.***.***-8091-exec-5] INFO com.award.log.service.impl.SysUserServiceImpl - 用户登录成功: aios_it_fc904b7299…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-8\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.155 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: 执行 DiskTool\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-9\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.156 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 训练意图模型预测: LOW conf=0.953\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-10\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.160 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 风险评估完成，指令: 执行 DiskTool, 风险等级: LO…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-15\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.173 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.mcp.tools.DiskTool - 开始执行磁盘使用率检查\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-16\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: Filesystem Size Used Avail Use…\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-17\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: C:\\\\\\\\ 301G 268G 33G 90% /mnt/c\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-18\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: D:\\\\\\\\ 537G 252G 285G 47% /mnt/d\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-19\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: E:\\\\\\\\ 537G 71G 466G 14% /mnt/e\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-20\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: F:\\\\\\\\ 536G 405G 131G 76% /mnt/f\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-21\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.181 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.mcp.tools.DiskTool - 磁盘使用率检查完成，共获取 15 个分区信息，耗时: 8ms\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-22\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.189 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.service.mcp.McpExecutionService - 工具 DiskTool 执行成功，耗时: 103ms\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-23\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: 执行 LogAnalysisTool…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-24\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 命中正常运维/确认/工具指令形态，意图定为 LOW\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-25\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.175 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.mcp.tools.LogAnalysisTool - 开始分析日志文件，路径: /home/dministrator…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"}],\\\"anomalySamples\\\":[],\\\"lineTimeStats\\\":{\\\"linesWithParsedTime\\\":40,\\\"linesTotal\\\":40,\\\"unparsedTimeRatio\\\":0.0,\\\"minEpochMs\\\":1793896776000,\\\"maxEpochMs\\\":1793896836000},\\\"severityHistogram\\\":{\\\"DEBUG_LEVEL\\\":9,\\\"INFO_LEVEL\\\":31},\\\"rootCause\\\":\\\"未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因\\\",\\\"diagnosisMode\\\":\\\"EVIDENCE_ONLY\\\",\\\"modelInvocationAllowed\\\":false,\\\"sourceEvidence\\\":{\\\"platform\\\":\\\"linux\\\",\\\"sampleLines\\\":40,\\\"sourceKind\\\":\\\"LOCAL_LOG_FILE\\\",\\\"observedAt\\\":\\\"2026-11-05T16:40:36.227655115Z\\\",\\\"sampleSha256\\\":\\\"05a16404caf4745599e6970bfae94d944857ce826a86160c518c6e48f26ade95\\\",\\\"readCap\\\":40},\\\"recommendation\\\":\\\"系统运行正常，无需特殊处理\\\",\\\"integrationStatus\\\":\\\"INTEGRATED\\\"}\",\"durationMs\":56,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "4",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "4",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 129,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": {
+            "logPath": "/home/dministrator/threshcore-g1fresh_a/logs/backend.log",
+            "filters": {
+              "keywordContains": "none",
+              "sinceHours": "none"
+            },
+            "status": "HEALTHY",
+            "linesAnalyzed": 40,
+            "errorCount": 0,
+            "novelTemplateCountThisRun": 25,
+            "drainTemplateSignal": {
+              "novelTemplateKindsLastHour": 25,
+              "distinctTemplatesTracked": 25
+            },
+            "distinctTemplateIds": 25,
+            "templateSummary": [
+              {
+                "templateId": "TMP-1",
+                "lineCount": 4,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:06.559 [ops-deferred-4] DEBUG com.award.log.service.impl.RuleRegistryServiceImpl - 获取规则列表，当前规则数量: 2",
+                "dominantSeverity": "DEBUG_LEVEL"
+              },
+              {
+                "templateId": "TMP-2",
+                "lineCount": 4,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.152 [realtime-analyzer-mem-check] INFO com.award.log.analyzer.RealTimeLogAnalyzer - 内存使用率低 (0.09), 缓冲区大小调整为: 300",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-7",
+                "lineCount": 4,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.098 [http-nio-127.0.***.***-8091-exec-9] INFO com.award.log.config.AiAuditFilter - AI_AUDIT userId=4 role=0 authMode=SES…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-4",
+                "lineCount": 3,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:30.626 [http-nio-127.0.***.***-8091-exec-4] INFO com.award.log.config.AiAuditFilter - AI_AUDIT userId=null role=null authMo…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-11",
+                "lineCount": 2,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: AIOS competition r…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-12",
+                "lineCount": 2,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 训练意图模型预测: HIGH conf=0.959",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-13",
+                "lineCount": 2,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 训练模型判 HIGH 但规则为 LOW，保持 LOW（conf…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-14",
+                "lineCount": 2,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 风险评估完成，指令: AIOS competition rea…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-3",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:24.517 [http-nio-127.0.***.***-8091-exec-1] INFO org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/award-log] -…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-5",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:30.687 [http-nio-127.0.***.***-8091-exec-5] INFO com.award.log.controller.SysUserController - 用户登录: aios_it_fc904b7299a09da…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-6",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:30.746 [http-nio-127.0.***.***-8091-exec-5] INFO com.award.log.service.impl.SysUserServiceImpl - 用户登录成功: aios_it_fc904b7299…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-8",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.155 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: 执行 DiskTool",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-9",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.156 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 训练意图模型预测: LOW conf=0.953",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-10",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.160 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 风险评估完成，指令: 执行 DiskTool, 风险等级: LO…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-15",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.173 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.mcp.tools.DiskTool - 开始执行磁盘使用率检查",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-16",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: Filesystem Size Used Avail Use…",
+                "dominantSeverity": "DEBUG_LEVEL"
+              },
+              {
+                "templateId": "TMP-17",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: C:\\ 301G 268G 33G 90% /mnt/c",
+                "dominantSeverity": "DEBUG_LEVEL"
+              },
+              {
+                "templateId": "TMP-18",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: D:\\ 537G 252G 285G 47% /mnt/d",
+                "dominantSeverity": "DEBUG_LEVEL"
+              },
+              {
+                "templateId": "TMP-19",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: E:\\ 537G 71G 466G 14% /mnt/e",
+                "dominantSeverity": "DEBUG_LEVEL"
+              },
+              {
+                "templateId": "TMP-20",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: F:\\ 536G 405G 131G 76% /mnt/f",
+                "dominantSeverity": "DEBUG_LEVEL"
+              },
+              {
+                "templateId": "TMP-21",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.181 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.mcp.tools.DiskTool - 磁盘使用率检查完成，共获取 15 个分区信息，耗时: 8ms",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-22",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:34.189 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.service.mcp.McpExecutionService - 工具 DiskTool 执行成功，耗时: 103ms",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-23",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: 执行 LogAnalysisTool…",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-24",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 命中正常运维/确认/工具指令形态，意图定为 LOW",
+                "dominantSeverity": "INFO_LEVEL"
+              },
+              {
+                "templateId": "TMP-25",
+                "lineCount": 1,
+                "anomalyLineCount": 0,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-06 00:40:36.175 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.mcp.tools.LogAnalysisTool - 开始分析日志文件，路径: /home/dministrator…",
+                "dominantSeverity": "INFO_LEVEL"
+              }
+            ],
+            "anomalySamples": [],
+            "lineTimeStats": {
+              "linesWithParsedTime": 40,
+              "linesTotal": 40,
+              "unparsedTimeRatio": 0.0,
+              "minEpochMs": 1793896776000,
+              "maxEpochMs": 1793896836000
+            },
+            "severityHistogram": {
+              "DEBUG_LEVEL": 9,
+              "INFO_LEVEL": 31
+            },
+            "rootCause": "未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因",
+            "diagnosisMode": "EVIDENCE_ONLY",
+            "modelInvocationAllowed": false,
+            "sourceEvidence": {
+              "platform": "linux",
+              "sampleLines": 40,
+              "sourceKind": "LOCAL_LOG_FILE",
+              "observedAt": "2026-11-05T16:40:36.227655115Z",
+              "sampleSha256": "05a16404caf4745599e6970bfae94d944857ce826a86160c518c6e48f26ade95",
+              "readCap": 40
+            },
+            "recommendation": "系统运行正常，无需特殊处理",
+            "integrationStatus": "INTEGRATED"
+          },
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "LogAnalysisTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "4",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"{\\\"logPath\\\":\\\"/home/dministrator/threshcore-g1fresh_a/logs/backend.log\\\",\\\"filters\\\":{\\\"keywordContains\\\":\\\"none\\\",\\\"sinceHours\\\":\\\"none\\\"},\\\"status\\\":\\\"HEALTHY\\\",\\\"linesAnalyzed\\\":40,\\\"errorCount\\\":0,\\\"novelTemplateCountThisRun\\\":25,\\\"drainTemplateSignal\\\":{\\\"novelTemplateKindsLastHour\\\":25,\\\"distinctTemplatesTracked\\\":25},\\\"distinctTemplateIds\\\":25,\\\"templateSummary\\\":[{\\\"templateId\\\":\\\"TMP-1\\\",\\\"lineCount\\\":4,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:06.559 [ops-deferred-4] DEBUG com.award.log.service.impl.RuleRegistryServiceImpl - 获取规则列表，当前规则数量: 2\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-2\\\",\\\"lineCount\\\":4,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.152 [realtime-analyzer-mem-check] INFO com.award.log.analyzer.RealTimeLogAnalyzer - 内存使用率低 (0.09), 缓冲区大小调整为: 300\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-7\\\",\\\"lineCount\\\":4,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.098 [http-nio-127.0.***.***-8091-exec-9] INFO com.award.log.config.AiAuditFilter - AI_AUDIT userId=4 role=0 authMode=SES…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-4\\\",\\\"lineCount\\\":3,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:30.626 [http-nio-127.0.***.***-8091-exec-4] INFO com.award.log.config.AiAuditFilter - AI_AUDIT userId=null role=null authMo…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-11\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: AIOS competition r…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-12\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 训练意图模型预测: HIGH conf=0.959\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-13\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 训练模型判 HIGH 但规则为 LOW，保持 LOW（conf…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-14\\\",\\\"lineCount\\\":2,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.174 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 风险评估完成，指令: AIOS competition rea…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-3\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:24.517 [http-nio-127.0.***.***-8091-exec-1] INFO org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/award-log] -…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-5\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:30.687 [http-nio-127.0.***.***-8091-exec-5] INFO com.award.log.controller.SysUserController - 用户登录: aios_it_fc904b7299a09da…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-6\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:30.746 [http-nio-127.0.***.***-8091-exec-5] INFO com.award.log.service.impl.SysUserServiceImpl - 用户登录成功: aios_it_fc904b7299…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-8\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.155 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: 执行 DiskTool\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-9\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.156 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 训练意图模型预测: LOW conf=0.953\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-10\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.160 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.security.IntentRiskFilter - 风险评估完成，指令: 执行 DiskTool, 风险等级: LO…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-15\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.173 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.mcp.tools.DiskTool - 开始执行磁盘使用率检查\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-16\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: Filesystem Size Used Avail Use…\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-17\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: C:\\\\\\\\ 301G 268G 33G 90% /mnt/c\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-18\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: D:\\\\\\\\ 537G 252G 285G 47% /mnt/d\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-19\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: E:\\\\\\\\ 537G 71G 466G 14% /mnt/e\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-20\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.180 [http-nio-127.0.***.***-8091-exec-8] DEBUG com.award.log.mcp.tools.DiskTool - 无法解析的行: F:\\\\\\\\ 536G 405G 131G 76% /mnt/f\\\",\\\"dominantSeverity\\\":\\\"DEBUG_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-21\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.181 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.mcp.tools.DiskTool - 磁盘使用率检查完成，共获取 15 个分区信息，耗时: 8ms\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-22\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:34.189 [http-nio-127.0.***.***-8091-exec-8] INFO com.award.log.service.mcp.McpExecutionService - 工具 DiskTool 执行成功，耗时: 103ms\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-23\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 开始风险评估，用户指令: 执行 LogAnalysisTool…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-24\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.173 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.security.IntentRiskFilter - 命中正常运维/确认/工具指令形态，意图定为 LOW\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-25\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":0,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-06 00:40:36.175 [http-nio-127.0.***.***-8091-exec-10] INFO com.award.log.mcp.tools.LogAnalysisTool - 开始分析日志文件，路径: /home/dministrator…\\\",\\\"dominantSeverity\\\":\\\"INFO_LEVEL\\\"}],\\\"anomalySamples\\\":[],\\\"lineTimeStats\\\":{\\\"linesWithParsedTime\\\":40,\\\"linesTotal\\\":40,\\\"unparsedTimeRatio\\\":0.0,\\\"minEpochMs\\\":1793896776000,\\\"maxEpochMs\\\":1793896836000},\\\"severityHistogram\\\":{\\\"DEBUG_LEVEL\\\":9,\\\"INFO_LEVEL\\\":31},\\\"rootCause\\\":\\\"未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因\\\",\\\"diagnosisMode\\\":\\\"EVIDENCE_ONLY\\\",\\\"modelInvocationAllowed\\\":false,\\\"sourceEvidence\\\":{\\\"platform\\\":\\\"linux\\\",\\\"sampleLines\\\":40,\\\"sourceKind\\\":\\\"LOCAL_LOG_FILE\\\",\\\"observedAt\\\":\\\"2026-11-05T16:40:36.227655115Z\\\",\\\"sampleSha256\\\":\\\"05a16404caf4745599e6970bfae94d944857ce826a86160c518c6e48f26ade95\\\",\\\"readCap\\\":40},\\\"recommendation\\\":\\\"系统运行正常，无需特殊处理\\\",\\\"integrationStatus\\\":\\\"INTEGRATED\\\"}\",\"durationMs\":56,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "PATH",
+            "targetId": "/home/dministrator/threshcore-g1fresh_a/logs/backend.log",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "e64c4dac689bdcfa1c5e53c2942f3658c82476057ff977881af3f03741650061",
+          "toolName": "LogAnalysisTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "当前应用运行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "7c97bbbea73a20344d3e9e47981d8c420a137bbde0fd9f9ced338a3e39777d82",
+          "observed_at": 1793896836.3008132,
+          "source": "live ThreshCore HTTP response"
+        }
+      }
+    },
+    {
+      "action": "service",
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "service",
+        "data": {
+          "traceId": "a1a67c4c-cf6b-427c-9adc-e32e6e28a851",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"{\\\"tool\\\":\\\"systemd-failed\\\",\\\"command\\\":\\\"systemctl --failed --no-pager --no-legend\\\",\\\"success\\\":true,\\\"durationMs\\\":5,\\\"output\\\":\\\"\\\"}\",\"durationMs\":5,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "4",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "4",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 62,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": {
+            "tool": "systemd-failed",
+            "command": "systemctl --failed --no-pager --no-legend",
+            "success": true,
+            "durationMs": 5,
+            "output": ""
+          },
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "SystemdTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "4",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"{\\\"tool\\\":\\\"systemd-failed\\\",\\\"command\\\":\\\"systemctl --failed --no-pager --no-legend\\\",\\\"success\\\":true,\\\"durationMs\\\":5,\\\"output\\\":\\\"\\\"}\",\"durationMs\":5,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "SERVICE",
+            "targetId": "local",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "863ca77ad4547bba508e493427441cd9063da53e1f4292975c43af5eb19dc3ce",
+          "toolName": "SystemdTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [
+              "systemctl"
+            ],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "管理员或受控执行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "7c97bbbea73a20344d3e9e47981d8c420a137bbde0fd9f9ced338a3e39777d82",
+          "observed_at": 1793896838.1294816,
+          "source": "live ThreshCore HTTP response"
+        }
+      }
+    }
+  ],
+  "acceptance": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "platform": {
+        "osName": "Linux",
+        "osVersion": "6.6.87.2-microsoft-standard-WSL2",
+        "distributionId": "ubuntu",
+        "distributionName": "Ubuntu 22.04.5 LTS",
+        "distributionVersion": "22.04",
+        "osRelease": {
+          "DISTRIB_DESCRIPTION": "Ubuntu 22.04.5 LTS",
+          "VERSION_ID": "22.04",
+          "SUPPORT_URL": "https://help.ubuntu.com/",
+          "VERSION_CODENAME": "jammy",
+          "ID_LIKE": "debian",
+          "ID": "ubuntu",
+          "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+          "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+          "DISTRIB_ID": "Ubuntu",
+          "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+          "DISTRIB_CODENAME": "jammy",
+          "UBUNTU_CODENAME": "jammy",
+          "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+          "HOME_URL": "https://www.ubuntu.com/",
+          "DISTRIB_RELEASE": "22.04",
+          "NAME": "Ubuntu"
+        },
+        "osArch": "amd64",
+        "windows": false,
+        "unixLike": true,
+        "kylin": false,
+        "loongArch": false,
+        "deliveryTarget": "Kylin-V11-LoongArch64",
+        "deliveryTargetMatch": false,
+        "javaVersion": "17.0.20.1",
+        "javaVendor": "Ubuntu"
+      },
+      "acceptance": {
+        "expectedArch": "loongarch64",
+        "archMatch": false,
+        "kylinDetected": false,
+        "loongArchDetected": false,
+        "deliveryTargetMatch": false
+      }
+    }
+  },
+  "platform_support": {
+    "DiskTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "当前应用运行账号",
+      "reason": ""
+    },
+    "LogAnalysisTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "当前应用运行账号",
+      "reason": ""
+    },
+    "LogOpsTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "管理员或受控执行账号",
+      "reason": ""
+    },
+    "ServiceOpsTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [
+        "systemctl"
+      ],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "管理员或受控执行账号",
+      "reason": ""
+    },
+    "SystemdTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [
+        "systemctl"
+      ],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "管理员或受控执行账号",
+      "reason": ""
+    }
+  },
+  "status": "passed",
+  "finished_at": 1793896838.1312828
+}

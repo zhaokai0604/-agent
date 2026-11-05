@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "kernel": "http://127.0.0.1:8002",
+  "created_at": 1793897019.9640355,
+  "observations": [
+    {
+      "action": "log_anomaly",
+      "status": "SUCCESS",
+      "success": true,
+      "mode": "EVIDENCE_ONLY",
+      "model_invocation_allowed": false,
+      "error_count": 1,
+      "source_evidence": {
+        "platform": "linux",
+        "sampleLines": 1,
+        "sourceKind": "LOCAL_LOG_FILE",
+        "observedAt": "2026-11-05T16:43:37.989443026Z",
+        "sampleSha256": "b3783735185698e0d507175bcd7921a66c014d80e9a124223f23f1eef96323fc",
+        "readCap": 40
+      },
+      "sample": [
+        {
+          "templateId": "TMP-26",
+          "anomalyScore": 0.0,
+          "reasons": [
+            "罕见严重异常：模板出现频次低但严重程度高"
+          ],
+          "line": "2026-11-05 21:00:00 demo ERROR disk full request failed",
+          "severity": "ERROR_LEVEL",
+          "logTime": "2026-11-05 21:00:00"
+        }
+      ]
+    },
+    {
+      "action": "log_healthy",
+      "status": "SUCCESS",
+      "success": true,
+      "mode": "EVIDENCE_ONLY",
+      "model_invocation_allowed": false,
+      "error_count": 0,
+      "source_evidence": {
+        "platform": "linux",
+        "sampleLines": 1,
+        "sourceKind": "LOCAL_LOG_FILE",
+        "observedAt": "2026-11-05T16:43:39.903692536Z",
+        "sampleSha256": "4173fe07551cef77947e8e53538660e0a128726c786045444cc3d276a494041e",
+        "readCap": 40
+      },
+      "sample": []
+    }
+  ],
+  "interpretation": "Both a known anomaly and a healthy sample were parsed; diagnosis text is explicitly deferred to AIOS.",
+  "boundary": "Live outbound-call counter is recorded by linux_scenario.py; unit tests verify AiDiagnosisService is untouched."
+}

@@ -27,11 +27,15 @@ CODE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 RUNS = HERE / "runs"
 RUNS.mkdir(exist_ok=True)
 sys.path.insert(0, str(HERE.parent))
-from adapter.client import AdapterConfig, ThreshCoreClient
+from adapter.client import AdapterConfig, AdapterError, ThreshCoreClient
 
 GATEWAY = next(line.split()[2] for line in subprocess.check_output(
     ["ip", "route"], text=True).splitlines() if line.startswith("default "))
 BASE = os.environ.get("THRESHCORE_INTEGRATION_BASE", "http://127.0.0.1:18088/award-log")
+LINUX_MODE = os.environ.get("THRESHCORE_LINUX_MODE") == "1" or BASE == "http://127.0.0.1:8088/award-log"
+LOG_PATH = os.environ.get("THRESHCORE_LOG_PATH", "/tmp/threshcore-g0/fixtures/logs/demo.log")
+FIXTURES = Path(os.environ.get("THRESHCORE_FIXTURE_ROOT", "/tmp/threshcore-g0/fixtures"))
+LINUX_ACTIONS = {"log", "service", "policy", "log_anomaly", "log_healthy"}
 
 
 class Relay(socketserver.BaseRequestHandler):
@@ -60,6 +64,8 @@ if BASE == "http://127.0.0.1:18088/award-log":
 _session = requests.Session()
 _session.headers.update({"X-Requested-With": "XMLHttpRequest"})
 _client = None
+_test_user = None
+_last_login = 0.0
 _lock = threading.Lock()
 
 
@@ -69,25 +75,61 @@ def event(**fields):
 
 
 def client():
-    global _client
+    global _client, _test_user, _last_login
+    if _client is not None and time.monotonic() - _last_login > 15 * 60:
+        _client = None
+        _session.cookies.clear()
+        event(kind="auth_refresh", reason="proactive local test-session renewal")
     if _client is None:
-        username = "aios_it_" + str(int(time.time()))
-        password = secrets.token_urlsafe(24)
-        user = {"username": username, "password": password,
-                "email": username + "@integration.invalid"}
-        registered = _session.post(BASE + "/admin/user/register", json=user, timeout=15)
-        registered.raise_for_status()
-        if registered.json().get("code") != 200:
-            raise RuntimeError("isolated test account registration rejected")
-        logged_in = _session.post(BASE + "/admin/user/login", json=user, timeout=15)
+        if _test_user is None:
+            username = "aios_it_" + secrets.token_hex(8)
+            password = secrets.token_urlsafe(24)
+            _test_user = {"username": username, "password": password,
+                          "email": username + "@integration.invalid"}
+            registered = _session.post(BASE + "/admin/user/register", json=_test_user, timeout=15)
+            registered.raise_for_status()
+            if registered.json().get("code") != 200:
+                _test_user = None
+                raise RuntimeError("isolated test account registration rejected")
+            event(kind="test_account", username=username,
+                  user_id=registered.json().get("data"), credentials_persisted=False)
+        logged_in = _session.post(BASE + "/admin/user/login", json=_test_user, timeout=15)
         logged_in.raise_for_status()
-        if logged_in.json().get("code") != 200:
-            raise RuntimeError("isolated test account login rejected")
+        if logged_in.json().get("code") != 200 or not _session.cookies:
+            raise RuntimeError("isolated test account login/session rejected")
         cookie = "; ".join(f"{k}={v}" for k, v in _session.cookies.items())
         _client = ThreshCoreClient(AdapterConfig(BASE, session_cookie=cookie))
-        event(kind="test_account", username=username,
-              user_id=registered.json().get("data"), credentials_persisted=False)
+        _last_login = time.monotonic()
     return _client
+
+
+def perform_read(c, action, allowed):
+    if action == "catalog":
+        return [{k: item.get(k) for k in ("name", "status", "operationPermissions", "platformSupport")}
+                for item in c.list_tools()]
+    if action == "disk":
+        return c.invoke_read("DiskTool", {}, user_message="AIOS first read-only integration")
+    if action in {"log", "log_anomaly", "log_healthy"}:
+        path = LOG_PATH if action == "log" else str(FIXTURES/"logs"/(
+            "anomaly.log" if action == "log_anomaly" else "healthy.log"))
+        result = c.invoke_read("LogAnalysisTool", {
+            "operation": "evidence", "logPath": path, "lines": 40}, operation="evidence")
+        business = result.get("businessData", {})
+        if business.get("diagnosisMode") != "EVIDENCE_ONLY" or business.get("modelInvocationAllowed") is not False:
+            raise RuntimeError("Backend lacks the required evidence-only log contract")
+        return result
+    if action == "policy":
+        descriptors = c.list_tools()
+        acceptance = _session.get(BASE + "/api/platform/acceptance", timeout=10)
+        acceptance.raise_for_status()
+        platform = acceptance.json().get("data", {}).get("platform", {})
+        if platform.get("osName") != "Linux":
+            raise RuntimeError("Linux policy observation requires a Linux backend")
+        return {"platform": platform, "integration_write_enabled": False,
+            "integration_actions": sorted(allowed), "policy_scope": "integration allowlist and public tool contract; not administrator path policy",
+            "tools": [{k: d.get(k) for k in ["name", "status", "operationPermissions", "platformSupport"]}
+                      for d in descriptors if d["name"] in {"DiskTool", "LogAnalysisTool", "SystemdTool"}]}
+    return c.invoke_read("SystemdTool", {"operation": "failed"}, operation="failed")
 
 
 class ThreshCoreReadOnly:
@@ -95,28 +137,31 @@ class ThreshCoreReadOnly:
         with _lock:
             action = params.get("action")
             allowed = {"catalog", "disk"}
-            if BASE == "http://127.0.0.1:8088/award-log":
-                allowed |= {"log", "service"}
+            if LINUX_MODE:
+                allowed |= LINUX_ACTIONS
             if set(params) != {"action"} or action not in allowed:
                 event(kind="tool_denied", action=str(action)[:80])
                 return json.dumps({"ok": False, "error": "READ_ONLY_ALLOWLIST_DENIED"})
             started = time.perf_counter()
             try:
-                c = client()
-                if action == "catalog":
-                    result = [{k: item.get(k) for k in (
-                        "name", "status", "operationPermissions", "platformSupport")}
-                        for item in c.list_tools()]
-                elif action == "disk":
-                    result = c.invoke_read("DiskTool", {}, user_message="AIOS first read-only integration")
-                elif action == "log":
-                    result = c.invoke_read("LogAnalysisTool", {
-                        "logPath": "/tmp/threshcore-g0/fixtures/logs/demo.log", "lines": 20})
-                else:
-                    result = c.invoke_read("SystemdTool", {"operation": "failed"}, operation="failed")
+                for attempt in range(2):
+                    try:
+                        result = perform_read(client(), action, allowed)
+                        break
+                    except Exception as exc:
+                        if attempt != 0 or not (isinstance(exc, AdapterError)
+                                and "HTTP 401:" in str(exc)):
+                            raise
+                        global _client
+                        _client = None
+                        _session.cookies.clear()
+                        event(kind="auth_refresh", reason="backend rejected the expired read-only session")
+                        client()  # Re-login to the same in-memory test user, then retry this read once.
                 elapsed = round((time.perf_counter() - started) * 1000)
                 event(kind="tool_result", action=action, success=True, elapsed_ms=elapsed)
-                return json.dumps({"ok": True, "action": action, "data": result}, ensure_ascii=False)
+                return json.dumps({"ok": True, "action": action, "data": result,
+                    "provenance": {"backend": BASE, "kernel_sha256": CODE_SHA256,
+                                   "observed_at": time.time(), "source": "live ThreshCore HTTP response"}}, ensure_ascii=False)
             except Exception as exc:
                 # Adapter errors omit request headers and credentials.
                 event(kind="tool_result", action=action, success=False,
@@ -146,10 +191,10 @@ app.router.routes[:] = [route for route in app.router.routes
 
 @app.get("/integration/status")
 async def integration_status():
-    return {"integration": "threshcore-readonly-v1", "kernel": "AIOS",
+    return {"integration": "threshcore-readonly-v2-evidence", "kernel": "AIOS",
             "code_sha256": CODE_SHA256,
             "tools": ["threshcore/read_only"], "actions": ["catalog", "disk"] + (
-                ["log", "service"] if BASE == "http://127.0.0.1:8088/award-log" else []),
+                sorted(LINUX_ACTIONS) if LINUX_MODE else []),
             "backend": BASE, "write_enabled": False}
 
 

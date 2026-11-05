@@ -43,7 +43,7 @@ class MySqlMigrationIT {
             var beforeUpgrade=new JdbcTemplate(ds);
             beforeUpgrade.execute("ALTER TABLE alarm_rule MODIFY COLUMN rule_type VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT 'KEYWORD' COMMENT 'canary'");
             var f=Flyway.configure().dataSource(ds).locations("classpath:db/migration").cleanDisabled(true).load();
-            assertEquals(4,f.migrate().migrationsExecuted); assertEquals(0,f.migrate().migrationsExecuted); f.validate();
+            assertEquals(6,f.migrate().migrationsExecuted); assertEquals(0,f.migrate().migrationsExecuted); f.validate();
             var jdbc=new JdbcTemplate(ds);
             var column=jdbc.queryForMap("SELECT CHARACTER_MAXIMUM_LENGTH,COLLATION_NAME,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_COMMENT FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='alarm_rule' AND column_name='rule_type'");
             assertEquals(32L,((Number)column.get("CHARACTER_MAXIMUM_LENGTH")).longValue());
@@ -113,7 +113,7 @@ class MySqlMigrationIT {
             oldJdbc.update("INSERT INTO log_analysis_task VALUES('old','COMPLETED')");
             assertThrows(FlywayException.class,()->Flyway.configure().dataSource(oldDs).load().migrate());
             var adopted=Flyway.configure().dataSource(oldDs).baselineOnMigrate(true).baselineVersion("0").load();
-            assertEquals(6,adopted.migrate().migrationsExecuted);
+            assertEquals(7,adopted.migrate().migrationsExecuted);
             assertEquals("COMPLETED",oldJdbc.queryForObject("SELECT status FROM log_analysis_task WHERE task_id='old'",String.class));
             oldJdbc.update("INSERT INTO alarm_rule(name,rule_type,rule_expression,severity,push_channels,enabled) VALUES('private','KEYWORD','private','ERROR','BOTH',1)");
             adopted.migrate(); assertEquals(1,oldJdbc.queryForObject("SELECT COUNT(*) FROM alarm_rule WHERE name='private'",Integer.class));

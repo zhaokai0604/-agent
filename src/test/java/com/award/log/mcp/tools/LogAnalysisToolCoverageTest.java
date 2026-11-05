@@ -32,6 +32,28 @@ import static org.mockito.Mockito.when;
 
 class LogAnalysisToolCoverageTest {
 
+    @Test
+    void anomalyEvidenceNeverCallsModelAndIsNotServedFromCache(@TempDir Path tempDir) throws Exception {
+        Path log = tempDir.resolve("evidence.log");
+        Files.writeString(log, "2026-11-05 21:00:00 app ERROR disk full\n");
+        AiDiagnosisService diagnosis = mock(AiDiagnosisService.class);
+        LogAnalysisTool tool = toolForRoot(tempDir, diagnosis);
+        JsonNode first = mapper().readTree(tool.collectEvidence(log.toString(), 20, null, null));
+        assertTrue(first.path("success").asBoolean());
+        JsonNode data = mapper().readTree(first.path("data").asText());
+        assertEquals("EVIDENCE_ONLY", data.path("diagnosisMode").asText());
+        assertFalse(data.path("modelInvocationAllowed").asBoolean(true));
+        assertTrue(data.path("errorCount").asInt() > 0);
+        assertEquals(64, data.path("sourceEvidence").path("sampleSha256").asText().length());
+        Files.writeString(log, "2026-11-05 21:01:00 app INFO healthy\n");
+        JsonNode changed = mapper().readTree(mapper().readTree(tool.collectEvidence(log.toString(), 20, null, null))
+                .path("data").asText());
+        assertEquals(0, changed.path("errorCount").asInt());
+        assertFalse(changed.path("sourceEvidence").path("sampleSha256").asText()
+                .equals(data.path("sourceEvidence").path("sampleSha256").asText()));
+        org.mockito.Mockito.verifyNoInteractions(diagnosis);
+    }
+
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @AfterEach

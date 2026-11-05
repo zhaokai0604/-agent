@@ -26,6 +26,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <maven.build.timestamp.format>yyyyMMddHHmmssSSS</maven.build.timestamp.format>
+        <award.build.finalName>${project.artifactId}-${project.version}</award.build.finalName>
         <coverage.dataFile>${java.io.tmpdir}/threshcore-coverage/${project.artifactId}-${maven.build.timestamp}/jacoco.exec</coverage.dataFile>
 
         <!-- Java -->
@@ -298,6 +299,7 @@
 
     <!-- ===== 构建 ===== -->
     <build>
+        <finalName>${award.build.finalName}</finalName>
         <plugins>
             <!-- Spring Boot 可执行 Jar -->
             <plugin>

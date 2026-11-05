@@ -1,0 +1,39 @@
+{
+  "started_at": 1793897015.7656744,
+  "kernel": "http://127.0.0.1:8002",
+  "sentinel": "local 127.0.0.1:19090; all requests return 503; bodies are discarded",
+  "events": [],
+  "log_evidence_probe_exit": 0,
+  "log_evidence_probe_output": "{\"status\": \"passed\", \"observations\": [[\"log_anomaly\", 1, \"EVIDENCE_ONLY\"], [\"log_healthy\", 0, \"EVIDENCE_ONLY\"]]}\n",
+  "boundary_calls": 0,
+  "workflow_exit": 0,
+  "workflow_output": "{\"status\": \"passed\", \"states\": {\"disk\": \"SUCCEEDED\", \"log\": \"SUCCEEDED\", \"service\": \"SUCCEEDED\", \"safety\": \"SUCCEEDED\", \"disk_to_log\": \"SUCCEEDED\", \"log_to_service\": \"SUCCEEDED\", \"service_to_safety\": \"SUCCEEDED\", \"summary\": \"SUCCEEDED\"}, \"duration_seconds\": 18.859378814697266, \"record\": \"/mnt/d/\\u8f6f\\u4ef6\\u676f\\u5386\\u53f2\\u4ee3\\u7801/53011976\\u6e90\\u7801/ThreshCore\\u4ee3\\u7801/competition/aios-multiagent/integration/runs/live-workflow-20261106-004340-92817c.json\"}\n",
+  "workflow_record": "/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/runs/live-workflow-20261106-004340-92817c.json",
+  "workflow": {
+    "status": "passed",
+    "states": {
+      "disk": "SUCCEEDED",
+      "log": "SUCCEEDED",
+      "service": "SUCCEEDED",
+      "safety": "SUCCEEDED",
+      "disk_to_log": "SUCCEEDED",
+      "log_to_service": "SUCCEEDED",
+      "service_to_safety": "SUCCEEDED",
+      "summary": "SUCCEEDED"
+    },
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "messages": 6,
+    "model_calls_expected": 7,
+    "model_calls_observed_in_kernel": 7,
+    "max_kernel_llm_inflight": 3,
+    "duration_seconds": 18.859378814697266
+  },
+  "backend_ai_calls_total": 0,
+  "status": "passed",
+  "finished_at": 1793897039.0077162
+}

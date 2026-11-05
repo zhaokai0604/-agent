@@ -111,3 +111,72 @@ Linux 入口允许 catalog、disk、log、service。实际分别使用 DiskTool�
 linux_fixtures.py 会重置专用 canary，只能在无测试进行时运行。propose_audit.py 只对自身 /tmp/threshcore-g0 标记目录工作；测试中只修改 canary 来制造漂移，并恢复它。没有执行有效授权的清理确认。提案公共输出与原始凭证严格分开，凭证不写证据文件。
 
 当前 Kernel 与 ThreshCore 在 WSL Linux；Ollama 在 Windows。8002 直连 WSL 8088，8001 通过 18088 连接 Windows 8088；两者数据库隔离。不要把混合部署写为“全部组件已完成 Linux 交付”。
+
+## G1：空库安装复现、日志取证边界、四角色真实 Linux 证据
+
+本节是新增的隔离实例，前面的 G0 记录保留为历史。G0 的手工排序规则修复只用于当时的独立库；G1 已通过 Flyway V8 正式处理，并在三个 **新建、初始 0 表** 的独立库上复验。G1 后端是 WSL2 Ubuntu 22.04 中的原生 Java 进程；不是 Windows 后端转发。Ollama `qwen2.5:7b` 仍在 Windows，AIOS/Cerebrum 在 WSL2。此处不声称麒麟或龙芯环境已经验证。
+
+### 本机前提与版本
+
+- Windows 构建：JDK 17、Maven 3.9.12；Linux 运行：OpenJDK 17、MariaDB 10.6.23。WSL2 中需要 `java`、`mariadb` 命令和已启动的 MariaDB 服务。
+- AIOS 和 Cerebrum 使用现有 `/home/dministrator/aios-minimal`，版本 commit 见 `runs/upstream-lock.json`；Python 环境依赖快照见 `requirements.freeze.txt`。这两份是版本证据，不是从零自动安装器。
+- 本机 Windows Ollama 已提供 `qwen2.5:7b` 并可由现有 AIOS 配置访问。模型不在 Linux 后端内运行。
+- 所有 G1 实例使用专门的 schema、随机数据库密码和测试账号，不读业务库。凭证仅在 Linux 实例目录的 `credentials.json`（0600）和进程内存，不写入仓库证据。
+
+以下命令从 PowerShell 的 ThreshCore 仓库根目录执行；路径按本机实际位置写出。`--fresh` 只适用于从未使用过的新名称，已存在实例只能 `start`，不重复 `provision`。
+
+~~~powershell
+# 原 Jar 可能被旧 Windows 进程占用；使用独立输出名，不触碰它。
+mvn.cmd -q '-DskipTests' '-Daward.build.finalName=award-log-g1' package
+
+# 如 MariaDB 未启动，先在 WSL 内启动系统服务。
+wsl.exe -d Ubuntu-22.04 -u root -- service mariadb start
+
+# root 只负责创建新的隔离库、仅限该库的用户权限和 Linux 原生 Jar 副本。
+wsl.exe -d Ubuntu-22.04 -u root -- python3 /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_instance.py provision --name g1fresh_a --port 8091 --fresh --collation utf8mb4_unicode_ci
+
+# 后端用普通 dministrator 用户启动。不要以 root 运行 Java 服务。
+wsl.exe -d Ubuntu-22.04 -- python3 /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_instance.py start --name g1fresh_a --port 8091
+
+# 当前实例检查：V1-V8 成功、两个 task_id 排序规则相同、原生 Jar 与构建 Jar 哈希相同。
+wsl.exe -d Ubuntu-22.04 -u root -- python3 /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_instance.py inspect --name g1fresh_a --port 8091
+~~~
+
+启动独立 Kernel 的命令需占用一个 WSL 终端，等待 `http://127.0.0.1:8002/integration/status` 可访问后继续：
+
+~~~powershell
+wsl.exe -d Ubuntu-22.04 -- env AIOS_INTEGRATION_PORT=8002 THRESHCORE_LINUX_MODE=1 THRESHCORE_INTEGRATION_BASE=http://127.0.0.1:8091/award-log THRESHCORE_FIXTURE_ROOT=/tmp/threshcore-g1fresh_a THRESHCORE_LOG_PATH=/home/dministrator/threshcore-g1fresh_a/logs/backend.log bash /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/start_kernel.sh
+~~~
+
+另一个终端执行四角色联调和日志调用边界检查。`linux_scenario.py` 在 Linux `127.0.0.1:19090` 开一个始终拒绝请求的本地哨兵，记录后端是否尝试调用内部模型；若本机有其他进程占用此端口，先查明归属，不要强行停止。该脚本先用固定的异常/正常合成日志验证取证路径，再用 Linux 后端**实际应用日志**、实际根文件系统和 `systemd` 失败单元清单完成四角色流程。所有结果按时间保存到 `runs/`，失败也保留。
+
+~~~powershell
+wsl.exe -d Ubuntu-22.04 -- env THRESHCORE_PROBE_KERNEL=http://127.0.0.1:8002 /home/dministrator/aios-minimal/.venv/bin/python /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_scenario.py
+
+# 安装复现证据：g1fresh_a、g1fresh_b、g1fresh_c 均是初始 0 表的隔离库。
+wsl.exe -d Ubuntu-22.04 -u root -- python3 /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/capture_installation.py
+~~~
+
+### 取证和模型调用边界
+
+`LogAnalysisTool` 新增 `operation=evidence`：读取限定范围内的本地 Linux 日志，返回样本哈希、采样时刻、解析行数、异常数及 `diagnosisMode=EVIDENCE_ONLY`，**不调用**后端 `AiDiagnosisService`。`operation=analyze` 旧路由仍保留内部模型诊断，不能把整套 ThreshCore 都称为“模型统一经过 AIOS”。AIOS Kernel 的只读 allowlist 只选用 `evidence`。哨兵对本次场景记录到的后端模型调用为 0；这仅证明本次调用路径，没有覆盖全应用所有入口。
+
+`live_workflow.py` 中四个角色分别是磁盘、日志、服务、只读门禁。四项独立取证并行，之后按 `disk↔log`、`log↔service`、`service↔safety` 三对问答依赖交叉复核，最后由 Python 应用运行时确定性汇总。任务路由按声明的能力匹配并记录候选、当前负载、选择理由；这是当前场景的自动分派，不是通用任务拆解。模型和工具 syscall 经过 AIOS，本业务 DAG 仍属于应用层。Kernel 工具调用用锁串行，不能把“4 路 LLM 在途”写成“4 路工具并行”。
+
+日志样本是正在运行的 Linux 后端自身日志，不是比赛事故数据集；异常/健康两个 canary 是固定合成文件，仅用于边界验证。磁盘与服务观测是当前 WSL2 环境的实时值，不可直接外推到真实生产主机。安全角色读取的是集成 allowlist、工具目录和平台报告，未读取完整管理员路径策略。输出一律 `analysis_only`，不生成写授权，不调用执行或恢复入口。会话过期或后端重启后，Kernel 对**只读操作**重新登录并最多重试一次；失败继续阻断流程，凭证仍只在内存。
+
+### 证据与清理
+
+- `runs/linux-installation-current.json`：三个空库安装结果、V1-V8、排序规则、Jar 哈希和 Linux 环境。
+- `runs/linux-evidence-boundary.json`：异常/健康两种日志的解析结果与来源哈希。
+- `runs/linux-scenario-*.json` 和其指向的 `runs/live-workflow-*.json`：哨兵计数、任务状态、E1-E4、消息、实际路由和模型结果。
+- `runs/kernel-inflight.jsonl`、`runs/tool-events.jsonl`：AIOS 在途 LLM 与工具、重登录事件。按场景时间窗口过滤，不能直接拿全文件累计值当本轮结果。
+- `runs/live-workflow-20261106-002022-1c85dc.json`：会话过期时保留的失败记录；之后加入只读会话恢复并重跑成功。
+
+不用时可仅停止脚本记录且校验归属的测试实例，不会删除数据库、凭证或证据：
+
+~~~powershell
+wsl.exe -d Ubuntu-22.04 -- python3 /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_instance.py stop --name g1fresh_a --port 8091
+~~~
+
+目前还没有完整流程的串行/并发多轮性能比较、事故根因正确率数据集、人工审批后的受控写执行，也没有麒麟/龙芯原生部署证据；这些不能由本次 G1 结果推出。

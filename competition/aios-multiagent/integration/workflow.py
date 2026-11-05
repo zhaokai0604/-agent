@@ -22,17 +22,18 @@ EVIDENCE = {
 @dataclass
 class Task:
     id: str
-    capability: str
+    capability: str | None
     deps: tuple
     fn: object
 
 
 class Runtime:
-    def __init__(self, tasks, agents=AGENTS):
+    def __init__(self, tasks, agents=AGENTS, max_workers=4):
         self.tasks = {t.id: t for t in tasks}
         if len(self.tasks) != len(tasks):
             raise ValueError("duplicate task ID")
         self.agents = agents
+        self.max_workers = max_workers
         self.events = []
         self.results = {}
         self.state = {t.id: "PENDING" for t in tasks}
@@ -46,14 +47,20 @@ class Runtime:
     def emit(self, kind, **data):
         self.events.append({"time": time.time(), "event": kind, **data})
 
-    def assign(self, capability):
+    def assign(self, capability, task_id=None):
         matches = sorted(a for a, caps in self.agents.items() if capability in caps)
-        if len(matches) != 1:
-            raise ValueError("missing or ambiguous capability: " + capability)
-        return matches[0]
+        load = {a: sum(e["event"] == "START" and e.get("agent") == a
+                       and self.state[e["task"]] == "RUNNING" for e in self.events) for a in matches}
+        if not matches:
+            raise ValueError("missing capability: " + capability)
+        chosen = min(matches, key=lambda a: (load[a], a))
+        self.emit("ROUTE", task=task_id, capability=capability,
+                  candidates=[{"agent": a, "running": load[a]} for a in matches],
+                  selected=chosen, reason="declared capability match; least running tasks; name tie-break")
+        return chosen
 
     def run(self):
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_workers) as pool:
             active = {}
             while any(s in {"PENDING", "RUNNING"} for s in self.state.values()):
                 for tid, task in self.tasks.items():
@@ -63,12 +70,17 @@ class Runtime:
                         self.state[tid] = "BLOCKED"
                         self.emit("BLOCKED", task=tid, dependencies=task.deps)
                     elif all(self.state[d] == "SUCCEEDED" for d in task.deps):
-                        try:
-                            agent = self.assign(task.capability)
-                        except ValueError as exc:
-                            self.state[tid] = "FAILED"
-                            self.emit("FAILED", task=tid, error=str(exc))
-                            continue
+                        if task.capability is None:
+                            agent = "application-runtime"
+                            self.emit("ROUTE", task=tid, capability=None, candidates=[],
+                                      selected=agent, reason="deterministic application aggregation; no LLM agent")
+                        else:
+                            try:
+                                agent = self.assign(task.capability, tid)
+                            except ValueError as exc:
+                                self.state[tid] = "FAILED"
+                                self.emit("FAILED", task=tid, error=str(exc))
+                                continue
                         self.state[tid] = "RUNNING"
                         self.emit("START", task=tid, agent=agent, capability=task.capability, dependencies=task.deps)
                         active[pool.submit(task.fn, agent, dict(self.results))] = tid
@@ -135,7 +147,7 @@ def main():
 
         tasks.append(Task(tid, capability, (sender, recipient), exchange))
     dependencies = tuple(t.id for t in tasks)
-    tasks.append(Task("summary", "policy", dependencies, lambda agent, results: {
+    tasks.append(Task("summary", None, dependencies, lambda agent, results: {
         "mode": "analysis_only", "root_cause": "not_proven", "reports": results,
         "note": "Application aggregation; no write or remediation performed."}))
     runtime = Runtime(tasks)
