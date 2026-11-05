@@ -1,0 +1,20 @@
+[
+  {
+    "tool": "ServiceOpsTool",
+    "success": false,
+    "needConfirm": true,
+    "message": "Agentic 风险分 7.0/10（<7 倾向自动，[7,10] 为确认区间）。请在界面点击确认后执行。",
+    "error": null,
+    "securityCode": null,
+    "riskScore": 7.0
+  },
+  {
+    "tool": "SystemdTool",
+    "success": true,
+    "needConfirm": false,
+    "message": null,
+    "error": null,
+    "securityCode": null,
+    "riskScore": null
+  }
+]

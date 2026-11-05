@@ -1,0 +1,19 @@
+{
+  "AIOS": {
+    "upstream": "https://github.com/agiresearch/AIOS",
+    "commit": "292d98f78c835499df18cdb6de6325bba1895862",
+    "matched_files": 251,
+    "modified_files": [],
+    "missing_files": [],
+    "all_upstream_files_match": true
+  },
+  "Cerebrum": {
+    "upstream": "https://github.com/agiresearch/Cerebrum",
+    "commit": "ab7e434aa9cf3109ffd819779c06c08569218c71",
+    "matched_files": 763,
+    "modified_files": [],
+    "missing_files": [],
+    "all_upstream_files_match": true
+  },
+  "integration_kernel_sha256": "9330b7abd6632404d2875469385baf132c345d0a292a9195397c71615f721beb"
+}

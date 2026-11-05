@@ -55,4 +55,59 @@ wsl.exe -d Ubuntu-22.04 --cd /mnt/d/软件杯历史代码/53011976源码/ThreshC
 
 runs/ 中保存接口结果、原始配对数据、任务与消息记录、环境及文件哈希。首次失败记录同样保留。后台服务日志保存在 Windows LOCALAPPDATA/ThreshCore/aios-integration，Kernel 调度日志另存 runs/kernel.log。
 
-当前仅完成只读接入和合成协作原型。真实 Linux 靶机取证、完整根因正确性评测、人工批准与受控写执行不在本轮完成范围。
+以上为首轮 Windows 后端的启动方式与边界；后续 Linux 复验见下文。完整根因正确性评测、人工批准与受控写执行仍待完成。
+
+## G0 第二轮：Linux 后端、四路基线和提案审查
+
+AIOS、Cerebrum 固定版本及本地入口哈希见 runs/upstream-lock.json；依赖快照见 requirements.freeze.txt。它记录当前环境，不保证新机器安装这些包就自动解决系统依赖。最终汇总见 G0复验报告_2026-11-05.md。
+
+WSL Bash 中使用以下目录变量，后续命令均在该 Shell 执行：
+
+~~~bash
+cd /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration
+PY=/home/dministrator/aios-minimal/.venv/bin/python
+~~~
+
+本轮已在 Ubuntu-22.04 安装 OpenJDK 17 和 MariaDB 服务。首次准备需以 WSL root 运行 linux_setup.py；该脚本只创建 threshcore_g0 独立库、测试用户、本地凭据和复制已构建 Jar。凭据位于 /home/dministrator/threshcore-g0/credentials.json，权限 0600，不得提交。已运行时不要重新复制 Jar。
+
+~~~bash
+# 普通 dministrator 用户启动；重复启动会拒绝
+"$PY" linux_backend.py
+# 需要停止时，仅停止脚本记录且命令行核实归属的测试 Jar
+"$PY" linux_backend.py --stop
+~~~
+
+**干净安装仍有阻塞：**首次启动完成迁移后，log_analysis_task 与 log_task_runtime 的 task_id 排序规则不一致，启动自检连接查询失败。本轮仅对独立库执行以下修复后重启；没有把它当成正式迁移，也没有修改原业务数据库：
+
+~~~sql
+ALTER TABLE threshcore_g0.log_task_runtime
+CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+~~~
+
+该语句只对应本轮已核实的 MariaDB 表结构。正式修复应通过迁移脚本和全新空库安装复验完成，不能对未知业务库盲用。第一次尝试修改被引用表时因外键失败，未删除或禁用外键。
+
+准备专用测试文件，然后在单独终端启动 Linux 集成 Kernel：
+
+~~~bash
+"$PY" linux_fixtures.py
+AIOS_INTEGRATION_PORT=8002 THRESHCORE_INTEGRATION_BASE=http://127.0.0.1:8088/award-log bash start_kernel.sh
+~~~
+
+等 /integration/status 返回成功后再复测。初始化会下载 LiteLLM 价格元数据，网络超时可能延迟启动；不要以已打印初始化文字判定端口可用。
+
+~~~bash
+"$PY" linux_probe.py
+# 四路基线使用已启动的 8001，模型仍为 Windows Ollama
+"$PY" benchmark.py --tasks 4 --pairs 10
+# 仅专用测试目录，负向确认；会等待一次凭证过期
+"$PY" propose_audit.py
+"$PY" -m unittest test_contracts -v
+"$PY" freeze_upstream.py
+"$PY" capture_g0.py
+~~~
+
+Linux 入口允许 catalog、disk、log、service。实际分别使用 DiskTool、LogAnalysisTool、SystemdTool(failed)。其中日志只验证固定 INFO 合成文件；异常日志会触发工具内部 AiDiagnosisService，尚未接入 AIOS 模型路径。LogOpsTool(analyze)、ServiceOpsTool 的只读调用遇到风险审批，失败记录保留，未绕过。工具 Adapter 仍以锁串行调用，四路性能测试测的是独立 LLM 请求，不是四路工具并发。
+
+linux_fixtures.py 会重置专用 canary，只能在无测试进行时运行。propose_audit.py 只对自身 /tmp/threshcore-g0 标记目录工作；测试中只修改 canary 来制造漂移，并恢复它。没有执行有效授权的清理确认。提案公共输出与原始凭证严格分开，凭证不写证据文件。
+
+当前 Kernel 与 ThreshCore 在 WSL Linux；Ollama 在 Windows。8002 直连 WSL 8088，8001 通过 18088 连接 Windows 8088；两者数据库隔离。不要把混合部署写为“全部组件已完成 Linux 交付”。

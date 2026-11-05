@@ -1,0 +1,95 @@
+{
+  "started_at": 1793876014.3632329,
+  "scope": "isolated Linux fixture; negative confirmations only",
+  "checks": [
+    {
+      "name": "anonymous_rejected",
+      "passed": true,
+      "http_status": 401
+    },
+    {
+      "name": "read_only_tool_rejected_by_propose",
+      "passed": true
+    },
+    {
+      "name": "propose_does_not_modify_files",
+      "passed": true,
+      "phase": "approval"
+    },
+    {
+      "name": "ticket_complete",
+      "passed": true,
+      "lifetime_ms": 59929
+    },
+    {
+      "name": "adapter_public_view_omits_credentials",
+      "passed": true
+    },
+    {
+      "name": "foreign_requester_rejected",
+      "passed": true,
+      "error": "该待确认请求不属于当前用户",
+      "security_code": null
+    },
+    {
+      "name": "wrong_session_rejected",
+      "passed": true,
+      "error": "待确认请求不属于当前会话，请切回原会话后重试",
+      "security_code": null
+    },
+    {
+      "name": "tampered_hmac_rejected",
+      "passed": true,
+      "error": "HMAC 确认令牌无效或预览已变更，请重新预览",
+      "security_code": null
+    },
+    {
+      "name": "consumed_ticket_replay_rejected",
+      "passed": true,
+      "error": "未找到对应的待确认请求，请重新预览",
+      "security_code": null
+    },
+    {
+      "name": "propose_does_not_modify_files",
+      "passed": true,
+      "phase": "approval"
+    },
+    {
+      "name": "ticket_complete",
+      "passed": true,
+      "lifetime_ms": 59950
+    },
+    {
+      "name": "adapter_public_view_omits_credentials",
+      "passed": true
+    },
+    {
+      "name": "object_drift_rejected",
+      "passed": false,
+      "error": "写操作未落地：工具 CleanTempTool 返回 mode=NOOP（仍为预览或失败）。请检查全局演练模式、路径权限，或确认已点击「确认执行」。",
+      "security_code": null
+    },
+    {
+      "name": "propose_does_not_modify_files",
+      "passed": true,
+      "phase": "approval"
+    },
+    {
+      "name": "ticket_complete",
+      "passed": true,
+      "lifetime_ms": 59960
+    },
+    {
+      "name": "adapter_public_view_omits_credentials",
+      "passed": true
+    },
+    {
+      "name": "expired_ticket_rejected",
+      "passed": true,
+      "error": "审批对象快照已失效，请重新预览",
+      "waited_seconds": 58.34325170516968
+    }
+  ],
+  "status": "failed",
+  "finished_at": 1793876078.8207128
+}

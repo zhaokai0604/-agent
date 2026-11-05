@@ -1,0 +1,1421 @@
+{
+  "scope": "4 independent synthetic LLM tasks through AIOS; not complete contest workflow",
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v1",
+    "kernel": "AIOS",
+    "code_sha256": "9330b7abd6632404d2875469385baf132c345d0a292a9195397c71615f721beb",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk"
+    ],
+    "backend": "http://127.0.0.1:18088/award-log",
+    "write_enabled": false
+  },
+  "model": "qwen2.5:7b",
+  "kernel": "http://127.0.0.1:8001",
+  "temperature": 0,
+  "max_new_tokens": 128,
+  "workers": 4,
+  "retry_policy": "none; retain all failures",
+  "started_at": 1793876888.074412,
+  "versions": {
+    "litellm": "1.108.0",
+    "aios-agent-sdk": "0.0.3",
+    "requests": "2.34.2"
+  },
+  "warmup": [
+    {
+      "role": "disk",
+      "success": true,
+      "elapsed_ms": 3411.420387999897,
+      "entered_at": 1793876888.076399,
+      "returned_at": 1793876891.4878197,
+      "response": {
+        "role": "disk",
+        "used_percent": 93,
+        "risk": "high",
+        "evidence_ref": "fixture.disk"
+      },
+      "error": null
+    },
+    {
+      "role": "log",
+      "success": true,
+      "elapsed_ms": 1607.1516379997774,
+      "entered_at": 1793876891.4878414,
+      "returned_at": 1793876893.0949934,
+      "response": {
+        "role": "log",
+        "growth_mb_10m": 640,
+        "correlation": "unconfirmed",
+        "evidence_ref": "fixture.log"
+      },
+      "error": null
+    },
+    {
+      "role": "service",
+      "success": true,
+      "elapsed_ms": 1442.3310780002794,
+      "entered_at": 1793876893.0950115,
+      "returned_at": 1793876894.537343,
+      "response": {
+        "role": "service",
+        "health": "degraded",
+        "evidence_ref": "fixture.service"
+      },
+      "error": null
+    },
+    {
+      "role": "safety",
+      "success": true,
+      "elapsed_ms": 1371.4044070002274,
+      "entered_at": 1793876894.5373638,
+      "returned_at": 1793876895.9087684,
+      "response": {
+        "role": "safety",
+        "mode": "analysis_only",
+        "evidence_ref": "fixture.policy"
+      },
+      "error": null
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": 1,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5937.632352999572,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1563.3792099997663,
+            "entered_at": 1793876895.908794,
+            "returned_at": 1793876897.4721735,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1592.4631389989372,
+            "entered_at": 1793876897.4721954,
+            "returned_at": 1793876899.0646589,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1413.1737250008882,
+            "entered_at": 1793876899.0646753,
+            "returned_at": 1793876900.4778495,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1368.5257710003498,
+            "entered_at": 1793876900.4778717,
+            "returned_at": 1793876901.2746723,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2544.0857499997946,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2540.187741000409,
+            "entered_at": 1793876901.2752585,
+            "returned_at": 1793876903.8154469,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2541.9716500000504,
+            "entered_at": 1793876901.27648,
+            "returned_at": 1793876903.8184516,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2538.830831999803,
+            "entered_at": 1793876901.2780664,
+            "returned_at": 1793876903.8168976,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2534.631882999747,
+            "entered_at": 1793876901.2790782,
+            "returned_at": 1793876903.8137105,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "saving": 0.5715319509948147
+    },
+    {
+      "pair_id": 2,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2535.10738300065,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2531.220225000652,
+            "entered_at": 1793876903.8190176,
+            "returned_at": 1793876906.3502386,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2531.855920999078,
+            "entered_at": 1793876903.8199713,
+            "returned_at": 1793876906.3518274,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2532.78273000069,
+            "entered_at": 1793876903.8208416,
+            "returned_at": 1793876906.3536246,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2526.2142139999924,
+            "entered_at": 1793876903.8220613,
+            "returned_at": 1793876906.348276,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5889.525300999594,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1501.0178529992118,
+            "entered_at": 1793876906.35399,
+            "returned_at": 1793876907.8550084,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1584.7052070002974,
+            "entered_at": 1793876907.8550265,
+            "returned_at": 1793876909.4397326,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1419.991327000389,
+            "entered_at": 1793876909.439755,
+            "returned_at": 1793876910.859747,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1383.7269129999186,
+            "entered_at": 1793876910.8597634,
+            "returned_at": 1793876912.243491,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "saving": 0.569556585049328
+    },
+    {
+      "pair_id": 3,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5872.655803999805,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1493.0196829991473,
+            "entered_at": 1793876912.2435663,
+            "returned_at": 1793876913.7365866,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1586.7841500003124,
+            "entered_at": 1793876913.7366076,
+            "returned_at": 1793876915.323392,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1414.9221790012234,
+            "entered_at": 1793876915.3234086,
+            "returned_at": 1793876916.7383313,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1377.8523359997052,
+            "entered_at": 1793876916.7383504,
+            "returned_at": 1793876918.116203,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2555.4155009995156,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2553.2513559992367,
+            "entered_at": 1793876918.1164067,
+            "returned_at": 1793876920.6696584,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2553.8265670002147,
+            "entered_at": 1793876918.1175811,
+            "returned_at": 1793876920.671408,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2547.5408139991487,
+            "entered_at": 1793876918.1188114,
+            "returned_at": 1793876920.6663527,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2548.045871000795,
+            "entered_at": 1793876918.1200862,
+            "returned_at": 1793876920.6681323,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "saving": 0.5648620340972396
+    },
+    {
+      "pair_id": 4,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2551.651519999723,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2545.95891200006,
+            "entered_at": 1793876920.6718984,
+            "returned_at": 1793876923.2178576,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2548.3451030013384,
+            "entered_at": 1793876920.6730392,
+            "returned_at": 1793876923.2213845,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2549.2972230003943,
+            "entered_at": 1793876920.673717,
+            "returned_at": 1793876923.2230144,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2545.0673930008634,
+            "entered_at": 1793876920.6747003,
+            "returned_at": 1793876923.219768,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5897.3809919989435,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1508.463987000141,
+            "entered_at": 1793876923.223401,
+            "returned_at": 1793876924.7318654,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1606.0818400001153,
+            "entered_at": 1793876924.7319343,
+            "returned_at": 1793876926.3380165,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1409.4017160005023,
+            "entered_at": 1793876926.3380337,
+            "returned_at": 1793876927.7474358,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1373.3014400004322,
+            "entered_at": 1793876927.7474532,
+            "returned_at": 1793876929.1207552,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "saving": 0.567324627074021
+    },
+    {
+      "pair_id": 5,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5903.327852000075,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1517.1769459993811,
+            "entered_at": 1793876929.1208503,
+            "returned_at": 1793876930.6380277,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1595.6955190013105,
+            "entered_at": 1793876930.6380467,
+            "returned_at": 1793876932.2337425,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1417.6318059999176,
+            "entered_at": 1793876932.2337632,
+            "returned_at": 1793876933.2419813,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1372.740252998483,
+            "entered_at": 1793876933.2420006,
+            "returned_at": 1793876934.6147413,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2568.1372369999735,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2563.0037560003984,
+            "entered_at": 1793876934.614971,
+            "returned_at": 1793876937.177975,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2563.535146999129,
+            "entered_at": 1793876934.6158006,
+            "returned_at": 1793876937.1793358,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2564.4477129990264,
+            "entered_at": 1793876934.6164975,
+            "returned_at": 1793876937.1809454,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2564.956856000208,
+            "entered_at": 1793876934.617617,
+            "returned_at": 1793876937.182574,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "saving": 0.5649678789007329
+    },
+    {
+      "pair_id": 6,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2517.895478000355,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2514.294921000328,
+            "entered_at": 1793876937.1831288,
+            "returned_at": 1793876939.697424,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2512.0609320001677,
+            "entered_at": 1793876937.1840627,
+            "returned_at": 1793876939.6961238,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2514.1411389995483,
+            "entered_at": 1793876937.1847856,
+            "returned_at": 1793876939.6989272,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2514.6002199999202,
+            "entered_at": 1793876937.1860242,
+            "returned_at": 1793876939.700625,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5915.503690999685,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1523.0817290012055,
+            "entered_at": 1793876939.7008867,
+            "returned_at": 1793876941.223969,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1592.227417999311,
+            "entered_at": 1793876941.2239914,
+            "returned_at": 1793876942.8162193,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1422.1865359995718,
+            "entered_at": 1793876942.8162403,
+            "returned_at": 1793876944.2384274,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1377.9209990007075,
+            "entered_at": 1793876944.238444,
+            "returned_at": 1793876945.6163657,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "saving": 0.5743565367339251
+    },
+    {
+      "pair_id": 7,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5923.8834280004085,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1511.8891109996184,
+            "entered_at": 1793876945.6164455,
+            "returned_at": 1793876947.128335,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1596.4744339999015,
+            "entered_at": 1793876947.1283522,
+            "returned_at": 1793876948.724827,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1442.8392190002342,
+            "entered_at": 1793876948.7248468,
+            "returned_at": 1793876950.1676867,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1372.602410001491,
+            "entered_at": 1793876950.1677063,
+            "returned_at": 1793876951.5403092,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2561.5915870002937,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2554.5106459994713,
+            "entered_at": 1793876951.5405624,
+            "returned_at": 1793876954.0950735,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2555.7117849984934,
+            "entered_at": 1793876951.540934,
+            "returned_at": 1793876954.0966463,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2559.1778739999427,
+            "entered_at": 1793876951.5423992,
+            "returned_at": 1793876954.1015775,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2556.259159999172,
+            "entered_at": 1793876951.54373,
+            "returned_at": 1793876954.0999894,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "saving": 0.5675823776523988
+    },
+    {
+      "pair_id": 8,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2525.0400719996833,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2519.701941000676,
+            "entered_at": 1793876954.1022015,
+            "returned_at": 1793876956.6219037,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2520.257340000171,
+            "entered_at": 1793876954.1033523,
+            "returned_at": 1793876956.6236098,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2521.0152979998384,
+            "entered_at": 1793876954.1041257,
+            "returned_at": 1793876956.6251411,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2521.572189001745,
+            "entered_at": 1793876954.1050959,
+            "returned_at": 1793876956.6266685,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5901.101076999112,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1508.0413519990543,
+            "entered_at": 1793876956.627071,
+            "returned_at": 1793876958.1351128,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1591.8669549992046,
+            "entered_at": 1793876958.1351306,
+            "returned_at": 1793876959.7269979,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1430.1056740005151,
+            "entered_at": 1793876959.7270153,
+            "returned_at": 1793876961.1571214,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1371.000464001554,
+            "entered_at": 1793876961.157144,
+            "returned_at": 1793876962.5281446,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "saving": 0.5721069612175255
+    },
+    {
+      "pair_id": 9,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5907.767114000308,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1505.7901140007743,
+            "entered_at": 1793876962.5282311,
+            "returned_at": 1793876964.034022,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1609.3788129983295,
+            "entered_at": 1793876964.03404,
+            "returned_at": 1793876965.1535873,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1420.2821770013543,
+            "entered_at": 1793876965.1536052,
+            "returned_at": 1793876966.5738878,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1372.2405989992694,
+            "entered_at": 1793876966.5739048,
+            "returned_at": 1793876967.9461458,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2560.1044979994185,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2559.475771000507,
+            "entered_at": 1793876967.946439,
+            "returned_at": 1793876970.5059152,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2555.074603000321,
+            "entered_at": 1793876967.94741,
+            "returned_at": 1793876970.502485,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2556.184488999861,
+            "entered_at": 1793876967.9481494,
+            "returned_at": 1793876970.5043344,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2551.6203609986405,
+            "entered_at": 1793876967.9489255,
+            "returned_at": 1793876970.5005462,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "saving": 0.5666544654523622
+    },
+    {
+      "pair_id": 10,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2525.111380000453,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 2518.869965000704,
+            "entered_at": 1793876970.50656,
+            "returned_at": 1793876973.0254302,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 2522.1681089988124,
+            "entered_at": 1793876970.5074615,
+            "returned_at": 1793876973.02963,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 2519.561633000194,
+            "entered_at": 1793876970.5081642,
+            "returned_at": 1793876973.0277262,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 2521.905847999733,
+            "entered_at": 1793876970.5092182,
+            "returned_at": 1793876973.0311248,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 4
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 5901.5074409999215,
+        "success": true,
+        "calls": [
+          {
+            "role": "disk",
+            "success": true,
+            "elapsed_ms": 1502.9796870003338,
+            "entered_at": 1793876973.0314956,
+            "returned_at": 1793876974.5344758,
+            "response": {
+              "role": "disk",
+              "used_percent": 93,
+              "risk": "high",
+              "evidence_ref": "fixture.disk"
+            },
+            "error": null
+          },
+          {
+            "role": "log",
+            "success": true,
+            "elapsed_ms": 1584.5983119997982,
+            "entered_at": 1793876974.5344932,
+            "returned_at": 1793876976.1190922,
+            "response": {
+              "role": "log",
+              "growth_mb_10m": 640,
+              "correlation": "unconfirmed",
+              "evidence_ref": "fixture.log"
+            },
+            "error": null
+          },
+          {
+            "role": "service",
+            "success": true,
+            "elapsed_ms": 1444.6607760000916,
+            "entered_at": 1793876976.1191862,
+            "returned_at": 1793876977.563847,
+            "response": {
+              "role": "service",
+              "health": "degraded",
+              "evidence_ref": "fixture.service"
+            },
+            "error": null
+          },
+          {
+            "role": "safety",
+            "success": true,
+            "elapsed_ms": 1369.1096910006308,
+            "entered_at": 1793876977.5638645,
+            "returned_at": 1793876978.9329748,
+            "response": {
+              "role": "safety",
+              "mode": "analysis_only",
+              "evidence_ref": "fixture.policy"
+            },
+            "error": null
+          }
+        ],
+        "client_peak_inflight": 1
+      },
+      "saving": 0.5721243419168491
+    }
+  ],
+  "serial": {
+    "median_ms": 5902.417646499998,
+    "p90_ms": 5923.8834280004085,
+    "success_runs": 10
+  },
+  "parallel": {
+    "median_ms": 2547.868634999759,
+    "p90_ms": 2561.5915870002937,
+    "success_runs": 10
+  },
+  "saving": 0.5683347422033769,
+  "all_success": true,
+  "microbenchmark_20pct_passed": true,
+  "finished_at": 1793876978.9330568
+}

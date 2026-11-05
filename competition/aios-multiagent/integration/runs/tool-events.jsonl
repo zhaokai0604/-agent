@@ -8,3 +8,23 @@
 {"time": 1793873573.0395195, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 232}
 {"time": 1793873574.2026007, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1154}
 {"time": 1793873574.210169, "kind": "tool_denied", "action": "delete"}
+{"time": 1793875810.487965, "kind": "test_account", "username": "aios_it_1793875810", "user_id": 1, "credentials_persisted": false}
+{"time": 1793875812.130545, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 1767}
+{"time": 1793875814.1333504, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1997}
+{"time": 1793875815.9043128, "kind": "tool_result", "action": "log", "success": false, "error_type": "AdapterError", "error": "ThreshCore 拒绝请求 [500]: 路径策略拦截[path-policy-v2-windows-local]: 日志读取路径，请联系管理员调整 agent.paths.* 配置"}
+{"time": 1793875818.1553576, "kind": "tool_result", "action": "service", "success": false, "error_type": "AdapterError", "error": "只读调用意外进入审批阶段，已停止"}
+{"time": 1793876014.525528, "kind": "test_account", "username": "aios_it_1793876014", "user_id": 3, "credentials_persisted": false}
+{"time": 1793876016.3710418, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 1941}
+{"time": 1793876018.069212, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1692}
+{"time": 1793876034.6980112, "kind": "tool_result", "action": "log", "success": false, "error_type": "AdapterError", "error": "ThreshCore 请求超时"}
+{"time": 1793876036.6315134, "kind": "tool_result", "action": "service", "success": false, "error_type": "AdapterError", "error": "只读调用意外进入审批阶段，已停止"}
+{"time": 1793876770.097541, "kind": "test_account", "username": "aios_it_1793876769", "user_id": 8, "credentials_persisted": false}
+{"time": 1793876771.7620692, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 1833}
+{"time": 1793876773.493779, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 2194}
+{"time": 1793876775.598821, "kind": "tool_result", "action": "log", "success": false, "error_type": "AdapterError", "error": "只读调用意外进入审批阶段，已停止"}
+{"time": 1793876777.6631298, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2059}
+{"time": 1793876888.1842127, "kind": "test_account", "username": "aios_it_1793876888", "user_id": 9, "credentials_persisted": false}
+{"time": 1793876889.7839017, "kind": "tool_result", "action": "catalog", "success": true, "elapsed_ms": 1700}
+{"time": 1793876891.6534247, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1864}
+{"time": 1793876893.3999903, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1740}
+{"time": 1793876895.1935484, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1789}

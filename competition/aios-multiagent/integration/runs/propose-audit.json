@@ -1,0 +1,125 @@
+{
+  "started_at": 1793876214.3976061,
+  "scope": "isolated Linux fixture; negative confirmations only",
+  "checks": [
+    {
+      "name": "anonymous_rejected",
+      "passed": true,
+      "http_status": 401
+    },
+    {
+      "name": "read_only_tool_rejected_by_propose",
+      "passed": true
+    },
+    {
+      "name": "propose_does_not_modify_files",
+      "passed": true,
+      "phase": "approval"
+    },
+    {
+      "name": "preview_has_bound_targets",
+      "passed": true,
+      "objects": {
+        "digest": "7975cb0fa300bf5380d6af0ec06465071f30ef5775b1ee34a3caa7e7d1745517",
+        "entryCount": 2,
+        "targetCount": 1,
+        "binding": "FILE_KEY_AND_SHA256"
+      }
+    },
+    {
+      "name": "ticket_complete",
+      "passed": true,
+      "lifetime_ms": 59963
+    },
+    {
+      "name": "adapter_public_view_omits_credentials",
+      "passed": true
+    },
+    {
+      "name": "foreign_requester_rejected",
+      "passed": true,
+      "error": "该待确认请求不属于当前用户",
+      "security_code": null
+    },
+    {
+      "name": "wrong_session_rejected",
+      "passed": true,
+      "error": "待确认请求不属于当前会话，请切回原会话后重试",
+      "security_code": null
+    },
+    {
+      "name": "tampered_hmac_rejected",
+      "passed": true,
+      "error": "HMAC 确认令牌无效或预览已变更，请重新预览",
+      "security_code": null
+    },
+    {
+      "name": "consumed_ticket_replay_rejected",
+      "passed": true,
+      "error": "未找到对应的待确认请求，请重新预览",
+      "security_code": null
+    },
+    {
+      "name": "propose_does_not_modify_files",
+      "passed": true,
+      "phase": "approval"
+    },
+    {
+      "name": "preview_has_bound_targets",
+      "passed": true,
+      "objects": {
+        "digest": "7975cb0fa300bf5380d6af0ec06465071f30ef5775b1ee34a3caa7e7d1745517",
+        "entryCount": 2,
+        "targetCount": 1,
+        "binding": "FILE_KEY_AND_SHA256"
+      }
+    },
+    {
+      "name": "ticket_complete",
+      "passed": true,
+      "lifetime_ms": 59937
+    },
+    {
+      "name": "adapter_public_view_omits_credentials",
+      "passed": true
+    },
+    {
+      "name": "object_drift_rejected",
+      "passed": true,
+      "error": "审批对象已变化，请重新预览确认",
+      "security_code": "APPROVED_OBJECTS_CHANGED"
+    },
+    {
+      "name": "propose_does_not_modify_files",
+      "passed": true,
+      "phase": "approval"
+    },
+    {
+      "name": "preview_has_bound_targets",
+      "passed": true,
+      "objects": {
+        "digest": "3664f4bc140a1990b4f8d3317bc52dd619d796ff2da6a1116a83f8a6104873b3",
+        "entryCount": 2,
+        "targetCount": 1,
+        "binding": "FILE_KEY_AND_SHA256"
+      }
+    },
+    {
+      "name": "ticket_complete",
+      "passed": true,
+      "lifetime_ms": 59943
+    },
+    {
+      "name": "adapter_public_view_omits_credentials",
+      "passed": true
+    },
+    {
+      "name": "expired_ticket_rejected",
+      "passed": true,
+      "error": "审批对象快照已失效，请重新预览",
+      "waited_seconds": 58.309845209121704
+    }
+  ],
+  "status": "passed",
+  "finished_at": 1793876278.7274518
+}

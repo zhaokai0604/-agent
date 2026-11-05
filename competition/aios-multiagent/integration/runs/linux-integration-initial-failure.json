@@ -1,0 +1,1352 @@
+{
+  "started_at": 1793875810.3489778,
+  "client_os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "checks": [
+    {
+      "action": "catalog",
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "catalog",
+        "data": [
+          {
+            "name": "DiskInsightTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "CleanTempTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ConfigCheckTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ConfigDriftTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ContainerOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "list": "READ_ONLY",
+              "stop": "WRITE_REQUESTED",
+              "inspect": "READ_ONLY",
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "docker"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "CronJobTool",
+            "status": "online",
+            "operationPermissions": {
+              "system": "READ_ONLY",
+              "user": "READ_ONLY",
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskAnalyzeTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "analyze": "READ_ONLY",
+              "df": "READ_ONLY",
+              "clean-temp": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "hotspots": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DiskTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "DockerTool",
+            "status": "online",
+            "operationPermissions": {
+              "list": "READ_ONLY",
+              "stop": "WRITE_REQUESTED",
+              "inspect": "READ_ONLY",
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "docker"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "FirewallTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "K8sTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogAnalysisTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogCleanupTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "cleanup": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "analyze": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "NetworkTool",
+            "status": "online",
+            "operationPermissions": {
+              "traceroute": "READ_ONLY",
+              "default": "READ_ONLY",
+              "ping": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "OpsAnalysisSkillTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "OsInsightTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "lsof": "READ_ONLY",
+              "journal": "READ_ONLY",
+              "ss": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "PortHealthTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "PrivilegeTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ProcessOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "kill": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "list": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ProcessTool",
+            "status": "online",
+            "operationPermissions": {
+              "kill": "WRITE_REQUESTED",
+              "default": "READ_ONLY",
+              "list": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "RecycleBinTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ServiceOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "status": "READ_ONLY",
+              "failed": "READ_ONLY",
+              "restart": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "ServiceRestartTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SslCertTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemLoadTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemdTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "status": "READ_ONLY",
+              "failed": "READ_ONLY",
+              "restart": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "AutonomousOpsTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "WRITE_REQUESTED"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "disk",
+      "success": true,
+      "result": {
+        "ok": true,
+        "action": "disk",
+        "data": {
+          "traceId": "b182d746-024b-443e-a5d6-ab87d0955b26",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"255G\\\",\\\"available\\\":\\\"46G\\\",\\\"usePercent\\\":\\\"85%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"942G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"84K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"544K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"}]\",\"durationMs\":10,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "1",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "1",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 92,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": [
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "4.0K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wsl"
+            },
+            {
+              "filesystem": "drivers",
+              "size": "301G",
+              "used": "255G",
+              "available": "46G",
+              "usePercent": "85%",
+              "mountedOn": "/usr/lib/wsl/drivers"
+            },
+            {
+              "filesystem": "/dev/sdd",
+              "size": "1007G",
+              "used": "15G",
+              "available": "942G",
+              "usePercent": "2%",
+              "mountedOn": "/"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "84K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/wsl/lib"
+            },
+            {
+              "filesystem": "rootfs",
+              "size": "7.6G",
+              "used": "2.7M",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/init"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "544K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/lock"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/shm"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/versions.txt"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/doc"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/qemu"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/1000"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/0"
+            }
+          ],
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "DiskTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "1",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"255G\\\",\\\"available\\\":\\\"46G\\\",\\\"usePercent\\\":\\\"85%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"942G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"84K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"544K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"}]\",\"durationMs\":10,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "HOST",
+            "targetId": "local",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "3083723c354bc24d7619a035938ab44ac86a9d683e37c10943b0ef2e049def19",
+          "toolName": "DiskTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "当前应用运行账号",
+            "reason": ""
+          },
+          "warnings": []
+        }
+      }
+    },
+    {
+      "action": "log",
+      "success": false,
+      "result": {
+        "ok": false,
+        "error_type": "AdapterError",
+        "error": "ThreshCore 拒绝请求 [500]: 路径策略拦截[path-policy-v2-windows-local]: 日志读取路径，请联系管理员调整 agent.paths.* 配置"
+      }
+    },
+    {
+      "action": "service",
+      "success": false,
+      "result": {
+        "ok": false,
+        "error_type": "AdapterError",
+        "error": "只读调用意外进入审批阶段，已停止"
+      }
+    }
+  ],
+  "acceptance": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "platform": {
+        "osName": "Linux",
+        "osVersion": "6.6.87.2-microsoft-standard-WSL2",
+        "distributionId": "ubuntu",
+        "distributionName": "Ubuntu 22.04.5 LTS",
+        "distributionVersion": "22.04",
+        "osRelease": {
+          "VERSION_ID": "22.04",
+          "DISTRIB_DESCRIPTION": "Ubuntu 22.04.5 LTS",
+          "NAME": "Ubuntu",
+          "DISTRIB_RELEASE": "22.04",
+          "HOME_URL": "https://www.ubuntu.com/",
+          "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+          "UBUNTU_CODENAME": "jammy",
+          "DISTRIB_CODENAME": "jammy",
+          "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+          "DISTRIB_ID": "Ubuntu",
+          "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+          "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+          "ID": "ubuntu",
+          "ID_LIKE": "debian",
+          "VERSION_CODENAME": "jammy",
+          "SUPPORT_URL": "https://help.ubuntu.com/"
+        },
+        "osArch": "amd64",
+        "windows": false,
+        "unixLike": true,
+        "kylin": false,
+        "loongArch": false,
+        "deliveryTarget": "Kylin-V11-LoongArch64",
+        "deliveryTargetMatch": false,
+        "javaVersion": "17.0.20.1",
+        "javaVendor": "Ubuntu"
+      },
+      "acceptance": {
+        "expectedArch": "loongarch64",
+        "archMatch": false,
+        "kylinDetected": false,
+        "loongArchDetected": false,
+        "deliveryTargetMatch": false
+      }
+    }
+  },
+  "platform_support": {
+    "DiskTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "当前应用运行账号",
+      "reason": ""
+    },
+    "LogOpsTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "管理员或受控执行账号",
+      "reason": ""
+    },
+    "ServiceOpsTool": {
+      "available": true,
+      "currentPlatform": "linux",
+      "supportedPlatforms": [
+        "windows",
+        "linux"
+      ],
+      "requiredCapabilities": [
+        "systemctl"
+      ],
+      "capabilities": {
+        "windows": false,
+        "linux": true,
+        "powershell": false,
+        "systemctl": true,
+        "journalctl": true,
+        "docker": true,
+        "schtasks": false,
+        "netsh": false,
+        "getService": false
+      },
+      "implementation": "Linux / 麒麟系统命令",
+      "fallbackUsed": false,
+      "requiredPrivilege": "管理员或受控执行账号",
+      "reason": ""
+    }
+  },
+  "status": "failed",
+  "finished_at": 1793875818.157195
+}

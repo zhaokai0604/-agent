@@ -1,0 +1,111 @@
+{
+  "captured_at": 1793876987.1846797,
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "git_branch": "work/aios-g0-20261105",
+  "baseline_commit": "b7c0453e4f07e82a57e644430bd52ba0ad328d96",
+  "kernel_runtime": {
+    "8001": {
+      "integration": "threshcore-readonly-v1",
+      "kernel": "AIOS",
+      "code_sha256": "9330b7abd6632404d2875469385baf132c345d0a292a9195397c71615f721beb",
+      "tools": [
+        "threshcore/read_only"
+      ],
+      "actions": [
+        "catalog",
+        "disk"
+      ],
+      "backend": "http://127.0.0.1:18088/award-log",
+      "write_enabled": false
+    },
+    "8002": {
+      "integration": "threshcore-readonly-v1",
+      "kernel": "AIOS",
+      "code_sha256": "9330b7abd6632404d2875469385baf132c345d0a292a9195397c71615f721beb",
+      "tools": [
+        "threshcore/read_only"
+      ],
+      "actions": [
+        "catalog",
+        "disk",
+        "log",
+        "service"
+      ],
+      "backend": "http://127.0.0.1:8088/award-log",
+      "write_enabled": false
+    }
+  },
+  "benchmark_inflight": {
+    "event_count": 168,
+    "entered_requests": 84,
+    "kernel_peak": 4,
+    "meaning": "Accepted requests including waiting; not GPU decode concurrency"
+  },
+  "model": [
+    {
+      "name": "qwen2.5:7b",
+      "model": "qwen2.5:7b",
+      "modified_at": "2026-11-05T16:16:22.564741+08:00",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    }
+  ],
+  "java_tests": [
+    {
+      "name": "com.award.log.controller.McpProposeControllerTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.award.log.governance.OpsExecutionPipelineCoverageTest",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "hashes_sha256": {
+    "competition/aios-multiagent/integration/benchmark.py": "1c682d423c865325618018c0e2600ec1907fdee996ffdd0d57be27ba94c3f77e",
+    "competition/aios-multiagent/integration/capture_environment.py": "308158af96808ae184e79192bcf980074efcb179d61c3d7620f8d310453df9ec",
+    "competition/aios-multiagent/integration/capture_g0.py": "079be8fd507b78fbaeb7fbca772883218ccc68723c38a558f0b9a695cc41367a",
+    "competition/aios-multiagent/integration/freeze_upstream.py": "460e7b8e54c822205590476f885ffda387a04f911f9571c71b7da13f7900817c",
+    "competition/aios-multiagent/integration/kernel.py": "9330b7abd6632404d2875469385baf132c345d0a292a9195397c71615f721beb",
+    "competition/aios-multiagent/integration/linux_backend.py": "b73542b12e612179a3ab1bf12107ca731e4b89036050f411b23c2964c1d60f51",
+    "competition/aios-multiagent/integration/linux_fixtures.py": "a3b577a5fd272fe4f44ccd64d202b898cd6db688b012ee7fad9a51a69bb55697",
+    "competition/aios-multiagent/integration/linux_probe.py": "4380ee87c2ed9783f9df4e18b1578810f55d47dfefe224f15d906c3135701616",
+    "competition/aios-multiagent/integration/linux_service_check.py": "0b2799997bdc9484eafd30a5660b4a29f382c7ba5d094e8dc01609e71e922464",
+    "competition/aios-multiagent/integration/linux_setup.py": "95eae3c13980ef2a1b7e34491404b052d4ac0cd571634dcb6f6af9e18594c1e3",
+    "competition/aios-multiagent/integration/probe.py": "6c3099b792237aabf93f4666239788ed05573ad4d3b9ecc25667329504773c32",
+    "competition/aios-multiagent/integration/propose_audit.py": "7514aadbc150348c03a5ca2ac540a4a2244581fcd00f04cbdc363bc44fadd516",
+    "competition/aios-multiagent/integration/test_contracts.py": "747f38e5cc944e66899c54143bae8d1af1e4ee74497f9eb9094bece3461b3264",
+    "competition/aios-multiagent/integration/workflow.py": "2a36b9a982792b019b3e6e10fc9b4a487a5c5ff6f2dff1f617441c79515dc2c1",
+    "competition/aios-multiagent/integration/requirements.freeze.txt": "879ee7a0c262594ddaee6a4bcc18dd779d60a5e69b54262d3973a475d9790166",
+    "target/award-log-1.0-SNAPSHOT.jar": "ea6ca834a8c755b7d87d1e3a2d495986d4ed73b05be3b163f7490685a5724e3b"
+  },
+  "linux_jar_sha256": "ea6ca834a8c755b7d87d1e3a2d495986d4ed73b05be3b163f7490685a5724e3b",
+  "limits": [
+    "Ollama remains on Windows",
+    "manual collation repair in isolated Linux schema",
+    "healthy synthetic log only",
+    "negative approval tests only; no approved write executed"
+  ]
+}

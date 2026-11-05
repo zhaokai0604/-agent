@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-11-05T18:46:42.0804647+08:00",
+  "startup_log": [
+    {
+      "line": 1,
+      "value": 1,
+      "source": "Ollama server startup log"
+    },
+    {
+      "line": 18,
+      "value": 1,
+      "source": "Ollama server startup log"
+    }
+  ],
+  "current_shell_env": null,
+  "interpretation": "Server startup log reports effective value. Client/kernel in-flight counts include queue waiting and do not prove GPU execution concurrency."
+}
