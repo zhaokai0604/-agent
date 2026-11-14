@@ -43,7 +43,12 @@ public class MiddlewareEnvironmentPostProcessor implements EnvironmentPostProces
 
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
-        SystemBootstrapSupport.reconcileForCurrentPlatform("startup-auto-reconcile");
+        try {
+            SystemBootstrapSupport.reconcileForCurrentPlatform("startup-auto-reconcile");
+        } catch (IllegalStateException unreadableConfig) {
+            // 此时日志系统尚未初始化；跳过校正以保留损坏的配置文件供人工修复，应用仍可启动。
+            System.err.println("[ThreshCore] 跳过平台配置校正: " + unreadableConfig.getMessage());
+        }
         CompositePropertySource localConfigSource = loadLocalApplicationConfigSource(environment);
         if (localConfigSource != null) {
             addLocalConfigSource(environment, localConfigSource);

@@ -119,6 +119,14 @@ public class OpsGovernanceService {
                 }
                 yield null;
             }
+            case "DockerTool", "ContainerOpsTool" -> {
+                // 容器重启/停止按"服务重启"进入资产分级与准入矩阵，容器名即服务名；
+                // 此前这两个工具直接落到 default -> null，等于完全绕过治理。
+                if (com.award.log.security.effect.ToolOperationPolicy.dockerWriteKind(parameters) != null) {
+                    yield stepOf("RESTART_SERVICE", "", firstParam(parameters, "containerName", "name"));
+                }
+                yield null;
+            }
             default -> null;
         };
     }

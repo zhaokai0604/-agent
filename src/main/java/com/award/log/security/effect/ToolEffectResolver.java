@@ -57,6 +57,11 @@ public class ToolEffectResolver {
                 if (!ToolOperationPolicy.isWriteOperation(tool, parameters)) {
                     yield ToolEffect.observe("CONTAINER", target.isBlank() ? "local" : target);
                 }
+                // 重启容器与重启服务同级（irreversibility 7），否则 PlanEffectGate 的"核心重启"计数会漏掉容器
+                if ("restart".equals(ToolOperationPolicy.dockerWriteKind(parameters))) {
+                    yield new ToolEffect(EffectAction.RESTART, "CONTAINER", target,
+                            7, true, "RESTART_SERVICE");
+                }
                 yield new ToolEffect(EffectAction.KILL, "CONTAINER", target,
                         6, true, "KILL_PROCESS");
             }

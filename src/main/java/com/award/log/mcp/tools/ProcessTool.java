@@ -412,7 +412,7 @@ public class ProcessTool extends AbstractCommandExecutor {
     }
 
     @Tool(name = "terminateProcess",
-            description = "终止进程（写操作）：默认 dryRun 预览；真实结束须 dryRun=false 且 confirmKill=true。禁止结束 PID≤10")
+            description = "终止进程（写操作）：默认 dryRun 预览；真实结束须 dryRun=false 且 confirmKill=true。禁止结束 PID≤10、本服务自身及其祖先进程、sshd/数据库/容器运行时等关键进程")
     public String terminateProcess(
             @ToolParam(description = "进程 PID", required = true) Integer pid,
             @ToolParam(description = "信号：TERM|KILL，默认 TERM", required = false) String signal,
@@ -422,6 +422,10 @@ public class ProcessTool extends AbstractCommandExecutor {
         long startTime = System.currentTimeMillis();
         if (pid == null || pid <= 10) {
             return McpToolResponses.error(objectMapper,"PID 无效或属于受保护范围（须 >10）", startTime);
+        }
+        String protectedReason = rejectKillTarget(pid);
+        if (protectedReason != null) {
+            return McpToolResponses.error(objectMapper, protectedReason, startTime);
         }
         com.award.log.security.ChatWriteExecutionPolicy.ResolvedKill write =
                 com.award.log.security.ChatWriteExecutionPolicy.resolveKill(dryRun, confirmKill);
@@ -445,6 +449,12 @@ public class ProcessTool extends AbstractCommandExecutor {
             preview.put("mode", "DRY-RUN");
             preview.put("pid", pid);
             preview.put("plan", String.join(" ", cmd));
+            // 让确认的人看到"这个 PID 现在到底是什么进程"（PID 可能在预览与确认之间被复用）
+            ProcessHandle.of(pid).ifPresent(h -> {
+                h.info().command().ifPresent(c -> preview.put("targetCommand", c));
+                h.info().startInstant().ifPresent(t -> preview.put("targetStartedAt", t.toString()));
+                h.info().user().ifPresent(u -> preview.put("targetUser", u));
+            });
             String data = objectMapper.writeValueAsString(preview);
             return McpToolResponses.success(objectMapper, data, System.currentTimeMillis() - startTime);
         }
@@ -464,6 +474,56 @@ public class ProcessTool extends AbstractCommandExecutor {
         String data = objectMapper.writeValueAsString(body);
         long duration = System.currentTimeMillis() - startTime;
         return McpToolResponses.success(objectMapper, data, duration);
+    }
+
+    /** 即使 PID>10 也绝不允许由 Agent 结束的进程名（小写、去 .exe）。 */
+    static final java.util.Set<String> PROTECTED_PROCESS_NAMES = java.util.Set.of(
+            "systemd", "init", "sshd", "dockerd", "containerd", "kubelet",
+            "mysqld", "mariadbd", "postgres", "redis-server", "mongod",
+            "csrss", "wininit", "winlogon", "lsass", "services", "smss", "system");
+
+    /**
+     * 终止目标准入：不得是本服务进程自身或其祖先（结束它会让平台自杀/失去管控），
+     * 也不得是 sshd、数据库、容器运行时等关键进程。
+     *
+     * @return 拒绝原因；允许时返回 null（进程不存在或无法识别时不拦截，保持原有行为）
+     */
+    static String rejectKillTarget(long pid) {
+        ProcessHandle self = ProcessHandle.current();
+        if (pid == self.pid()) {
+            return "不能结束本服务自身进程（PID " + pid + "）";
+        }
+        java.util.Optional<ProcessHandle> ancestor = self.parent();
+        while (ancestor.isPresent()) {
+            if (ancestor.get().pid() == pid) {
+                return "不能结束本服务的父/祖先进程（PID " + pid + "）";
+            }
+            ancestor = ancestor.get().parent();
+        }
+        java.util.Optional<ProcessHandle> target = ProcessHandle.of(pid);
+        if (target.isPresent()) {
+            String name = processName(target.get(), pid);
+            if (PROTECTED_PROCESS_NAMES.contains(name)) {
+                return "进程 " + name + "（PID " + pid + "）属于受保护的关键进程，不允许通过 Agent 结束";
+            }
+        }
+        return null;
+    }
+
+    private static String processName(ProcessHandle h, long pid) {
+        String name = h.info().command().map(c -> {
+            String n = c.replace('\\', '/');
+            return n.substring(n.lastIndexOf('/') + 1);
+        }).orElse("");
+        if (name.isBlank() && !OsRuntime.isWindows()) {
+            try {
+                name = java.nio.file.Files.readString(java.nio.file.Path.of("/proc", String.valueOf(pid), "comm")).trim();
+            } catch (Exception ignored) {
+                // 无权限或进程已退出：视为未知
+            }
+        }
+        name = name.toLowerCase(java.util.Locale.ROOT);
+        return name.endsWith(".exe") ? name.substring(0, name.length() - 4) : name;
     }
 
     private boolean isSimulatedDryRun(AbstractCommandExecutor.CommandResult result) {

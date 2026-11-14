@@ -108,7 +108,7 @@ public class DurableLogTaskStore {
     }
 
     private UploadReservation reserveUploadLocked(int userId, String requestKey, String contentHash, String candidateTaskId) {
-        var rows = jdbc.queryForList("SELECT content_sha256,task_id FROM log_upload_request WHERE user_id=? AND request_key=? FOR UPDATE",
+        var rows = jdbc.queryForList("SELECT content_sha256,task_id,created_at FROM log_upload_request WHERE user_id=? AND request_key=? FOR UPDATE",
                 userId, requestKey);
         if (rows.isEmpty()) {
             jdbc.update("INSERT INTO log_upload_request(user_id,request_key,content_sha256,task_id) VALUES(?,?,?,?)",

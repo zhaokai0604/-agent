@@ -7,16 +7,18 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
 /**
- * Drain 在线日志解析完整实现（论文流程，含 Drain 扩展 commonly called Drain+/Spell 家族思路）：
+ * Drain 在线日志解析的工程化实现（标准 Drain 流程 + 容量保护，没有改动 Drain 的聚类算法本身）：
  * <ol>
  *   <li>对原始日志做变量掩码（UUID、IPv4、浮点、整数等）→ 令牌序列</li>
  *   <li>按<strong>令牌个数</strong>分桶（长度树第一层，减少误合并）</li>
@@ -33,7 +35,12 @@ import java.util.regex.Pattern;
  * <ul>
  *   <li>{@code maxTemplates}：全局模板数硬上限，到顶后只并入最近簇、不再 new</li>
  *   <li>{@code maxChildren}：单节点子边上限，过多时走 {@link #PARAM_TOKEN} 边，避免前缀爆炸</li>
+ *   <li>到达 {@code maxTemplates} 后不再永久溢出：按最久未命中（LRU）回收一部分模板，见 {@link #compact(int)}；
+ *       回收后同类日志再次出现会得到新的模板 ID</li>
  * </ul>
+ * <p>
+ * 前缀深度 {@code maxDepth} 默认 4（Drain 论文取 4，即只看前 2 个 token 导航）。深度越大，
+ * 前缀里的非数字变量词（用户名、主机名等）越容易把同一类日志拆成多个模板。
  */
 @Component
 @Qualifier("drainPlusParser")
@@ -47,6 +54,10 @@ public class DrainPlusParser implements DrainParser {
             "(?i)[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}");
     private static final Pattern TOKEN_IPV4 = Pattern.compile(
             "(?<!\\d)(?:\\d{1,3}\\.){3}\\d{1,3}(?!\\d)");
+    /** 0x 前缀十六进制（地址、句柄）。 */
+    private static final Pattern TOKEN_HEX_PREFIXED = Pattern.compile("(?i)\\b0x[0-9a-f]+\\b");
+    /** 16 位及以上的纯十六进制串（trace id、哈希、容器 id 等）；要求至少含一个数字，避免误伤长英文单词。 */
+    private static final Pattern TOKEN_LONG_HEX = Pattern.compile("(?i)(?<![\\w])(?=[0-9a-f]*\\d)[0-9a-f]{16,}(?![\\w])");
     private static final Pattern TOKEN_FLOAT = Pattern.compile("\\d+\\.\\d+");
     private static final Pattern TOKEN_INT = Pattern.compile("\\d+");
 
@@ -65,6 +76,10 @@ public class DrainPlusParser implements DrainParser {
     private final AtomicLong templateCounter = new AtomicLong(1);
     /** 当前存活模板数，与 maxTemplates 比较；达到上限后禁止新建簇 */
     private final AtomicLong liveTemplateCount = new AtomicLong(0);
+    /** 两次回收之间的最短间隔，避免高基数日志下每条日志都触发全树扫描。 */
+    private static final long COMPACT_MIN_INTERVAL_MS = 30_000L;
+    private final AtomicBoolean compacting = new AtomicBoolean(false);
+    private volatile long lastCompactAtMs = 0L;
 
     /** 测试/手工构造：使用默认上限 8000 / 256。 */
     public DrainPlusParser(int maxDepth, int similarityThresholdPercent) {
@@ -73,7 +88,7 @@ public class DrainPlusParser implements DrainParser {
 
     @Autowired
     public DrainPlusParser(
-            @Value("${log.analyzer.drain.max-depth:8}") int maxDepth,
+            @Value("${log.analyzer.drain.max-depth:4}") int maxDepth,
             @Value("${log.analyzer.drain.sim-threshold:50}") int similarityThresholdPercent,
             @Value("${log.analyzer.drain.max-templates:8000}") int maxTemplates,
             @Value("${log.analyzer.drain.max-children:256}") int maxChildren) {
@@ -102,12 +117,16 @@ public class DrainPlusParser implements DrainParser {
             return "EMPTY";
         }
         int len = tokens.length;
+        if (liveTemplateCount.get() >= maxTemplates) {
+            // 必须在持有任何桶锁之前调用：compact 会逐个获取桶锁，调用方持锁会有死锁风险
+            maybeCompact();
+        }
         LengthBucket bucket = lengthBuckets.computeIfAbsent(len, k -> new LengthBucket());
         synchronized (bucket) {
             TrieNode leaf = bucket.walkOrCreateLeaf(tokens, maxDepth, maxChildren);
             return leaf.matchOrCreateCluster(
-                    tokens, raw, onNewTemplate, templateCounter, liveTemplateCount,
-                    similarityThresholdPercent, maxTemplates);
+                    tokens, onNewTemplate, templateCounter, liveTemplateCount,
+                    similarityThresholdPercent, maxTemplates, len);
         }
     }
 
@@ -118,7 +137,8 @@ public class DrainPlusParser implements DrainParser {
         }
         List<TemplateInfo> results = Collections.synchronizedList(new ArrayList<>());
         int nThreads = Math.max(1, threads);
-        int partitionSize = Math.max(1, rawLogs.size() / nThreads);
+        // 向上取整：用向下取整会把 size % nThreads 条尾部日志丢掉
+        int partitionSize = Math.max(1, (rawLogs.size() + nThreads - 1) / nThreads);
 
         Thread[] threadList = new Thread[nThreads];
         for (int t = 0; t < nThreads; t++) {
@@ -145,6 +165,61 @@ public class DrainPlusParser implements DrainParser {
             }
         }
         return results;
+    }
+
+    private void maybeCompact() {
+        long now = System.currentTimeMillis();
+        if (now - lastCompactAtMs < COMPACT_MIN_INTERVAL_MS) {
+            return;
+        }
+        if (!compacting.compareAndSet(false, true)) {
+            return;
+        }
+        try {
+            lastCompactAtMs = now;
+            compact(Math.max(1, maxTemplates / 10));
+        } finally {
+            compacting.set(false);
+        }
+    }
+
+    /**
+     * 回收最久未命中的 {@code target} 个模板（命中数少者优先），返回实际回收数量。
+     * 先在各桶锁内各自拍快照、再逐个桶加锁删除，任何时刻只持有一把桶锁。
+     * 回收后空的 Trie 节点保留（节点数由 maxChildren 与 maxDepth 约束），只释放簇本身。
+     */
+    int compact(int target) {
+        List<LogCluster> all = new ArrayList<>();
+        for (LengthBucket b : lengthBuckets.values()) {
+            synchronized (b) {
+                b.root.collectClusters(all);
+            }
+        }
+        // 先固化排序键：排序期间其他线程仍在更新 lastSeenMs/hits，直接比较会违反 Comparator 契约
+        List<long[]> keys = new ArrayList<>(all.size());
+        for (int i = 0; i < all.size(); i++) {
+            LogCluster c = all.get(i);
+            keys.add(new long[] {c.lastSeenMs, c.hits.get(), i});
+        }
+        keys.sort(Comparator.<long[]>comparingLong(k -> k[0]).thenComparingLong(k -> k[1]));
+        int removed = 0;
+        for (long[] k : keys) {
+            if (removed >= target) {
+                break;
+            }
+            LogCluster c = all.get((int) k[2]);
+            LengthBucket b = lengthBuckets.get(c.tokenCount);
+            if (b == null) {
+                continue;
+            }
+            synchronized (b) {
+                if (c.owner.clusters.remove(c)) {
+                    liveTemplateCount.decrementAndGet();
+                    removed++;
+                }
+            }
+        }
+        return removed;
     }
 
     @Override
@@ -186,6 +261,8 @@ public class DrainPlusParser implements DrainParser {
         }
         s = TOKEN_UUID.matcher(s).replaceAll(PARAM_TOKEN);
         s = TOKEN_IPV4.matcher(s).replaceAll(PARAM_TOKEN);
+        s = TOKEN_HEX_PREFIXED.matcher(s).replaceAll(PARAM_TOKEN);
+        s = TOKEN_LONG_HEX.matcher(s).replaceAll(PARAM_TOKEN);
         s = TOKEN_FLOAT.matcher(s).replaceAll(PARAM_TOKEN);
         s = TOKEN_INT.matcher(s).replaceAll(PARAM_TOKEN);
         s = TOKEN_WHITESPACE.matcher(s).replaceAll(" ").trim();
@@ -247,7 +324,9 @@ public class DrainPlusParser implements DrainParser {
 
         TrieNode walkOrCreateLeaf(String[] tokens, int maxDepth, int maxChildren) {
             TrieNode cur = root;
-            int steps = Math.min(maxDepth, tokens.length);
+            // maxDepth includes the length node and terminal cluster level, so a depth of 4
+            // uses the first two log tokens as prefix edges (Drain's standard convention).
+            int steps = Math.min(Math.max(1, maxDepth - 2), tokens.length);
             for (int i = 0; i < steps; i++) {
                 String key = tokens[i];
                 TrieNode next = cur.children.get(key);
@@ -274,6 +353,13 @@ public class DrainPlusParser implements DrainParser {
             this.key = key;
         }
 
+        void collectClusters(List<LogCluster> out) {
+            out.addAll(clusters);
+            for (TrieNode c : children.values()) {
+                c.collectClusters(out);
+            }
+        }
+
         int countClustersRecursive() {
             int n = clusters.size();
             for (TrieNode c : children.values()) {
@@ -284,12 +370,12 @@ public class DrainPlusParser implements DrainParser {
 
         String matchOrCreateCluster(
                 String[] tokens,
-                String rawLine,
                 Consumer<TemplateInfo> onNewTemplate,
                 AtomicLong templateCounter,
                 AtomicLong liveTemplateCount,
                 int similarityThresholdPercent,
-                int maxTemplates) {
+                int maxTemplates,
+                int tokenCount) {
             double threshold = similarityThresholdPercent / 100.0;
             LogCluster best = null;
             double bestSim = -1.0;
@@ -304,7 +390,7 @@ public class DrainPlusParser implements DrainParser {
             // 相似够高，或已达全局上限：一律并入最近簇，禁止树继续长
             if (best != null && (bestSim >= threshold || atCap)) {
                 best.templateTokens = mergeTemplates(best.templateTokens, tokens);
-                best.representativeLine = rawLine;
+                best.lastSeenMs = System.currentTimeMillis();
                 best.hits.incrementAndGet();
                 return best.templateId;
             }
@@ -314,7 +400,7 @@ public class DrainPlusParser implements DrainParser {
             }
 
             String newId = "TMP-" + templateCounter.getAndIncrement();
-            LogCluster nc = new LogCluster(newId, tokens.clone(), rawLine);
+            LogCluster nc = new LogCluster(newId, tokens.clone(), this, tokenCount);
             clusters.add(nc);
             liveTemplateCount.incrementAndGet();
             if (onNewTemplate != null) {
@@ -327,13 +413,16 @@ public class DrainPlusParser implements DrainParser {
     private static final class LogCluster implements TemplateInfo {
         private final String templateId;
         private volatile String[] templateTokens;
-        private volatile String representativeLine;
+        private final TrieNode owner;
+        private final int tokenCount;
+        private volatile long lastSeenMs = System.currentTimeMillis();
         private final AtomicLong hits = new AtomicLong(1);
 
-        LogCluster(String templateId, String[] templateTokens, String representativeLine) {
+        LogCluster(String templateId, String[] templateTokens, TrieNode owner, int tokenCount) {
             this.templateId = templateId;
             this.templateTokens = templateTokens;
-            this.representativeLine = representativeLine;
+            this.owner = owner;
+            this.tokenCount = tokenCount;
         }
 
         @Override
@@ -341,9 +430,10 @@ public class DrainPlusParser implements DrainParser {
             return templateId;
         }
 
+        /** 当前合并后的模板（变量位为 {@code <*>}），不是某一条原始日志。 */
         @Override
         public String getTemplateText() {
-            return representativeLine != null ? representativeLine : String.join(" ", templateTokens);
+            return String.join(" ", templateTokens);
         }
 
         @Override

@@ -207,7 +207,7 @@ log:
     analyzer:
       drain:
         engine: plus
-        max-depth: 8
+        max-depth: 4
         # 模板合并最小相似度（百分比 1–100），与 Drain 论文中 st 对应；过低易误合并
         sim-threshold: 50
       linux-enhanced: true

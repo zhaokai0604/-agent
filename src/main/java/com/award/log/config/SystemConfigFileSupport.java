@@ -178,6 +178,24 @@ public final class SystemConfigFileSupport {
         }
     }
 
+    /**
+     * 读取后还要改写并保存的场景使用。只有文件确实不存在时才视为空配置；
+     * 文件存在但无法读取或解析时抛出异常，避免以空对象为基础保存而覆盖原有配置。
+     */
+    public static Map<String, Object> readJsonFileForUpdate(Path path) {
+        try (var input = Files.newInputStream(path, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            Map<String, Object> config = OBJECT_MAPPER.readValue(input, MAP_TYPE);
+            if (config == null) {
+                throw new java.io.IOException("配置必须是 JSON 对象");
+            }
+            return config;
+        } catch (java.nio.file.NoSuchFileException missing) {
+            return new LinkedHashMap<>();
+        } catch (java.io.IOException failure) {
+            throw new IllegalStateException("配置文件无法读取，已停止写入以避免覆盖原配置: " + path, failure);
+        }
+    }
+
     public static void writeJsonFile(Path path, Map<String, Object> root) {
         try {
             if (path == null) {

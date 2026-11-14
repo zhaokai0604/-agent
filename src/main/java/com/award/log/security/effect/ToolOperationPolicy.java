@@ -188,4 +188,38 @@ public final class ToolOperationPolicy {
     private static String normalize(String value) {
         return value == null ? "" : value.trim();
     }
+
+    /**
+     * DockerTool / ContainerOpsTool 的"写类型"：{@code restart} | {@code stop} | {@code null}（只读/不明）。
+     * 与 {@link #isWriteOperation} 不同，它只看意图（operation 或 confirmRestart/confirmStop 参数是否出现），
+     * 因此 dry-run 预览也会被治理与计划门按"将要重启/停止容器"评估。
+     */
+    public static String dockerWriteKind(Map<String, Object> params) {
+        if (params == null) {
+            return null;
+        }
+        String op = "";
+        for (String k : new String[] {"operation", "op", "action"}) {
+            Object v = params.get(k);
+            if (v != null && !String.valueOf(v).isBlank()) {
+                op = String.valueOf(v).trim().toLowerCase(java.util.Locale.ROOT);
+                break;
+            }
+        }
+        if (op.contains("restart") || op.contains("重启")) {
+            return "restart";
+        }
+        if (op.contains("stop") || op.contains("停止")) {
+            return "stop";
+        }
+        if (op.isEmpty()) {
+            if (params.containsKey("confirmRestart")) {
+                return "restart";
+            }
+            if (params.containsKey("confirmStop")) {
+                return "stop";
+            }
+        }
+        return null;
+    }
 }

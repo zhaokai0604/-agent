@@ -15,7 +15,7 @@ public interface DrainParser {
 
     String parse(String raw, Consumer<TemplateInfo> onNewTemplate);
 
-    /** 多线程解析一批原始日志，返回本批涉及的模板列表。 */
+    /** 多线程解析一批原始日志，返回本批<b>新创建</b>的模板（命中已有模板的日志不会出现在结果里）；每条日志都会被处理。 */
     List<TemplateInfo> parallelParse(List<String> rawLogs, int threads);
 
     int getTemplateCount();

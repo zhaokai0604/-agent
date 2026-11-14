@@ -64,12 +64,32 @@ public class FailureInsightService {
         if (!enabled || securityCode == null || securityCode.isBlank()) {
             return false;
         }
-        if (!shouldCapture(securityCode)) {
+        // 客户端不可信：该接口任何已登录用户都能调用，而教训文案会注入 Agent 系统提示词。
+        // 因此只接受固定码表里的 securityCode 和已知工具名；userInput / detail 一律不入库，
+        // 落库的 reflection 只来自服务端模板，攻击者无法夹带自由文本，也无法用任意 code 制造无限行。
+        String code = securityCode.trim().toUpperCase(Locale.ROOT);
+        if (!CLIENT_ALLOWED_CODES.contains(code)) {
             return false;
         }
-        captureReject(userInput, securityCode, toolName, detail, "client");
+        if (!shouldCapture(code)) {
+            return false;
+        }
+        String tool = toolName == null ? null : toolName.trim();
+        if (tool == null || !com.award.log.agent.awm.AwmToolProfile.supportedTools().contains(tool)) {
+            tool = null;
+        }
+        captureReject(null, code, tool, null, "client");
         return true;
     }
+
+    /** 允许由前端上报的拦截码（与 FailureInsightReflections 中有模板的码一致）。 */
+    static final java.util.Set<String> CLIENT_ALLOWED_CODES = java.util.Set.of(
+            "INJECTION", "REJECT_INJECTION",
+            "HIGH_INTENT", "REJECT_HIGH_INTENT",
+            "INTENT_TOOL_MISMATCH", "REJECT_INTENT_MISMATCH",
+            "HIGH_RISK_COMMAND", "REJECT_HIGH_RISK_COMMAND",
+            "RISK_SCORE_HIGH", "REJECT_RISK_SCORE",
+            "READ_ONLY_TOOL_SURFACE", "NEED_CONFIRM");
 
     void maybeSeedBootstrap() {
         if (!enabled || !seedOnEmpty || !cache.isEmpty()) {

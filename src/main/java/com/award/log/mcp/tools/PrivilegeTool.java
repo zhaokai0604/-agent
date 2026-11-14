@@ -27,6 +27,10 @@ import java.util.concurrent.Executors;
 @Component
 public class PrivilegeTool extends AbstractCommandExecutor {
 
+    /** 命令名（走 which）：首字符必须是字母数字，禁止以 - 开头的选项注入。 */
+    static final java.util.regex.Pattern SAFE_COMMAND_NAME =
+            java.util.regex.Pattern.compile("^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$");
+
     private final ObjectMapper objectMapper;
     private final MinPrivilegeExecutor minPrivilegeExecutor;
     private final OpsPathPolicy opsPathPolicy;
@@ -80,18 +84,21 @@ public class PrivilegeTool extends AbstractCommandExecutor {
                             "{\"hasPrivilege\":false,\"resource\":\"%s\",\"resolvedPath\":\"%s\",\"action\":\"%s\"," +
                             "\"currentUser\":\"%s\",\"isFile\":true,\"targetUnreachable\":true," +
                             "\"suggestion\":\"目标路径不存在或不可达\"}",
-                            targetResource, targetResource, checkAction, currentUser);
+                            jsonEsc(targetResource), jsonEsc(targetResource), checkAction, currentUser);
                     long duration = System.currentTimeMillis() - startTime;
                     return McpToolResponses.warn(objectMapper, data, duration);
                 }
                 hasPermission = checkFilePermission(targetResource, checkAction);
             } else {
+                if (!SAFE_COMMAND_NAME.matcher(targetResource).matches()) {
+                    return McpToolResponses.error(objectMapper, "命令名称格式无效", startTime);
+                }
                 resolvedPath = findCommandPath(targetResource);
                 if (resolvedPath == null) {
                     String data = String.format(
                         "{\"resource\":\"%s\",\"action\":\"%s\",\"currentUser\":\"%s\"," +
                         "\"hasPrivilege\":false,\"error\":\"命令不存在\",\"suggestion\":\"请检查命令是否已安装\"}",
-                        targetResource, checkAction, currentUser
+                        jsonEsc(targetResource), checkAction, currentUser
                     );
                     long duration = System.currentTimeMillis() - startTime;
                     return McpToolResponses.success(objectMapper, data, duration);
@@ -112,21 +119,21 @@ public class PrivilegeTool extends AbstractCommandExecutor {
                     "{\"hasPrivilege\":false,\"resource\":\"%s\",\"resolvedPath\":\"%s\",\"action\":\"%s\"," +
                     "\"currentUser\":\"%s\",\"isFile\":%s,\"needsSudo\":true," +
                     "\"suggestion\":\"建议使用 sudo 执行: sudo %s\"}",
-                    targetResource, resolvedPath, checkAction, currentUser, isFile, targetResource
+                    jsonEsc(targetResource), jsonEsc(resolvedPath), checkAction, currentUser, isFile, jsonEsc(targetResource)
                 );
             } else if (!hasPermission) {
                 data = String.format(
                     "{\"hasPrivilege\":false,\"resource\":\"%s\",\"resolvedPath\":\"%s\",\"action\":\"%s\"," +
                     "\"currentUser\":\"%s\",\"isFile\":%s,\"needsSudo\":false," +
                     "\"suggestion\":\"当前用户无权限，请联系管理员\"}",
-                    targetResource, resolvedPath, checkAction, currentUser, isFile
+                    jsonEsc(targetResource), jsonEsc(resolvedPath), checkAction, currentUser, isFile
                 );
             } else {
                 data = String.format(
                     "{\"hasPrivilege\":true,\"resource\":\"%s\",\"resolvedPath\":\"%s\",\"action\":\"%s\"," +
                     "\"currentUser\":\"%s\",\"isFile\":%s,\"needsSudo\":false," +
                     "\"suggestion\":\"权限检查通过\"}",
-                    targetResource, resolvedPath, checkAction, currentUser, isFile
+                    jsonEsc(targetResource), jsonEsc(resolvedPath), checkAction, currentUser, isFile
                 );
             }
 
@@ -143,6 +150,31 @@ public class PrivilegeTool extends AbstractCommandExecutor {
     }
 
     /** 裸命令名 vs 文件路径（支持 Unix 绝对路径与 Windows 盘符/UNC）。 */
+    private static String jsonEsc(String v) {
+        if (v == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(v.length() + 8);
+        for (int i = 0; i < v.length(); i++) {
+            char c = v.charAt(i);
+            switch (c) {
+                case '\\' -> sb.append("\\\\");
+                case '"' -> sb.append("\\\"");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                case '\t' -> sb.append("\\t");
+                default -> {
+                    if (c < 0x20) {
+                        sb.append(String.format("\\u%04x", (int) c));
+                    } else {
+                        sb.append(c);
+                    }
+                }
+            }
+        }
+        return sb.toString();
+    }
+
     private boolean isCommand(String path) {
         if (path == null || path.isBlank()) {
             return true;

@@ -29,6 +29,18 @@ public class DockerTool extends AbstractCommandExecutor {
     private static final Pattern CONTAINER_NAME = Pattern.compile("^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$");
     private static final int MAX_OUTPUT = 100_000;
 
+    /** 默认受保护容器：数据库/注册中心/反代/平台自身。可用 agent.docker.protected-pattern 覆盖。 */
+    private static final String DEFAULT_PROTECTED_PATTERN =
+            "(^|[-_.])(mysql|mariadb|postgres|postgresql|redis|mongo|mongodb|etcd|consul|vault|traefik|portainer"
+                    + "|docker|award|threshcore)([-_.0-9]|$)";
+
+    /** 非空时只允许操作这些容器（逗号分隔、精确匹配，忽略大小写）；为空则不启用白名单。 */
+    @org.springframework.beans.factory.annotation.Value("${agent.docker.allowed-containers:}")
+    private String allowedContainers;
+
+    @org.springframework.beans.factory.annotation.Value("${agent.docker.protected-pattern:}")
+    private String protectedPattern;
+
     private final ObjectMapper objectMapper;
     private final MinPrivilegeExecutor minPrivilegeExecutor;
 
@@ -83,6 +95,32 @@ public class DockerTool extends AbstractCommandExecutor {
         return wrapCommandResult("docker-inspect", cmd, r, start, r.success());
     }
 
+    /**
+     * 写操作（restart/stop）的容器准入：受保护容器一律拒绝；若配置了允许清单，则必须在清单内。
+     * 只读 list/inspect 不受限。dry-run 预览同样拒绝，避免预览与真实结果不一致。
+     *
+     * @return 拒绝原因；允许时返回 null
+     */
+    String rejectWriteTarget(String name) {
+        String pat = protectedPattern == null || protectedPattern.isBlank() ? DEFAULT_PROTECTED_PATTERN : protectedPattern;
+        if (Pattern.compile(pat, Pattern.CASE_INSENSITIVE).matcher(name).find()) {
+            return "容器 " + name + " 属于受保护容器（数据库/基础设施/平台自身），不允许通过 Agent 重启或停止";
+        }
+        if (allowedContainers != null && !allowedContainers.isBlank()) {
+            boolean ok = false;
+            for (String a : allowedContainers.split(",")) {
+                if (a.trim().equalsIgnoreCase(name)) {
+                    ok = true;
+                    break;
+                }
+            }
+            if (!ok) {
+                return "容器 " + name + " 不在允许清单（agent.docker.allowed-containers）内";
+            }
+        }
+        return null;
+    }
+
     @Tool(name = "restartDockerContainer",
             description = "重启 Docker 容器（写操作）：默认 dryRun 预览；真实执行需 dryRun=false 且 confirmRestart=true")
     public String restartDockerContainer(
@@ -97,6 +135,10 @@ public class DockerTool extends AbstractCommandExecutor {
         String name = containerName.trim();
         if (!CONTAINER_NAME.matcher(name).matches()) {
             return McpToolResponses.error(objectMapper,"容器名称格式不合法", start);
+        }
+        String denied = rejectWriteTarget(name);
+        if (denied != null) {
+            return McpToolResponses.error(objectMapper, denied, start);
         }
         com.award.log.security.ChatWriteExecutionPolicy.ResolvedRestart write =
                 com.award.log.security.ChatWriteExecutionPolicy.resolveRestart(dryRun, confirmRestart);
@@ -137,6 +179,10 @@ public class DockerTool extends AbstractCommandExecutor {
         String name = containerName.trim();
         if (!CONTAINER_NAME.matcher(name).matches()) {
             return McpToolResponses.error(objectMapper,"容器名称格式不合法", start);
+        }
+        String denied = rejectWriteTarget(name);
+        if (denied != null) {
+            return McpToolResponses.error(objectMapper, denied, start);
         }
         com.award.log.security.ChatWriteExecutionPolicy.ResolvedStop write =
                 com.award.log.security.ChatWriteExecutionPolicy.resolveStop(dryRun, confirmStop);

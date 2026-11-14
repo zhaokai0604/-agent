@@ -26,6 +26,9 @@ import java.util.regex.Pattern;
 @Component
 public class NetworkTool extends AbstractCommandExecutor {
 
+    /** 主机名 / IPv4 / IPv6：首字符必须是字母数字或 ':'（IPv6），不得以 '-' 开头。 */
+    static final Pattern SAFE_HOST = Pattern.compile("^[A-Za-z0-9:][A-Za-z0-9._:%-]{0,252}$");
+
     private static final Pattern PING_LINE_PATTERN = Pattern.compile(
         "(\\d+) packets transmitted, (\\d+) (?:packets )?received, (\\d+(?:\\.\\d+)?)%? packet loss"
     );
@@ -69,8 +72,12 @@ public class NetworkTool extends AbstractCommandExecutor {
         }
 
         String targetHost = target.trim();
+        // 目标会作为 ping/traceroute 的 argv 单参数：禁止以 - 开头（选项注入）及任何非主机名/IP 字符
+        if (!SAFE_HOST.matcher(targetHost).matches()) {
+            return McpToolResponses.error(objectMapper, "目标地址格式无效（仅允许主机名或 IP）", startTime);
+        }
         String diagnoseType = (type != null && !type.isBlank()) ? type.toLowerCase() : "ping";
-        int maxCount = count != null ? count : 4;
+        int maxCount = Math.min(20, Math.max(1, count != null ? count : 4));
 
         log.info("开始网络诊断，目标: {}, 类型: {}, 次数: {}", targetHost, diagnoseType, maxCount);
 

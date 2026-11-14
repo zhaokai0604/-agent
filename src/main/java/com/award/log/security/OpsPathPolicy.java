@@ -35,6 +35,8 @@ public class OpsPathPolicy {
     private List<String> readPrefixes = List.of();
     private List<String> cleanRoots = List.of();
     private List<String> configPrefixes = List.of();
+    /** configPrefixes 中原本以 "/" 结尾的目录型前缀（规范化后的形式），用于目录边界匹配。 */
+    private java.util.Set<String> configDirPrefixes = java.util.Set.of();
     private List<String> deniedSubstrings = List.of();
     private List<String> privilegePrefixes = List.of();
 
@@ -63,6 +65,7 @@ public class OpsPathPolicy {
         cleanRoots = copyNormalize(cfg.getCleanRoots());
         logCleanupRoots = copyNormalize(cfg.getLogCleanupRoots());
         configPrefixes = copyNormalize(cfg.getConfigPrefixes());
+        configDirPrefixes = directoryPrefixes(cfg.getConfigPrefixes());
         deniedSubstrings = copyNormalize(cfg.getDeniedSubstrings());
         privilegePrefixes = copyNormalize(cfg.getPrivilegePrefixes());
         windowsReadPrefixes = copyNormalize(cfg.getWindowsReadPrefixes());
@@ -152,6 +155,18 @@ public class OpsPathPolicy {
                 || normalized.contains("/wer/reportqueue");
     }
 
+    private static java.util.Set<String> directoryPrefixes(List<String> raw) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        if (raw != null) {
+            for (String p : raw) {
+                if (p != null && p.trim().replace('\\', '/').endsWith("/")) {
+                    out.add(normalizeUnixPathValue(normalizeDirPrefix(p.trim())));
+                }
+            }
+        }
+        return out;
+    }
+
     private static List<String> copyNormalize(List<String> raw) {
         List<String> out = new ArrayList<>();
         if (raw == null) {
@@ -214,6 +229,10 @@ public class OpsPathPolicy {
 
     /** 规范化为绝对路径样式（Linux）。 */
     public String normalizeUnixPath(String path) {
+        return normalizeUnixPathValue(path);
+    }
+
+    private static String normalizeUnixPathValue(String path) {
         if (path == null) {
             return "";
         }
@@ -363,7 +382,14 @@ public class OpsPathPolicy {
         }
         for (String prefix : configPrefixes) {
             String px = normalizeUnixPath(prefix);
-            if (norm.equals(px) || norm.startsWith(px)) {
+            boolean dirPrefix = configDirPrefixes.contains(px);
+            if (dirPrefix) {
+                // 目录前缀（如 /etc/nginx/）按目录边界匹配，避免 /etc/nginxevil/x 被放行
+                if (norm.equals(px) || norm.startsWith(px + "/")) {
+                    return true;
+                }
+            } else if (norm.equals(px) || norm.startsWith(px)) {
+                // 文件/词干前缀（/etc/crontab、/etc/cron.、/etc/my.cnf）保持原有"以…开头"语义
                 return true;
             }
         }

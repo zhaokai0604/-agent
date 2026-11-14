@@ -89,8 +89,8 @@ public class SystemConfigService {
     }
 
     public Map<String, Object> saveEffectiveConfig(Map<String, Object> body) {
-        Map<String, Object> overrideRoot = new LinkedHashMap<>(SystemConfigFileSupport.readJsonFile(SystemConfigFileSupport.overrideFile()));
-        Map<String, Object> secretRoot = new LinkedHashMap<>(SystemConfigFileSupport.readJsonFile(SystemConfigFileSupport.secretFile()));
+        Map<String, Object> overrideRoot = new LinkedHashMap<>(SystemConfigFileSupport.readJsonFileForUpdate(SystemConfigFileSupport.overrideFile()));
+        Map<String, Object> secretRoot = new LinkedHashMap<>(SystemConfigFileSupport.readJsonFileForUpdate(SystemConfigFileSupport.secretFile()));
         String savedAt = Instant.now().toString();
 
         saveRuntimeGroup(overrideRoot, SystemConfigFileSupport.nestedMap(body.get("runtime")));

@@ -30,7 +30,7 @@ public final class SystemBootstrapSupport {
         String currentPlatform = windows ? "windows" : "linux";
 
         Map<String, Object> overrideRoot = new LinkedHashMap<>(
-                SystemConfigFileSupport.readJsonFile(SystemConfigFileSupport.overrideFile()));
+                SystemConfigFileSupport.readJsonFileForUpdate(SystemConfigFileSupport.overrideFile()));
         Map<String, Object> collector = new LinkedHashMap<>(
                 SystemConfigFileSupport.nestedMap(overrideRoot.get("collector")));
         Map<String, Object> runtime = new LinkedHashMap<>(
@@ -38,7 +38,7 @@ public final class SystemBootstrapSupport {
         Map<String, Object> compatPathPolicy = new LinkedHashMap<>(
                 SystemConfigFileSupport.nestedMap(overrideRoot.get("pathPolicy")));
         Map<String, Object> pathPolicyFileRoot = new LinkedHashMap<>(
-                SystemConfigFileSupport.readJsonFile(SystemConfigFileSupport.pathPolicyFile()));
+                SystemConfigFileSupport.readJsonFileForUpdate(SystemConfigFileSupport.pathPolicyFile()));
 
         List<String> changedKeys = new ArrayList<>();
         List<String> generatedKeys = new ArrayList<>();
