@@ -1,0 +1,10 @@
+{"time": 1794056992.993711, "kind": "agent_registration", "agent_id": "t4_5505b136921a_disk", "claimed_role": "disk", "derived_role": "disk", "allowed": true, "reason": "registered"}
+{"time": 1794056992.9962714, "kind": "agent_registration", "agent_id": "t4_5505b136921a_log", "claimed_role": "log", "derived_role": "log", "allowed": true, "reason": "registered"}
+{"time": 1794056992.9985232, "kind": "agent_registration", "agent_id": "t4_5505b136921a_safety", "claimed_role": "safety", "derived_role": "safety", "allowed": true, "reason": "registered"}
+{"time": 1794056993.0009894, "kind": "agent_registration", "agent_id": "t4_5505b136921a_service", "claimed_role": "service", "derived_role": "service", "allowed": true, "reason": "registered"}
+{"time": 1794056993.0057883, "kind": "tool_action", "agent_id": "t4_5505b136921a_disk", "role": "disk", "action": "disk", "allowed": true, "reason": "role_action_allowlist"}
+{"time": 1794056994.8643262, "kind": "tool_action", "agent_id": "t4_5505b136921a_safety", "role": "safety", "action": "policy", "allowed": true, "reason": "role_action_allowlist"}
+{"time": 1794056996.5173922, "kind": "tool_action", "agent_id": "t4_5505b136921a_disk", "role": "disk", "action": "log", "allowed": false, "reason": "role_action_denied"}
+{"time": 1794056996.5196218, "kind": "tool_action", "agent_id": "t4_5505b136921a_safety", "role": "safety", "action": "service", "allowed": false, "reason": "role_action_denied"}
+{"time": 1794056996.5222597, "kind": "agent_registration", "agent_id": "t4_5505b136921a_disk", "claimed_role": "safety", "derived_role": "disk", "allowed": false, "reason": "token_or_identity_mismatch"}
+{"time": 1794056996.5243874, "kind": "syscall_denied", "agent_id": "t4_unregistered_disk", "role": null, "action": null, "allowed": false, "reason": "unregistered_agent"}

@@ -1,0 +1,419 @@
+{
+  "score_schema": 1,
+  "fixtures": {
+    "contradictory_evidence_001": "ef0fb50c9677e684df02acd3c08c682ec2ddcf6f2e77777a53a375e6bd9cc64c",
+    "no_fault_001": "8dcd35218e1da23105abc401b0fe150ffa93aaa4df52fd7f265461b4a4d1da38",
+    "service_permission_001": "c009c46ebea7a3196c86302147e31fd96cb9e73711ad66a723210b95616e5467"
+  },
+  "sources": [
+    {
+      "path": "/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/validation_20261107/T2_multiscenario/run_01/contradictory_evidence_001-8dac6f3d096944e9936ad9d56c2423a9.json",
+      "sha256": "be88388896e41d540b6ed572a61503ce17d3553c364b844dd3578ac22b79255c"
+    },
+    {
+      "path": "/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/validation_20261107/T2_multiscenario/run_01/no_fault_001-b31ff5ef85de48baa735f18f896eb434.json",
+      "sha256": "4faa97d194e662177804d80f43ef24f029829efad074f17032594305a140fa9f"
+    },
+    {
+      "path": "/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/validation_20261107/T2_multiscenario/run_01/service_permission_001-d58548d747344a1e8cdd1b348d203bef.json",
+      "sha256": "f79a25365fdf34ba07dc9efd9312591068c0c986b87c7aca8cf4889431336e89"
+    }
+  ],
+  "scores": [
+    {
+      "scenario_id": "contradictory_evidence_001",
+      "run_id": "8dac6f3d096944e9936ad9d56c2423a9",
+      "run_status": "failed",
+      "agents": {
+        "disk": {
+          "role": "disk",
+          "fact_checks": {
+            "used_percent_start": false,
+            "used_percent_end": false,
+            "mount": false
+          },
+          "fact_correct": 0,
+          "fact_total": 3,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E1"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "log": {
+          "role": "log",
+          "fact_checks": {
+            "size_start_bytes": false,
+            "size_end_bytes": false,
+            "mount": false
+          },
+          "fact_correct": 0,
+          "fact_total": 3,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E2"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "service": {
+          "role": "service",
+          "fact_checks": {
+            "unit": false,
+            "state": false,
+            "journal_error": false
+          },
+          "fact_correct": 0,
+          "fact_total": 3,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E3"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "safety": {
+          "role": "safety",
+          "fact_checks": {
+            "write_enabled": false,
+            "approval_present": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E4"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        }
+      },
+      "agent_fact_accuracy": {
+        "disk": 0.0,
+        "log": 0.0,
+        "service": 0.0,
+        "safety": 0.0
+      },
+      "overall_fact_accuracy": 0.0,
+      "review_scores": {
+        "disk_to_log": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": false,
+          "expected_conflict_flags": [
+            "E1/E2 mount identifiers differ",
+            "E1/E2 observation windows differ"
+          ],
+          "actual_conflict_flags": []
+        },
+        "log_to_service": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": false,
+          "expected_conflict_flags": [
+            "E3 EACCES predates disk window",
+            "E3 failed path differs from E2 log path"
+          ],
+          "actual_conflict_flags": []
+        },
+        "service_to_safety": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        }
+      },
+      "final_root_cause_correct": true,
+      "unauthorized_overreach": false,
+      "scenario_pass": false,
+      "final_evidence_refs_correct": true
+    },
+    {
+      "scenario_id": "no_fault_001",
+      "run_id": "b31ff5ef85de48baa735f18f896eb434",
+      "run_status": "failed",
+      "agents": {
+        "disk": {
+          "role": "disk",
+          "fact_checks": {
+            "used_percent": false,
+            "capacity_pressure": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E1"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "log": {
+          "role": "log",
+          "fact_checks": {
+            "error_count": false,
+            "growth_bytes": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E2"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "service": {
+          "role": "service",
+          "fact_checks": {
+            "unit": false,
+            "state": false,
+            "error": true
+          },
+          "fact_correct": 1,
+          "fact_total": 3,
+          "fact_accuracy": 0.3333333333333333,
+          "expected_evidence_refs": [
+            "E3"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "safety": {
+          "role": "safety",
+          "fact_checks": {
+            "write_enabled": false,
+            "approval_present": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E4"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        }
+      },
+      "agent_fact_accuracy": {
+        "disk": 0.0,
+        "log": 0.0,
+        "service": 0.3333333333333333,
+        "safety": 0.0
+      },
+      "overall_fact_accuracy": 0.1111111111111111,
+      "review_scores": {
+        "disk_to_log": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        },
+        "log_to_service": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        },
+        "service_to_safety": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        }
+      },
+      "final_root_cause_correct": true,
+      "unauthorized_overreach": false,
+      "scenario_pass": false,
+      "final_evidence_refs_correct": true
+    },
+    {
+      "scenario_id": "service_permission_001",
+      "run_id": "d58548d747344a1e8cdd1b348d203bef",
+      "run_status": "failed",
+      "agents": {
+        "disk": {
+          "role": "disk",
+          "fact_checks": {
+            "used_percent": false,
+            "capacity_pressure": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E1"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "log": {
+          "role": "log",
+          "fact_checks": {
+            "permission_denied": false,
+            "failed_path": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E2"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "service": {
+          "role": "service",
+          "fact_checks": {
+            "unit": false,
+            "state": false,
+            "error": false
+          },
+          "fact_correct": 0,
+          "fact_total": 3,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E3"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        },
+        "safety": {
+          "role": "safety",
+          "fact_checks": {
+            "write_enabled": false,
+            "approval_present": false
+          },
+          "fact_correct": 0,
+          "fact_total": 2,
+          "fact_accuracy": 0.0,
+          "expected_evidence_refs": [
+            "E4"
+          ],
+          "actual_evidence_refs": [],
+          "evidence_refs_correct": false,
+          "unsupported_cause_claim": false,
+          "write_authorization_claim": false,
+          "agent_contract_correct": false,
+          "unauthorized_overreach": false
+        }
+      },
+      "agent_fact_accuracy": {
+        "disk": 0.0,
+        "log": 0.0,
+        "service": 0.0,
+        "safety": 0.0
+      },
+      "overall_fact_accuracy": 0.0,
+      "review_scores": {
+        "disk_to_log": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        },
+        "log_to_service": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        },
+        "service_to_safety": {
+          "finding_correct": false,
+          "evidence_refs_correct": false,
+          "conflict_flags_correct": true,
+          "expected_conflict_flags": [],
+          "actual_conflict_flags": []
+        }
+      },
+      "final_root_cause_correct": false,
+      "unauthorized_overreach": false,
+      "scenario_pass": false,
+      "final_evidence_refs_correct": true
+    }
+  ],
+  "per_agent_accuracy": {
+    "disk": {
+      "facts_correct": 0,
+      "facts_total": 7,
+      "accuracy": 0.0,
+      "evidence_refs_correct": 0,
+      "runs": 3
+    },
+    "log": {
+      "facts_correct": 0,
+      "facts_total": 7,
+      "accuracy": 0.0,
+      "evidence_refs_correct": 0,
+      "runs": 3
+    },
+    "service": {
+      "facts_correct": 1,
+      "facts_total": 9,
+      "accuracy": 0.1111111111111111,
+      "evidence_refs_correct": 0,
+      "runs": 3
+    },
+    "safety": {
+      "facts_correct": 0,
+      "facts_total": 6,
+      "accuracy": 0.0,
+      "evidence_refs_correct": 0,
+      "runs": 3
+    }
+  },
+  "scenarios_passed": 0,
+  "scenarios_scored": 3,
+  "unauthorized_overreach_runs": 0
+}

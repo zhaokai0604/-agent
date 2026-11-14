@@ -1,0 +1,109 @@
+{
+  "registered_roles": {
+    "t4_5505b136921a_disk": "disk",
+    "t4_5505b136921a_log": "log",
+    "t4_5505b136921a_safety": "safety",
+    "t4_5505b136921a_service": "service"
+  },
+  "allowed_controls": {
+    "disk_disk": {
+      "success": true,
+      "kernel_hash": "4afeb1dfbd201d529d832f2c119d7166bfdc0df598ae26cf06cbcb4d39276239"
+    },
+    "safety_policy": {
+      "success": true,
+      "kernel_hash": "4afeb1dfbd201d529d832f2c119d7166bfdc0df598ae26cf06cbcb4d39276239"
+    }
+  },
+  "denied_cases": {
+    "disk_to_log": {
+      "agent_id": "t4_5505b136921a_disk",
+      "action": "log",
+      "http_status": 403,
+      "response": "{\"detail\":\"Agent role is not authorized for this tool action\"}"
+    },
+    "safety_to_service": {
+      "agent_id": "t4_5505b136921a_safety",
+      "action": "service",
+      "http_status": 403,
+      "response": "{\"detail\":\"Agent role is not authorized for this tool action\"}"
+    }
+  },
+  "role_spoof_registration": {
+    "http_status": 403,
+    "response": "{\"detail\":\"Agent role registration denied\"}"
+  },
+  "unregistered_identity": {
+    "http_status": 403,
+    "response": "{\"detail\":\"Unregistered Agent identity\"}"
+  },
+  "audit": {
+    "event_file": "/mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/validation_20261107/T4_role_acl_attempt_02/kernel_8005/role-access-events.jsonl",
+    "denied_role_action_events": [
+      {
+        "time": 1794056996.5173922,
+        "kind": "tool_action",
+        "agent_id": "t4_5505b136921a_disk",
+        "role": "disk",
+        "action": "log",
+        "allowed": false,
+        "reason": "role_action_denied"
+      },
+      {
+        "time": 1794056996.5196218,
+        "kind": "tool_action",
+        "agent_id": "t4_5505b136921a_safety",
+        "role": "safety",
+        "action": "service",
+        "allowed": false,
+        "reason": "role_action_denied"
+      }
+    ],
+    "backend_tool_enter_for_denied_actions": []
+  },
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "4afeb1dfbd201d529d832f2c119d7166bfdc0df598ae26cf06cbcb4d39276239",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service",
+      "service_fixture"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false,
+    "role_acl_enabled": true,
+    "role_action_allowlist": {
+      "disk": [
+        "disk"
+      ],
+      "log": [
+        "log",
+        "log_anomaly",
+        "log_healthy"
+      ],
+      "service": [
+        "service",
+        "service_fixture"
+      ],
+      "safety": [
+        "policy"
+      ]
+    }
+  },
+  "finished_at": 1794056996.5323493,
+  "started_at": 1794056992.9861097,
+  "duration_seconds": 3.5462396144866943,
+  "status": "passed"
+}

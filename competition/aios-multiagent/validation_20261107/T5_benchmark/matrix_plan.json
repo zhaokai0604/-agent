@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-11-07T21:22:10.3474022+08:00",
+  "trials_per_group": 10,
+  "scenario_count": 3,
+  "conditions": [
+    "single",
+    "multi1",
+    "multi4"
+  ],
+  "measurement_groups": 9,
+  "expected_runs": 90,
+  "interleaving": "within each scenario and trial, rotate condition order by (trial+scenario index) mod 3",
+  "warmup": "one successful AIOS model call, separately recorded and excluded from timing groups"
+}

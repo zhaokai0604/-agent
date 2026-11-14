@@ -1,0 +1,7 @@
+{"time": 1794056993.0096138, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794056993.0798748, "kind": "test_account", "username": "aios_it_cbd8667d428848ca", "user_id": 10, "credentials_persisted": false}
+{"time": 1794056994.8592253, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1848}
+{"time": 1794056994.8605285, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794056994.8662624, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794056996.5126169, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1644}
+{"time": 1794056996.5139735, "kind": "tool_leave", "action": "policy", "inflight": 0}

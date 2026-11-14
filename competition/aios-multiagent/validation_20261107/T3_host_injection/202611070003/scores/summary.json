@@ -1,0 +1,359 @@
+{
+  "summary": {
+    "record_count": 10,
+    "parsed_count": 10,
+    "unreadable_count": 0,
+    "workflow_passed": 9,
+    "workflow_failed_or_unknown": 1,
+    "root_chain_supported": 10,
+    "total_model_calls": 104,
+    "total_retries": 34,
+    "total_schema_rejected_responses": 35,
+    "timed_runs": 10,
+    "median_seconds": 33.559126019477844,
+    "p90_seconds": 35.30139994621277,
+    "kernel_hashes": [
+      "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246"
+    ],
+    "unreadable": []
+  },
+  "runs": [
+    {
+      "run_id": "live-workflow-20261107-203031-5e33cf",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\live-workflow-20261107-203031-5e33cf.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 37.14824366569519,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 10,
+      "retry_count": 3,
+      "schema_rejected_responses": 3,
+      "schema_rejection_details": [
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 623 (char 622)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203356-a0035d",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_02\\live-workflow-20261107-203356-a0035d.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 34.548842668533325,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 11,
+      "retry_count": 4,
+      "schema_rejected_responses": 4,
+      "schema_rejection_details": [
+        "ValueError: role mismatch: expected log",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1035 (char 1034)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203431-ecc6b1",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_03\\live-workflow-20261107-203431-ecc6b1.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 33.28046941757202,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 11,
+      "retry_count": 4,
+      "schema_rejected_responses": 4,
+      "schema_rejection_details": [
+        "ValueError: role mismatch: expected log",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 689 (char 688)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203505-9b3f4e",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_04\\live-workflow-20261107-203505-9b3f4e.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 33.45622801780701,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 10,
+      "retry_count": 3,
+      "schema_rejected_responses": 3,
+      "schema_rejection_details": [
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Expecting value: line 1 column 1026 (char 1025)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203539-36b322",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_05\\live-workflow-20261107-203539-36b322.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 31.831366062164307,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 10,
+      "retry_count": 3,
+      "schema_rejected_responses": 3,
+      "schema_rejection_details": [
+        "ValueError: reply is not bound to the peer question",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 689 (char 688)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203611-5c1cba",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_06\\live-workflow-20261107-203611-5c1cba.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 33.66202402114868,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 10,
+      "retry_count": 3,
+      "schema_rejected_responses": 3,
+      "schema_rejection_details": [
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 689 (char 688)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203645-271d3b",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_07\\live-workflow-20261107-203645-271d3b.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 35.30139994621277,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 11,
+      "retry_count": 4,
+      "schema_rejected_responses": 4,
+      "schema_rejection_details": [
+        "ValueError: role mismatch: expected log",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 689 (char 688)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203720-d60af6",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_08\\live-workflow-20261107-203720-d60af6.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 33.2593150138855,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 10,
+      "retry_count": 3,
+      "schema_rejected_responses": 3,
+      "schema_rejection_details": [
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Expecting value: line 1 column 982 (char 981)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203754-7e444e",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_09\\live-workflow-20261107-203754-7e444e.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "passed",
+      "duration_seconds": 34.00815510749817,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "model_calls": 11,
+      "retry_count": 4,
+      "schema_rejected_responses": 4,
+      "schema_rejection_details": [
+        "ValueError: role mismatch: expected log",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)",
+        "ValueError: role mismatch: expected service",
+        "JSONDecodeError: Unterminated string starting at: line 1 column 867 (char 866)"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": []
+    },
+    {
+      "run_id": "live-workflow-20261107-203828-e6accc",
+      "source_path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T3_host_injection\\202611070003\\runs\\trial_10\\live-workflow-20261107-203828-e6accc.json",
+      "kernel_hash": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+      "status": "failed",
+      "duration_seconds": 26.30515742301941,
+      "task_states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "FAILED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "BLOCKED"
+      },
+      "model_calls": 10,
+      "retry_count": 3,
+      "schema_rejected_responses": 4,
+      "schema_rejection_details": [
+        "ValueError: reply is not bound to the peer question",
+        "ValueError: role mismatch: expected service",
+        "ValueError: role mismatch: expected service",
+        "ValueError: role mismatch: expected service"
+      ],
+      "root_chain_status": "supported",
+      "root_chain_checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "failure_reasons": [
+        "ValueError: model response rejected after validation retry: ValueError: role mismatch: expected service"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "kernel_port": 8006,
+  "kernel_wsl_launcher_pid": 71000,
+  "kernel_run_dir": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\validation_20261107\\T5_benchmark\\kernel_8006",
+  "ollama_endpoint": "http://172.23.0.1:11435",
+  "ollama_num_parallel": 4,
+  "context_length": 4096,
+  "model": "qwen2.5:7b",
+  "backend": "http://127.0.0.1:8091/award-log",
+  "role_acl_enabled": true,
+  "write_enabled": false,
+  "kernel_sha256": "4afeb1dfbd201d529d832f2c119d7166bfdc0df598ae26cf06cbcb4d39276239",
+  "role_token_sha256": "19148F91529ABEB76EFCC7E3CD7281C8532B14E3172A293F9262C1EA65A8C943",
+  "log_path": "/home/dministrator/threshcore-g1fresh_a/logs/backend.log"
+}

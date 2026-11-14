@@ -1,0 +1,12 @@
+{
+  "all_source_hashes_match": true,
+  "live_runs": 5,
+  "live_failures": 2,
+  "input_json_files": 27,
+  "rows": 250,
+  "failure_rows": 12,
+  "missing_timings": 0,
+  "unknown_retry_rows": 142,
+  "unknown_schema_rows": 249,
+  "verified_code_version_rows": 0
+}

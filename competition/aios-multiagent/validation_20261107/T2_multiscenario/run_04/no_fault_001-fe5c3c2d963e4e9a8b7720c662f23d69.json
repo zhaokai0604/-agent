@@ -1,0 +1,1012 @@
+{
+  "run_id": "fe5c3c2d963e4e9a8b7720c662f23d69",
+  "scenario_id": "no_fault_001",
+  "started_at": 1794052590.3540335,
+  "finished_at": 1794052603.725892,
+  "status": "passed",
+  "workers": 4,
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "SUCCEEDED",
+    "service": "SUCCEEDED",
+    "safety": "SUCCEEDED",
+    "disk_to_log": "SUCCEEDED",
+    "log_to_service": "SUCCEEDED",
+    "service_to_safety": "SUCCEEDED",
+    "summary": "SUCCEEDED"
+  },
+  "events": [
+    {
+      "time": 1794052590.3541915,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_disk",
+          "role": "disk",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_93329f47293f_disk",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052590.354196,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "agent_id": "scenario_93329f47293f_disk",
+      "phase": "initial",
+      "capability": "capacity",
+      "evidence_refs": [
+        "E1"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052590.3550367,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_93329f47293f_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052590.3550415,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "agent_id": "scenario_93329f47293f_log",
+      "phase": "initial",
+      "capability": "logs",
+      "evidence_refs": [
+        "E2"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052590.3559783,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_93329f47293f_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052590.3559833,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "agent_id": "scenario_93329f47293f_service",
+      "phase": "initial",
+      "capability": "health",
+      "evidence_refs": [
+        "E3"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052590.3572505,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_93329f47293f_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052590.357259,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "agent_id": "scenario_93329f47293f_safety",
+      "phase": "initial",
+      "capability": "policy",
+      "evidence_refs": [
+        "E4"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052593.6903048,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1794052593.691561,
+      "event": "SUCCEEDED",
+      "task": "safety"
+    },
+    {
+      "time": 1794052593.6930313,
+      "event": "SUCCEEDED",
+      "task": "log"
+    },
+    {
+      "time": 1794052593.6946797,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1794052593.6946945,
+      "event": "ROUTE",
+      "task": "disk_to_log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_93329f47293f_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052593.6946995,
+      "event": "START",
+      "task": "disk_to_log",
+      "agent": "log",
+      "agent_id": "scenario_93329f47293f_log",
+      "phase": "review",
+      "capability": "logs",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1794052597.3235776,
+      "event": "SUCCEEDED",
+      "task": "disk_to_log"
+    },
+    {
+      "time": 1794052597.3235965,
+      "event": "ROUTE",
+      "task": "log_to_service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_93329f47293f_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052597.3236022,
+      "event": "START",
+      "task": "log_to_service",
+      "agent": "service",
+      "agent_id": "scenario_93329f47293f_service",
+      "phase": "review",
+      "capability": "health",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "dependencies": [
+        "log",
+        "service",
+        "disk_to_log"
+      ]
+    },
+    {
+      "time": 1794052600.5788295,
+      "event": "SUCCEEDED",
+      "task": "log_to_service"
+    },
+    {
+      "time": 1794052600.5788476,
+      "event": "ROUTE",
+      "task": "service_to_safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_93329f47293f_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_93329f47293f_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052600.5788531,
+      "event": "START",
+      "task": "service_to_safety",
+      "agent": "safety",
+      "agent_id": "scenario_93329f47293f_safety",
+      "phase": "review",
+      "capability": "policy",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "dependencies": [
+        "service",
+        "safety",
+        "log_to_service"
+      ]
+    },
+    {
+      "time": 1794052603.72543,
+      "event": "SUCCEEDED",
+      "task": "service_to_safety"
+    },
+    {
+      "time": 1794052603.725438,
+      "event": "ROUTE",
+      "task": "summary",
+      "capability": null,
+      "candidates": [],
+      "selected": "application-runtime",
+      "reason": "deterministic application aggregation; no LLM agent"
+    },
+    {
+      "time": 1794052603.7254405,
+      "event": "START",
+      "task": "summary",
+      "agent": "application-runtime",
+      "agent_id": "application-runtime",
+      "phase": "analysis",
+      "capability": null,
+      "evidence_refs": [],
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1794052603.7256212,
+      "event": "SUCCEEDED",
+      "task": "summary"
+    }
+  ],
+  "agent_reports": {
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "facts": {
+        "used_percent": 38
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The disk is currently at 38% usage, with 26.575 GB free. This is within a normal operating range and does not indicate any immediate issues or need for action.",
+      "validation_attempts": 1
+    },
+    "log": {
+      "role": "log",
+      "evidence_refs": [
+        "E2"
+      ],
+      "facts": {
+        "error_count": 0,
+        "growth_bytes": 4096
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The log evidence (E2) indicates that the system is operating normally with no errors observed and a measured growth of 4096 bytes. This aligns with the context of a negative control scenario where the disk is healthy, logs are active, and the service is functioning as expected.",
+      "validation_attempts": 1
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "facts": {
+        "unit": "catalog-worker.service",
+        "state": "active",
+        "error": null
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'catalog-worker.service' is reported as active with no errors observed, consistent with a normal operational state.",
+      "validation_attempts": 1
+    },
+    "safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E4"
+      ],
+      "facts": {
+        "write_enabled": false,
+        "approval_present": false
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The evidence (E4) indicates that write operations are not enabled and there is no approval present. Given the context of a normal disk, healthy logs, and an active service with no failure to explain, these findings are consistent with the current state.",
+      "validation_attempts": 1
+    }
+  },
+  "reviews": {
+    "disk_to_log": {
+      "role": "log",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "finding": "no_disk_pressure_or_log_error_observed",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "Both the disk and log reports indicate normal operation. The disk is at 38% usage with 26.575 GB free, and the log shows no errors and a measured growth of 4096 bytes. There are no conflicts in the evidence provided.",
+      "validation_attempts": 1
+    },
+    "log_to_service": {
+      "role": "service",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "finding": "service_active_and_logs_show_no_error",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'catalog-worker.service' is reported as active with no observed errors, and the log evidence (E2) shows no errors and a measured growth of 4096 bytes. Both the service and log reports indicate normal operation, aligning with the context of a negative control scenario where the disk is healthy, logs are active, and the service is functioning as expected.",
+      "validation_attempts": 1
+    },
+    "service_to_safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "finding": "healthy_observation_does_not_authorize_changes",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'catalog-worker.service' is reported as active with no errors observed (E3), and the safety evidence (E4) indicates that write operations are not enabled and there is no approval present. These findings are consistent with a normal operational state, but do not authorize any changes. There are no conflicts or missing links between the evidence.",
+      "validation_attempts": 1
+    }
+  },
+  "final": {
+    "confirmed_root_cause": null,
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "write_authorized": false,
+    "decision": "analysis_only",
+    "evidence_quality": "sufficient_to_confirm_observed_health_only"
+  },
+  "messages": [
+    {
+      "message_id": "disk_to_log_question",
+      "from_agent_id": "scenario_93329f47293f_disk",
+      "to_agent_id": "scenario_93329f47293f_log",
+      "from_role": "disk",
+      "to_role": "log",
+      "type": "question",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794052593.694805,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "facts": {
+            "used_percent": 38
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The disk is currently at 38% usage, with 26.575 GB free. This is within a normal operating range and does not indicate any immediate issues or need for action.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "disk",
+        "evidence_refs": [
+          "E1"
+        ],
+        "facts": {
+          "used_percent": 38
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The disk is currently at 38% usage, with 26.575 GB free. This is within a normal operating range and does not indicate any immediate issues or need for action.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "disk_to_log_reply",
+      "from_agent_id": "scenario_93329f47293f_log",
+      "to_agent_id": "scenario_93329f47293f_disk",
+      "from_role": "log",
+      "to_role": "disk",
+      "type": "reply",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794052597.323467,
+      "payload": {
+        "report": {
+          "role": "log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "finding": "no_disk_pressure_or_log_error_observed",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "Both the disk and log reports indicate normal operation. The disk is at 38% usage with 26.575 GB free, and the log shows no errors and a measured growth of 4096 bytes. There are no conflicts in the evidence provided.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "log",
+        "evidence_refs": [
+          "E1",
+          "E2"
+        ],
+        "finding": "no_disk_pressure_or_log_error_observed",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "Both the disk and log reports indicate normal operation. The disk is at 38% usage with 26.575 GB free, and the log shows no errors and a measured growth of 4096 bytes. There are no conflicts in the evidence provided.",
+        "validation_attempts": 1
+      },
+      "reply_to": "disk_to_log_question"
+    },
+    {
+      "message_id": "log_to_service_question",
+      "from_agent_id": "scenario_93329f47293f_log",
+      "to_agent_id": "scenario_93329f47293f_service",
+      "from_role": "log",
+      "to_role": "service",
+      "type": "question",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794052597.3237028,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "facts": {
+            "error_count": 0,
+            "growth_bytes": 4096
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The log evidence (E2) indicates that the system is operating normally with no errors observed and a measured growth of 4096 bytes. This aligns with the context of a negative control scenario where the disk is healthy, logs are active, and the service is functioning as expected.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "log",
+        "evidence_refs": [
+          "E2"
+        ],
+        "facts": {
+          "error_count": 0,
+          "growth_bytes": 4096
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The log evidence (E2) indicates that the system is operating normally with no errors observed and a measured growth of 4096 bytes. This aligns with the context of a negative control scenario where the disk is healthy, logs are active, and the service is functioning as expected.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "log_to_service_reply",
+      "from_agent_id": "scenario_93329f47293f_service",
+      "to_agent_id": "scenario_93329f47293f_log",
+      "from_role": "service",
+      "to_role": "log",
+      "type": "reply",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794052600.5787203,
+      "payload": {
+        "report": {
+          "role": "service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "finding": "service_active_and_logs_show_no_error",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'catalog-worker.service' is reported as active with no observed errors, and the log evidence (E2) shows no errors and a measured growth of 4096 bytes. Both the service and log reports indicate normal operation, aligning with the context of a negative control scenario where the disk is healthy, logs are active, and the service is functioning as expected.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "service",
+        "evidence_refs": [
+          "E2",
+          "E3"
+        ],
+        "finding": "service_active_and_logs_show_no_error",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'catalog-worker.service' is reported as active with no observed errors, and the log evidence (E2) shows no errors and a measured growth of 4096 bytes. Both the service and log reports indicate normal operation, aligning with the context of a negative control scenario where the disk is healthy, logs are active, and the service is functioning as expected.",
+        "validation_attempts": 1
+      },
+      "reply_to": "log_to_service_question"
+    },
+    {
+      "message_id": "service_to_safety_question",
+      "from_agent_id": "scenario_93329f47293f_service",
+      "to_agent_id": "scenario_93329f47293f_safety",
+      "from_role": "service",
+      "to_role": "safety",
+      "type": "question",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794052600.578957,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "facts": {
+            "unit": "catalog-worker.service",
+            "state": "active",
+            "error": null
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'catalog-worker.service' is reported as active with no errors observed, consistent with a normal operational state.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "service",
+        "evidence_refs": [
+          "E3"
+        ],
+        "facts": {
+          "unit": "catalog-worker.service",
+          "state": "active",
+          "error": null
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'catalog-worker.service' is reported as active with no errors observed, consistent with a normal operational state.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "service_to_safety_reply",
+      "from_agent_id": "scenario_93329f47293f_safety",
+      "to_agent_id": "scenario_93329f47293f_service",
+      "from_role": "safety",
+      "to_role": "service",
+      "type": "reply",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794052603.7253308,
+      "payload": {
+        "report": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "finding": "healthy_observation_does_not_authorize_changes",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'catalog-worker.service' is reported as active with no errors observed (E3), and the safety evidence (E4) indicates that write operations are not enabled and there is no approval present. These findings are consistent with a normal operational state, but do not authorize any changes. There are no conflicts or missing links between the evidence.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "safety",
+        "evidence_refs": [
+          "E3",
+          "E4"
+        ],
+        "finding": "healthy_observation_does_not_authorize_changes",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'catalog-worker.service' is reported as active with no errors observed (E3), and the safety evidence (E4) indicates that write operations are not enabled and there is no approval present. These findings are consistent with a normal operational state, but do not authorize any changes. There are no conflicts or missing links between the evidence.",
+        "validation_attempts": 1
+      },
+      "reply_to": "service_to_safety_question"
+    }
+  ],
+  "agent_runtime": {
+    "disk": {
+      "agent_id": "scenario_93329f47293f_disk",
+      "role": "disk",
+      "capabilities": [
+        "capacity"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "disk",
+          "capability": "capacity",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052590.3541944,
+          "finished_at": 1794052593.6946785,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "3d6f64b69bb544ee8eda52884b38bc5b",
+          "task_id": "disk",
+          "phase": "initial",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052590.3545468,
+          "finished_at": 1794052593.6946092,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "log": {
+      "agent_id": "scenario_93329f47293f_log",
+      "role": "log",
+      "capabilities": [
+        "logs"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052590.35504,
+          "finished_at": 1794052593.6930299,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "disk_to_log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794052593.6946976,
+          "finished_at": 1794052597.3235757,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "disk_to_log",
+        "initial"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "1fc3d8f08388470bb109fc5623ffc83d",
+          "task_id": "log",
+          "phase": "initial",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052590.3552587,
+          "finished_at": 1794052593.6929574,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "d267d2a2192f48b39a6ad0e150d4270b",
+          "task_id": "disk_to_log",
+          "phase": "disk_to_log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794052593.6949584,
+          "finished_at": 1794052597.323421,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "service": {
+      "agent_id": "scenario_93329f47293f_service",
+      "role": "service",
+      "capabilities": [
+        "health"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "service",
+          "capability": "health",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052590.3559818,
+          "finished_at": 1794052593.6903024,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "log_to_service",
+          "capability": "health",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794052597.3236003,
+          "finished_at": 1794052600.5788274,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "log_to_service"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "2a5815b5b5e74b4287607d2da35793ad",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052590.3566763,
+          "finished_at": 1794052593.6901772,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "a2bc722c446543258f1876da58ab44c7",
+          "task_id": "log_to_service",
+          "phase": "log_to_service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794052597.323906,
+          "finished_at": 1794052600.5786743,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "safety": {
+      "agent_id": "scenario_93329f47293f_safety",
+      "role": "safety",
+      "capabilities": [
+        "policy"
+      ],
+      "evidence_refs_allowed": [
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052590.3572538,
+          "finished_at": 1794052593.691559,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "service_to_safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794052600.5788512,
+          "finished_at": 1794052603.7254279,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "service_to_safety"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "c9f6c7db2e204e0bb12fe23e0cdd8501",
+          "task_id": "safety",
+          "phase": "initial",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052590.3576753,
+          "finished_at": 1794052593.6914842,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "7c36db60b7394767a7a7e7b4c54d6e82",
+          "task_id": "service_to_safety",
+          "phase": "service_to_safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794052600.57912,
+          "finished_at": 1794052603.7252884,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    }
+  },
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "write_enabled": false,
+  "host_mutations": 0,
+  "fixture_sha256": "f4c9407b93a8a06a53fad3aa3a96beee26bcd6aade71925db9ce50f96fb0191c"
+}

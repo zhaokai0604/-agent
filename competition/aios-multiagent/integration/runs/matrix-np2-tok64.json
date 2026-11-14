@@ -1,0 +1,412 @@
+{
+  "scope": "four independent identical-input AIOS LLM requests; excludes tools and collaboration",
+  "model": "qwen2.5:7b",
+  "model_endpoint": "http://172.23.0.1:11435",
+  "kernel": "http://127.0.0.1:8003",
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "num_parallel_declared": 2,
+  "num_parallel_verification": "isolated server startup log must be checked by orchestration",
+  "output_token_cap": 64,
+  "actual_output_proxy": "characters and numeric items; not tokenizer tokens",
+  "temperature": 0,
+  "prompt_sha256": "49815778573691b32008790520fc540d9e83b0f15227f200e9d8f66837db0dd5",
+  "warmup": {
+    "serial": {
+      "mode": "serial",
+      "wall_ms": 7208,
+      "success": true,
+      "client_peak_inflight": 1,
+      "calls": [
+        {
+          "agent": "matrix_disk",
+          "success": true,
+          "entered_at": 1793941066.9118812,
+          "returned_at": 1793941068.4360852,
+          "elapsed_ms": 1524,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        },
+        {
+          "agent": "matrix_log",
+          "success": true,
+          "entered_at": 1793941068.4361043,
+          "returned_at": 1793941070.3284216,
+          "elapsed_ms": 1892,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        },
+        {
+          "agent": "matrix_service",
+          "success": true,
+          "entered_at": 1793941070.328442,
+          "returned_at": 1793941072.2207618,
+          "elapsed_ms": 1892,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        },
+        {
+          "agent": "matrix_safety",
+          "success": true,
+          "entered_at": 1793941072.2207837,
+          "returned_at": 1793941074.1199768,
+          "elapsed_ms": 1899,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        }
+      ]
+    },
+    "parallel": {
+      "mode": "parallel",
+      "wall_ms": 2762,
+      "success": true,
+      "client_peak_inflight": 4,
+      "calls": [
+        {
+          "agent": "matrix_disk",
+          "success": true,
+          "entered_at": 1793941074.120511,
+          "returned_at": 1793941076.8780706,
+          "elapsed_ms": 2758,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        },
+        {
+          "agent": "matrix_log",
+          "success": true,
+          "entered_at": 1793941074.1214366,
+          "returned_at": 1793941076.8796492,
+          "elapsed_ms": 2758,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        },
+        {
+          "agent": "matrix_service",
+          "success": true,
+          "entered_at": 1793941074.122901,
+          "returned_at": 1793941076.8813436,
+          "elapsed_ms": 2758,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        },
+        {
+          "agent": "matrix_safety",
+          "success": true,
+          "entered_at": 1793941074.1237676,
+          "returned_at": 1793941076.876752,
+          "elapsed_ms": 2753,
+          "output_chars": 64,
+          "numeric_items": 25,
+          "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+          "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+          "error": null
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": 1,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 7521,
+        "success": true,
+        "client_peak_inflight": 1,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": true,
+            "entered_at": 1793941076.8817103,
+            "returned_at": 1793941078.766447,
+            "elapsed_ms": 1885,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_log",
+            "success": true,
+            "entered_at": 1793941078.766465,
+            "returned_at": 1793941080.6434999,
+            "elapsed_ms": 1877,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_service",
+            "success": true,
+            "entered_at": 1793941080.6435196,
+            "returned_at": 1793941082.5259566,
+            "elapsed_ms": 1882,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_safety",
+            "success": true,
+            "entered_at": 1793941082.5259764,
+            "returned_at": 1793941084.4026766,
+            "elapsed_ms": 1877,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2766,
+        "success": true,
+        "client_peak_inflight": 4,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": true,
+            "entered_at": 1793941084.402878,
+            "returned_at": 1793941087.164439,
+            "elapsed_ms": 2762,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_log",
+            "success": true,
+            "entered_at": 1793941084.4036677,
+            "returned_at": 1793941087.1689482,
+            "elapsed_ms": 2765,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_service",
+            "success": true,
+            "entered_at": 1793941084.4043243,
+            "returned_at": 1793941087.1672971,
+            "elapsed_ms": 2763,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_safety",
+            "success": true,
+            "entered_at": 1793941084.4051151,
+            "returned_at": 1793941087.1656709,
+            "elapsed_ms": 2761,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.6322297566812924
+    },
+    {
+      "pair_id": 2,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 2755,
+        "success": true,
+        "client_peak_inflight": 4,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": true,
+            "entered_at": 1793941087.1694512,
+            "returned_at": 1793941089.92265,
+            "elapsed_ms": 2753,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_log",
+            "success": true,
+            "entered_at": 1793941087.170267,
+            "returned_at": 1793941089.9194524,
+            "elapsed_ms": 2749,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_service",
+            "success": true,
+            "entered_at": 1793941087.170985,
+            "returned_at": 1793941089.924396,
+            "elapsed_ms": 2753,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_safety",
+            "success": true,
+            "entered_at": 1793941087.1718106,
+            "returned_at": 1793941089.9210746,
+            "elapsed_ms": 2749,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 7510,
+        "success": true,
+        "client_peak_inflight": 1,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": true,
+            "entered_at": 1793941089.9247053,
+            "returned_at": 1793941091.7902124,
+            "elapsed_ms": 1866,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_log",
+            "success": true,
+            "entered_at": 1793941091.7902308,
+            "returned_at": 1793941093.6646678,
+            "elapsed_ms": 1874,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_service",
+            "success": true,
+            "entered_at": 1793941093.6646898,
+            "returned_at": 1793941095.5574365,
+            "elapsed_ms": 1893,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          },
+          {
+            "agent": "matrix_safety",
+            "success": true,
+            "entered_at": 1793941095.5574548,
+            "returned_at": 1793941097.4342453,
+            "elapsed_ms": 1877,
+            "output_chars": 64,
+            "numeric_items": 25,
+            "output_sha256": "99b5b72be47116a06bc70b69e594a311f9333059e48295b6c081b689d2fff913",
+            "first_80_chars": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,2",
+            "error": null
+          }
+        ]
+      },
+      "saving": 0.6331557922769641
+    }
+  ],
+  "started_at": 1793941066.911877,
+  "serial": {
+    "median_ms": 7515.5,
+    "p90_ms": 7521,
+    "success_runs": 2
+  },
+  "parallel": {
+    "median_ms": 2760.5,
+    "p90_ms": 2766,
+    "success_runs": 2
+  },
+  "saving": 0.632692435633025,
+  "all_valid": true,
+  "output_stats": {
+    "serial": {
+      "median_chars": 64.0
+    },
+    "parallel": {
+      "median_chars": 64.0
+    }
+  },
+  "finished_at": 1793941097.4343426
+}

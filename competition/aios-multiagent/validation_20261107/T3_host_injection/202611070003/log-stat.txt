@@ -1,0 +1,1 @@
+path=/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log size_bytes=16777216 mode=644

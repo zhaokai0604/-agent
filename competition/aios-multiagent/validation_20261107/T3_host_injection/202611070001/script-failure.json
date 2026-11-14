@@ -1,0 +1,14 @@
+{
+  "action": "inject",
+  "status": "harness_failed_after_expected_enospc",
+  "observed": {
+    "systemd_unit": "tc_t3_202611070001.service",
+    "active_state": "failed",
+    "result": "exit-code",
+    "exec_main_status": 28,
+    "journal_marker": "ENOSPC_WRITE_FAILURE",
+    "bytes_written": 16773120
+  },
+  "harness_error": "systemd-run returned nonzero for the expected failed transient unit; set -e stopped before post-injection evidence files were written",
+  "cleanup": "performed by t3_host_fixture.sh cleanup; host-after.txt and cleanup.txt are retained"
+}

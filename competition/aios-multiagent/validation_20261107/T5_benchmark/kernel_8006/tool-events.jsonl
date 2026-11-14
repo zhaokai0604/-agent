@@ -1,0 +1,1107 @@
+{"time": 1794057602.2110167, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057602.26127, "kind": "test_account", "username": "aios_it_43f956c668731acd", "user_id": 11, "credentials_persisted": false}
+{"time": 1794057604.2040372, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1991}
+{"time": 1794057604.2053843, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057604.2109747, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057605.9916632, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1779}
+{"time": 1794057605.993066, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057605.9986541, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057607.9881933, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1988}
+{"time": 1794057607.98968, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057607.9965546, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057609.6741376, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1674}
+{"time": 1794057609.6757736, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057647.029017, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057647.0324132, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794057647.0351832, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794057647.03858, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794057648.3446007, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1304}
+{"time": 1794057648.3467047, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794057648.373313, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1342}
+{"time": 1794057648.3757346, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794057648.397615, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1363}
+{"time": 1794057648.399657, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794057648.559595, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1523}
+{"time": 1794057648.5610845, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057731.0263972, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057731.0289142, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794057731.0315695, "kind": "tool_enter", "action": "policy", "inflight": 3}
+{"time": 1794057731.0349698, "kind": "tool_enter", "action": "service", "inflight": 4}
+{"time": 1794057732.4766698, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1446}
+{"time": 1794057732.4781396, "kind": "tool_leave", "action": "disk", "inflight": 3}
+{"time": 1794057732.4886477, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1453}
+{"time": 1794057732.4949381, "kind": "tool_leave", "action": "policy", "inflight": 2}
+{"time": 1794057732.5291874, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1493}
+{"time": 1794057732.5305667, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794057732.5639431, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1536}
+{"time": 1794057732.5655136, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057749.4864914, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057751.31413, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1826}
+{"time": 1794057751.3154678, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057751.3212786, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057752.9953136, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1673}
+{"time": 1794057752.9967139, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057753.0026357, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057754.8057592, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1802}
+{"time": 1794057754.8074794, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057754.8137226, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057756.546291, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1731}
+{"time": 1794057756.547652, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057782.7739108, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057784.4910002, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1713}
+{"time": 1794057784.4923441, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057784.49884, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057786.1892114, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1689}
+{"time": 1794057786.1908286, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057786.1982715, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057787.9105985, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1711}
+{"time": 1794057787.9117281, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057787.9174194, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057789.6231942, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1700}
+{"time": 1794057789.6248758, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057815.1793842, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057816.8899238, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1709}
+{"time": 1794057816.8912904, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057816.8968105, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057818.6630929, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1765}
+{"time": 1794057818.664286, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057818.6700933, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057820.345469, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1674}
+{"time": 1794057820.3468344, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057820.3522484, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057821.964632, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1611}
+{"time": 1794057821.9658558, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057842.0276082, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057843.6738205, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1645}
+{"time": 1794057843.6752322, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057843.6821465, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057845.5379486, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1854}
+{"time": 1794057845.5397873, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057845.5481064, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057847.3210971, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1770}
+{"time": 1794057847.3226025, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057847.3290746, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057849.0140827, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1683}
+{"time": 1794057849.01543, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057868.9899797, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057868.9921052, "kind": "tool_enter", "action": "policy", "inflight": 2}
+{"time": 1794057868.9938633, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794057868.9959965, "kind": "tool_enter", "action": "disk", "inflight": 4}
+{"time": 1794057870.4040403, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1408}
+{"time": 1794057870.4066994, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794057870.4473736, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1450}
+{"time": 1794057870.4492426, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794057870.4511352, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1458}
+{"time": 1794057870.45266, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794057870.5692928, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1574}
+{"time": 1794057870.5705953, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057883.6411314, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057885.3807034, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1738}
+{"time": 1794057885.3822284, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057885.388654, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057887.1274683, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1737}
+{"time": 1794057887.1290028, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057887.1365867, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057888.8868625, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1749}
+{"time": 1794057888.8881469, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057888.8938904, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057890.55451, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1659}
+{"time": 1794057890.5558748, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057913.882426, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057913.8858035, "kind": "tool_enter", "action": "policy", "inflight": 2}
+{"time": 1794057913.8895707, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794057913.8916526, "kind": "tool_enter", "action": "disk", "inflight": 4}
+{"time": 1794057915.246846, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1359}
+{"time": 1794057915.248821, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794057915.3409536, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1449}
+{"time": 1794057915.342706, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794057915.382023, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1487}
+{"time": 1794057915.3837755, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794057915.4315822, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1547}
+{"time": 1794057915.432982, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057929.7907844, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057931.5061955, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1714}
+{"time": 1794057931.507751, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057931.5142443, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057933.2227051, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1707}
+{"time": 1794057933.224176, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057933.230012, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057934.9559693, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1724}
+{"time": 1794057934.9587271, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057934.969886, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057936.644068, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1673}
+{"time": 1794057936.6454933, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057958.602784, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057960.290552, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1686}
+{"time": 1794057960.2920117, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057960.2978988, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057962.0255532, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1726}
+{"time": 1794057962.0272315, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057962.0341213, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057963.7897162, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1754}
+{"time": 1794057963.7910185, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057963.7971594, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057965.5901568, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1791}
+{"time": 1794057965.5917678, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794057991.1476758, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794057992.9129002, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1764}
+{"time": 1794057992.9141364, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794057992.9201605, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794057994.6346164, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1713}
+{"time": 1794057994.6362457, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794057994.6447973, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794057996.4583633, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1812}
+{"time": 1794057996.459782, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794057996.4655507, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794057998.1522002, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1685}
+{"time": 1794057998.1535065, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058022.8845353, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058022.8887563, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058022.8927236, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794058022.8957841, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058024.3293767, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1443}
+{"time": 1794058024.3310452, "kind": "tool_leave", "action": "disk", "inflight": 3}
+{"time": 1794058024.341539, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1444}
+{"time": 1794058024.3430502, "kind": "tool_leave", "action": "policy", "inflight": 2}
+{"time": 1794058024.4009566, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1507}
+{"time": 1794058024.4022815, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058024.4102726, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1519}
+{"time": 1794058024.411526, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058045.6135468, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058047.296082, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1681}
+{"time": 1794058047.2973769, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058047.3036795, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058049.147934, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1843}
+{"time": 1794058049.1493678, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058049.1560469, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058051.129086, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1971}
+{"time": 1794058051.1309412, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058051.1371784, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058052.8615768, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1723}
+{"time": 1794058052.8631434, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058073.4878728, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058073.490036, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058073.4926789, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794058073.4942026, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058074.8028727, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1307}
+{"time": 1794058074.8044531, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058074.8277729, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1334}
+{"time": 1794058074.8291256, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794058074.878224, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1386}
+{"time": 1794058074.8799503, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794058074.928997, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1440}
+{"time": 1794058074.9302852, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058087.4560025, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058089.2520158, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1795}
+{"time": 1794058089.2534268, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058089.2593334, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058090.9674351, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1707}
+{"time": 1794058090.9691124, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058090.976827, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058092.7972107, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1819}
+{"time": 1794058092.7986617, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058092.8044825, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058094.4080646, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1602}
+{"time": 1794058094.4095259, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058113.918922, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058113.9210413, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058113.9238143, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794058113.925738, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058115.2878544, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1361}
+{"time": 1794058115.2899086, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058115.3201234, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1397}
+{"time": 1794058115.3219638, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794058115.32794, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1403}
+{"time": 1794058115.3292398, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058115.46556, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1545}
+{"time": 1794058115.4672124, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058130.240182, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058132.1723278, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1930}
+{"time": 1794058132.1742384, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058132.1823018, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058134.024781, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1841}
+{"time": 1794058134.026178, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058134.032981, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058135.7160947, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1682}
+{"time": 1794058135.717303, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058135.7223983, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058137.5653486, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1842}
+{"time": 1794058137.5665243, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058160.1969085, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058162.0860772, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1888}
+{"time": 1794058162.0876389, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058162.0944498, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058163.9833896, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1887}
+{"time": 1794058163.9851649, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058163.9913118, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058165.797595, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1805}
+{"time": 1794058165.7989304, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058165.8045483, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058167.601386, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1796}
+{"time": 1794058167.6025019, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058190.1116512, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058192.008044, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1895}
+{"time": 1794058192.0093336, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058192.0155313, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058193.9400392, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1923}
+{"time": 1794058193.9414725, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058193.948144, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058195.9227529, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1973}
+{"time": 1794058195.9240909, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058195.930181, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058197.6643624, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1733}
+{"time": 1794058197.6660347, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058226.1319783, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058226.1351585, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058226.137376, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794058226.139206, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058227.5406501, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1399}
+{"time": 1794058227.543508, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058227.7056592, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1572}
+{"time": 1794058227.7073038, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794058227.7366328, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1598}
+{"time": 1794058227.7379956, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058227.7718017, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1635}
+{"time": 1794058227.7735856, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058248.5540898, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058250.3164427, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1761}
+{"time": 1794058250.3179166, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058250.3236644, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058252.1025977, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1778}
+{"time": 1794058252.1040735, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058252.1115172, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058253.9104083, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1797}
+{"time": 1794058253.9123528, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058253.9198968, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058255.5267825, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1604}
+{"time": 1794058255.5282803, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058280.055856, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058280.0585635, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058280.0632453, "kind": "tool_enter", "action": "policy", "inflight": 3}
+{"time": 1794058280.0652218, "kind": "tool_enter", "action": "service", "inflight": 4}
+{"time": 1794058281.5784283, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1513}
+{"time": 1794058281.5801797, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058281.6157837, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1558}
+{"time": 1794058281.6179745, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794058281.6302826, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1570}
+{"time": 1794058281.6320028, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794058281.717595, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1651}
+{"time": 1794058281.719291, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058294.3754609, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058296.1849136, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1808}
+{"time": 1794058296.186831, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058296.1940289, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058298.0688171, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1873}
+{"time": 1794058298.0702562, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058298.0776675, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058299.9243603, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1845}
+{"time": 1794058299.9259698, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058299.932124, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058301.6391854, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1705}
+{"time": 1794058301.6406536, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058322.0966976, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058323.9280407, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1830}
+{"time": 1794058323.9293864, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058323.935763, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058325.9037755, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1966}
+{"time": 1794058325.9056108, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058325.9151201, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058327.7583702, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1842}
+{"time": 1794058327.7597225, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058327.7652218, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058329.5817254, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1816}
+{"time": 1794058329.5827222, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058349.5352802, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058351.3125162, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1776}
+{"time": 1794058351.3138707, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058351.3198524, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058353.1802814, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1859}
+{"time": 1794058353.1817284, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058353.1880481, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058355.0552716, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1866}
+{"time": 1794058355.0567346, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058355.0845642, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058356.7901728, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1704}
+{"time": 1794058356.7915084, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058379.0557072, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058380.9999819, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1943}
+{"time": 1794058381.0013943, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058381.007481, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058382.7902594, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1781}
+{"time": 1794058382.791747, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058382.798446, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058384.5602052, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1760}
+{"time": 1794058384.561687, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058384.5676022, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058386.4369261, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1868}
+{"time": 1794058386.4383583, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058408.5216484, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058408.5244708, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794058408.5273051, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794058408.5292487, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058410.0054736, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1475}
+{"time": 1794058410.0071986, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058410.0835874, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1555}
+{"time": 1794058410.085724, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794058410.107493, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1582}
+{"time": 1794058410.109353, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794058410.1687844, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1645}
+{"time": 1794058410.1700883, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058424.753021, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058424.7553077, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058424.75774, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794058424.7596033, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058426.185539, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1424}
+{"time": 1794058426.1870024, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058426.2575424, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1498}
+{"time": 1794058426.260041, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794058426.2619555, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1504}
+{"time": 1794058426.2633092, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794058426.3052096, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1551}
+{"time": 1794058426.3065932, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058446.9632268, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058448.7593036, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1795}
+{"time": 1794058448.760687, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058448.7665377, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058450.4402306, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1672}
+{"time": 1794058450.4415615, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058450.4476368, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058452.1960678, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1747}
+{"time": 1794058452.197385, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058452.204359, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058453.8114026, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1605}
+{"time": 1794058453.8127196, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058479.186776, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058480.884715, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1697}
+{"time": 1794058480.8861625, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058480.8924158, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058482.6503074, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1756}
+{"time": 1794058482.6519156, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058482.6590412, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058484.5082133, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1848}
+{"time": 1794058484.5095787, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058484.5171711, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058486.1764328, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1657}
+{"time": 1794058486.17797, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058514.2115576, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058514.212738, "kind": "auth_refresh", "reason": "proactive local test-session renewal"}
+{"time": 1794058515.9502153, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1737}
+{"time": 1794058515.9515643, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058515.9575877, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058518.128093, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 2169}
+{"time": 1794058518.130361, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058518.1379576, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058520.0048728, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1865}
+{"time": 1794058520.007468, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058520.0153625, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058521.8149204, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1798}
+{"time": 1794058521.8162532, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058541.3370576, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058543.1190886, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1781}
+{"time": 1794058543.1211417, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058543.1285381, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058544.9403973, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1810}
+{"time": 1794058544.9421854, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058544.9496007, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058546.9222693, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1971}
+{"time": 1794058546.9241629, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058546.9325926, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058548.5899277, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1656}
+{"time": 1794058548.5912828, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058567.3836508, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058567.3866808, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058567.3901143, "kind": "tool_enter", "action": "disk", "inflight": 3}
+{"time": 1794058567.3919048, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058568.8223846, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1429}
+{"time": 1794058568.8237948, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058568.908168, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1517}
+{"time": 1794058568.9095309, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794058568.9217615, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1537}
+{"time": 1794058568.9230442, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058568.9943907, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1605}
+{"time": 1794058568.9958339, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058581.4303956, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058583.1592126, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1728}
+{"time": 1794058583.1608298, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058583.1664667, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058584.8297715, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1662}
+{"time": 1794058584.8311841, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058584.8372917, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058586.653208, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1815}
+{"time": 1794058586.654539, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058586.660316, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058588.3392417, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1678}
+{"time": 1794058588.340534, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058610.7247655, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058610.7270927, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794058610.7300477, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794058610.7321103, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058612.1673746, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1441}
+{"time": 1794058612.1701658, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1436}
+{"time": 1794058612.172286, "kind": "tool_leave", "action": "disk", "inflight": 3}
+{"time": 1794058612.1737459, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1442}
+{"time": 1794058612.1750693, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1439}
+{"time": 1794058612.1764164, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794058612.1778471, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058612.1791995, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058625.6989427, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058627.3706005, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1670}
+{"time": 1794058627.3718908, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058627.3776202, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058629.1499746, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1771}
+{"time": 1794058629.1516848, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058629.158566, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058631.0882876, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1928}
+{"time": 1794058631.0899575, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058631.0958672, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058632.6049066, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1508}
+{"time": 1794058632.6063201, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058653.413847, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058655.090635, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1675}
+{"time": 1794058655.0919385, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058655.0980568, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058656.7813528, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1682}
+{"time": 1794058656.7827957, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058656.7887952, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058658.510021, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1720}
+{"time": 1794058658.5113487, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058658.516781, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058660.1006064, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1582}
+{"time": 1794058660.1020598, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058685.2286203, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058686.9956453, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1766}
+{"time": 1794058686.997447, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058687.0043454, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058688.7513804, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1746}
+{"time": 1794058688.7527516, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058688.7596548, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058690.4914587, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1731}
+{"time": 1794058690.492784, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058690.4988112, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058692.1396034, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1640}
+{"time": 1794058692.1411526, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058719.4476686, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058719.4504771, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794058719.4529366, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794058719.454818, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058720.7719038, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1316}
+{"time": 1794058720.7732556, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058720.8233812, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1372}
+{"time": 1794058720.8247876, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794058720.8404999, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1392}
+{"time": 1794058720.841899, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794058720.9383194, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1484}
+{"time": 1794058720.9396975, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058741.234476, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058742.8720732, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1636}
+{"time": 1794058742.8734863, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058742.8793552, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058744.5263314, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1646}
+{"time": 1794058744.5277572, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058744.5333881, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058746.1823559, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1647}
+{"time": 1794058746.1838639, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058746.190707, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058748.0698917, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1878}
+{"time": 1794058748.071201, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058767.1606169, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058767.162767, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794058767.1657653, "kind": "tool_enter", "action": "policy", "inflight": 3}
+{"time": 1794058767.1676784, "kind": "tool_enter", "action": "log", "inflight": 4}
+{"time": 1794058768.4075575, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1240}
+{"time": 1794058768.4092412, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058768.4385815, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1274}
+{"time": 1794058768.4399476, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794058768.4742906, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1305}
+{"time": 1794058768.4756587, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794058768.6017632, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1439}
+{"time": 1794058768.6030653, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058780.561004, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058782.1888535, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1627}
+{"time": 1794058782.1901736, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058782.1957922, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058783.8481445, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1651}
+{"time": 1794058783.8495147, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058783.8553672, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058785.6629605, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1806}
+{"time": 1794058785.6645677, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058785.6714652, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058787.2903314, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1618}
+{"time": 1794058787.2915785, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058806.1369312, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058806.1411812, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794058806.1444016, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794058806.1461978, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794058807.3982587, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1250}
+{"time": 1794058807.3997972, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058807.5052953, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1366}
+{"time": 1794058807.507212, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794058807.509122, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1366}
+{"time": 1794058807.510495, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794058807.5610943, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1415}
+{"time": 1794058807.5624113, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058821.7402391, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058823.3664825, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1625}
+{"time": 1794058823.3677351, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058823.373335, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058825.0259128, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1651}
+{"time": 1794058825.0274997, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058825.0338538, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058826.6656458, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1630}
+{"time": 1794058826.667057, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058826.6732786, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058828.5165422, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1842}
+{"time": 1794058828.5182686, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058850.1441793, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058851.8453903, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1700}
+{"time": 1794058851.8466876, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058851.852649, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058853.4915357, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1638}
+{"time": 1794058853.4929633, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058853.5002036, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058855.1569448, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1655}
+{"time": 1794058855.1583185, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058855.164107, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058856.6686573, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1503}
+{"time": 1794058856.670197, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058878.8323312, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058880.475393, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1642}
+{"time": 1794058880.4768658, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058880.482766, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058882.2078745, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1724}
+{"time": 1794058882.209166, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058882.2150986, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058883.9454954, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1729}
+{"time": 1794058883.946707, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058883.9523525, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058885.5889237, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1635}
+{"time": 1794058885.5901613, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058913.879407, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058913.8813305, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794058913.8847804, "kind": "tool_enter", "action": "policy", "inflight": 3}
+{"time": 1794058913.8865807, "kind": "tool_enter", "action": "service", "inflight": 4}
+{"time": 1794058915.1639175, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1277}
+{"time": 1794058915.1658225, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058915.2092874, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1326}
+{"time": 1794058915.2108428, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794058915.3073635, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1419}
+{"time": 1794058915.3089492, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058915.3117156, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1429}
+{"time": 1794058915.3131912, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058931.4034846, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058933.1469245, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1742}
+{"time": 1794058933.148584, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058933.1579278, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058934.8515842, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1692}
+{"time": 1794058934.8530214, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058934.8591244, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058936.6990063, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1839}
+{"time": 1794058936.700071, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058936.7057242, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058938.2926822, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1585}
+{"time": 1794058938.293919, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794058962.5706315, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058962.5735316, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794058962.575891, "kind": "tool_enter", "action": "policy", "inflight": 3}
+{"time": 1794058962.577636, "kind": "tool_enter", "action": "log", "inflight": 4}
+{"time": 1794058963.8437035, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1266}
+{"time": 1794058963.8453, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794058963.8825178, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1304}
+{"time": 1794058963.8838613, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794058964.0179517, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1446}
+{"time": 1794058964.019429, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794058964.0223057, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1445}
+{"time": 1794058964.0242043, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058976.4000854, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794058978.042899, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1642}
+{"time": 1794058978.0442147, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794058978.0502088, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794058979.894362, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1843}
+{"time": 1794058979.8959258, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794058979.902633, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794058981.7769227, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1873}
+{"time": 1794058981.7783132, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794058981.7842774, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794058983.7128441, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1927}
+{"time": 1794058983.7146046, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059002.492624, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059004.1791353, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1685}
+{"time": 1794059004.1802335, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059004.185725, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059006.1274889, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1941}
+{"time": 1794059006.128885, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059006.1342885, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059007.7873316, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1652}
+{"time": 1794059007.7886348, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059007.7941198, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059009.3643045, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1569}
+{"time": 1794059009.365688, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059028.2156527, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059029.934349, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1717}
+{"time": 1794059029.9359336, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059029.942475, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059032.135531, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 2191}
+{"time": 1794059032.1377943, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059032.1464021, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059034.0680332, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1920}
+{"time": 1794059034.0702016, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059034.0770974, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059035.9870307, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1908}
+{"time": 1794059035.9887269, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059057.3839242, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059059.0089908, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1624}
+{"time": 1794059059.0102484, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059059.015606, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059060.6927834, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1676}
+{"time": 1794059060.694233, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059060.7002232, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059062.7084286, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2007}
+{"time": 1794059062.709916, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059062.7165146, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059064.5136676, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1796}
+{"time": 1794059064.515126, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059086.521906, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059086.5256975, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794059086.5326087, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059086.5353193, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059087.8399003, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1303}
+{"time": 1794059087.8415735, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059087.9668882, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1438}
+{"time": 1794059087.9686587, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794059088.0123682, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1489}
+{"time": 1794059088.014084, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794059088.0847573, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1550}
+{"time": 1794059088.086338, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059102.079578, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059102.081515, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794059102.0847874, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059102.0866172, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059103.3441992, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1256}
+{"time": 1794059103.3457553, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059103.4893835, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1403}
+{"time": 1794059103.4908545, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794059103.492476, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1409}
+{"time": 1794059103.4938924, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794059103.5480137, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1467}
+{"time": 1794059103.5493088, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059121.435764, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059123.1380107, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1701}
+{"time": 1794059123.139623, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059123.1515784, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059124.8450518, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1692}
+{"time": 1794059124.8464513, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059124.8526945, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059126.6357718, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1782}
+{"time": 1794059126.6370637, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059126.6424944, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059128.3855646, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1742}
+{"time": 1794059128.38686, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059152.5978663, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059154.2514453, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1652}
+{"time": 1794059154.253391, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059154.2589645, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059156.256385, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1996}
+{"time": 1794059156.2580073, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059156.265231, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059158.1741726, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1908}
+{"time": 1794059158.1754289, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059158.1811893, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059160.0733182, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1890}
+{"time": 1794059160.074913, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059187.9492471, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059189.576816, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1626}
+{"time": 1794059189.5785449, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059189.5841117, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059191.2875476, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1702}
+{"time": 1794059191.2891824, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059191.2956152, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059193.0047712, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1708}
+{"time": 1794059193.0061023, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059193.011658, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059194.7824311, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1769}
+{"time": 1794059194.7839887, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059213.8046377, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059215.478921, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1673}
+{"time": 1794059215.480636, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059215.48703, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059217.2453628, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1757}
+{"time": 1794059217.2470868, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059217.2541244, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059218.9393876, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1684}
+{"time": 1794059218.9406228, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059218.9461987, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059220.773082, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1825}
+{"time": 1794059220.7747784, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059239.6582336, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059239.6611547, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794059239.663442, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059239.6655502, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059240.912379, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1245}
+{"time": 1794059240.9137347, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059240.979946, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1317}
+{"time": 1794059240.9813309, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059241.0709124, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1411}
+{"time": 1794059241.0722115, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794059241.0777566, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1413}
+{"time": 1794059241.0789278, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059252.8126302, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059254.4398658, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1626}
+{"time": 1794059254.4411974, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059254.447281, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059256.1244001, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1676}
+{"time": 1794059256.125768, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059256.1330318, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059257.8705344, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1736}
+{"time": 1794059257.8718553, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059257.877309, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059259.5111635, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1632}
+{"time": 1794059259.5130599, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059282.1493793, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059282.152749, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794059282.1557634, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059282.157983, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059283.6228037, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1464}
+{"time": 1794059283.6242907, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059283.6576467, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1500}
+{"time": 1794059283.6590247, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794059283.6612766, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1511}
+{"time": 1794059283.6625433, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794059283.7809885, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1627}
+{"time": 1794059283.782344, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059297.0920897, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059298.7079017, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1615}
+{"time": 1794059298.709207, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059298.7151904, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059300.5575733, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1841}
+{"time": 1794059300.5589783, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059300.5648491, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059302.2120056, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1646}
+{"time": 1794059302.2132795, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059302.2185948, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059303.96772, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1747}
+{"time": 1794059303.969109, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059324.3953404, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059326.0977998, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1701}
+{"time": 1794059326.0991714, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059326.1048543, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059327.943291, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1837}
+{"time": 1794059327.9451044, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059327.9539497, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059329.6758265, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1720}
+{"time": 1794059329.6772516, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059329.6867194, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059331.27768, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1589}
+{"time": 1794059331.279249, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059355.5593812, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059357.408181, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1848}
+{"time": 1794059357.4102302, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059357.4174006, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059359.4364214, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 2017}
+{"time": 1794059359.438436, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059359.4459798, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059361.4673512, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2020}
+{"time": 1794059361.4691103, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059361.4763772, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059363.3237414, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1845}
+{"time": 1794059363.326163, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059390.0480735, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059390.0509455, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794059390.0538366, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059390.0557055, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059391.503455, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1450}
+{"time": 1794059391.5051417, "kind": "tool_leave", "action": "log", "inflight": 3}
+{"time": 1794059391.5205112, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1469}
+{"time": 1794059391.5220757, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1466}
+{"time": 1794059391.5233617, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059391.5248454, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1465}
+{"time": 1794059391.526132, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794059391.527505, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059407.3885674, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059409.0575404, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1668}
+{"time": 1794059409.0588105, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059409.0644429, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059410.8855839, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1819}
+{"time": 1794059410.887406, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059410.8954406, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059412.833208, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1936}
+{"time": 1794059412.8345773, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059412.8402383, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059414.6803188, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1839}
+{"time": 1794059414.68193, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059435.272694, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059435.2743607, "kind": "auth_refresh", "reason": "proactive local test-session renewal"}
+{"time": 1794059435.2769008, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794059435.2781804, "kind": "tool_enter", "action": "disk", "inflight": 3}
+{"time": 1794059435.2795877, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059436.6252022, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1344}
+{"time": 1794059436.6266901, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059436.7139122, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1434}
+{"time": 1794059436.7156665, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059436.7176375, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1442}
+{"time": 1794059436.719295, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794059436.8303719, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1552}
+{"time": 1794059436.8316288, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059448.860232, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059450.6189106, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1757}
+{"time": 1794059450.62018, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059450.6260898, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059453.0319476, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1893}
+{"time": 1794059453.0336323, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059453.0417104, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059454.8556807, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1812}
+{"time": 1794059454.8571754, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059454.8632157, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059456.7200441, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1855}
+{"time": 1794059456.7217042, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059476.2023966, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059476.2047575, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794059476.2072878, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059476.20938, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059477.4903588, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1280}
+{"time": 1794059477.492089, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059477.5796764, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1371}
+{"time": 1794059477.5811205, "kind": "tool_leave", "action": "service", "inflight": 2}
+{"time": 1794059477.5927742, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1389}
+{"time": 1794059477.5943341, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794059477.601061, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1394}
+{"time": 1794059477.6024518, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059492.6236002, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059494.2411556, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1616}
+{"time": 1794059494.2428608, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059494.2491243, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059496.0061388, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1756}
+{"time": 1794059496.0075078, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059496.0141754, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059497.960999, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1945}
+{"time": 1794059497.9625652, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059497.9690506, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059499.6877718, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1717}
+{"time": 1794059499.6891303, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059521.2985473, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059522.9341705, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1634}
+{"time": 1794059522.9354954, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059522.9413588, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059524.5969036, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1654}
+{"time": 1794059524.598297, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059524.6048875, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059526.2018943, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1596}
+{"time": 1794059526.203338, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059526.2089598, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059528.0126793, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1802}
+{"time": 1794059528.0141463, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059549.6357434, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059551.833873, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1707}
+{"time": 1794059551.8351831, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059551.841178, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059553.6572855, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1815}
+{"time": 1794059553.6589837, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059553.6666946, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059555.7361503, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2068}
+{"time": 1794059555.7383037, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059555.7454195, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059557.4276516, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1681}
+{"time": 1794059557.4292376, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059585.4358091, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059585.4383729, "kind": "tool_enter", "action": "log", "inflight": 2}
+{"time": 1794059585.4419136, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059585.4441428, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059586.95631, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1512}
+{"time": 1794059586.9577272, "kind": "tool_leave", "action": "service", "inflight": 3}
+{"time": 1794059586.9942827, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1549}
+{"time": 1794059586.9956322, "kind": "tool_leave", "action": "policy", "inflight": 2}
+{"time": 1794059587.017453, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1580}
+{"time": 1794059587.0187178, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794059587.0552576, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1615}
+{"time": 1794059587.0565176, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059604.4948769, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059606.127209, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1631}
+{"time": 1794059606.1288884, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059606.1348891, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059608.1157355, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1979}
+{"time": 1794059608.1170506, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059608.122592, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059610.0523782, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1928}
+{"time": 1794059610.0539927, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059610.060812, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059612.0431678, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1980}
+{"time": 1794059612.0448031, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059637.2386568, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059637.2408547, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794059637.2441146, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794059637.24678, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059638.5224092, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1274}
+{"time": 1794059638.5238645, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059638.6347065, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1395}
+{"time": 1794059638.636078, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059638.6872697, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1445}
+{"time": 1794059638.6885881, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794059638.6902795, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1444}
+{"time": 1794059638.6915004, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059651.7270849, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059653.346428, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1618}
+{"time": 1794059653.3476906, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059653.353041, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059654.88847, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1534}
+{"time": 1794059654.8899293, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059654.895422, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059656.464888, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1568}
+{"time": 1794059656.4663181, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059656.4721918, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059658.0159347, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1542}
+{"time": 1794059658.0173786, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059677.597156, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059679.293711, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1695}
+{"time": 1794059679.2952964, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059679.3017743, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059681.2550378, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1952}
+{"time": 1794059681.2566407, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059681.263058, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059683.0706775, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1806}
+{"time": 1794059683.0723279, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059683.079208, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059685.0195622, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1939}
+{"time": 1794059685.0213258, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059704.9905252, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059706.7500858, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1758}
+{"time": 1794059706.751717, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059706.7602942, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059708.611559, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1850}
+{"time": 1794059708.613082, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059708.6188004, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059710.6203692, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2000}
+{"time": 1794059710.6222644, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059710.6291, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059712.449976, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1820}
+{"time": 1794059712.4513552, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059734.5036395, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059736.1905973, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1686}
+{"time": 1794059736.1918943, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059736.197418, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059737.993707, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1795}
+{"time": 1794059737.9966373, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059738.0031052, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059739.843614, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1839}
+{"time": 1794059739.8452404, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059739.8524835, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059741.6371818, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1783}
+{"time": 1794059741.6385355, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059764.5344183, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059764.5364974, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794059764.539051, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794059764.5411346, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059765.7960937, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1253}
+{"time": 1794059765.7974815, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059765.921982, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1386}
+{"time": 1794059765.92341, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059765.9524677, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1414}
+{"time": 1794059765.9537644, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794059765.972187, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1432}
+{"time": 1794059765.973461, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059780.634874, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059780.6379726, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794059780.6404102, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059780.6426146, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059781.93769, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1296}
+{"time": 1794059781.9390385, "kind": "tool_leave", "action": "service", "inflight": 3}
+{"time": 1794059781.9775617, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1337}
+{"time": 1794059781.9790668, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059782.0246563, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1381}
+{"time": 1794059782.026005, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1389}
+{"time": 1794059782.0274432, "kind": "tool_leave", "action": "policy", "inflight": 1}
+{"time": 1794059782.0288565, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059799.1709428, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059800.920627, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1748}
+{"time": 1794059800.9223697, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059800.929243, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059802.6869624, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1756}
+{"time": 1794059802.688591, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059802.6949499, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059804.5927382, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1896}
+{"time": 1794059804.5990303, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059804.609123, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059806.2056878, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1595}
+{"time": 1794059806.2068708, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059831.6795957, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059833.3511174, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1670}
+{"time": 1794059833.3524175, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059833.3595202, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059835.189718, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1829}
+{"time": 1794059835.1913753, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059835.197419, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059837.1993942, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2001}
+{"time": 1794059837.2010498, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059837.2079506, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059838.9338586, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1725}
+{"time": 1794059838.934826, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059864.0222688, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059865.755646, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1732}
+{"time": 1794059865.7572079, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059865.763496, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059867.4573874, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1692}
+{"time": 1794059867.4592175, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059867.466318, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059869.3013074, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1834}
+{"time": 1794059869.3025732, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059869.3083575, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059871.2476552, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1938}
+{"time": 1794059871.249258, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059890.9695098, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059892.7560692, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1785}
+{"time": 1794059892.757983, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059892.7650304, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059894.7897239, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 2023}
+{"time": 1794059894.7912707, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059894.7974005, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059896.692642, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1894}
+{"time": 1794059896.6944315, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059896.7028172, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059898.2456033, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1540}
+{"time": 1794059898.24687, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059917.5685296, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059917.5709665, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794059917.572978, "kind": "tool_enter", "action": "log", "inflight": 3}
+{"time": 1794059917.5750978, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059918.8707051, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1294}
+{"time": 1794059918.8722024, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059918.9778016, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1407}
+{"time": 1794059918.979315, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059919.052915, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1478}
+{"time": 1794059919.0544393, "kind": "tool_leave", "action": "log", "inflight": 1}
+{"time": 1794059919.098222, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1526}
+{"time": 1794059919.0992396, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059931.6316185, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059933.2871885, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1654}
+{"time": 1794059933.2886648, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059933.2950132, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059934.9847, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1688}
+{"time": 1794059934.9862623, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059934.992092, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059937.048749, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 2055}
+{"time": 1794059937.050849, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059937.05828, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059938.7937067, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1734}
+{"time": 1794059938.7951052, "kind": "tool_leave", "action": "policy", "inflight": 0}
+{"time": 1794059961.4362462, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059961.4385839, "kind": "tool_enter", "action": "disk", "inflight": 2}
+{"time": 1794059961.4412894, "kind": "tool_enter", "action": "service", "inflight": 3}
+{"time": 1794059961.4433904, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794059962.8019915, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1357}
+{"time": 1794059962.8035893, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794059962.8477554, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1407}
+{"time": 1794059962.849194, "kind": "tool_leave", "action": "disk", "inflight": 2}
+{"time": 1794059962.8867145, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1444}
+{"time": 1794059962.8887842, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794059962.8913765, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1453}
+{"time": 1794059962.892757, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059976.8855734, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794059978.609657, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1722}
+{"time": 1794059978.6111226, "kind": "tool_leave", "action": "disk", "inflight": 0}
+{"time": 1794059978.6179073, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794059980.6730986, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 2053}
+{"time": 1794059980.6745436, "kind": "tool_leave", "action": "log", "inflight": 0}
+{"time": 1794059980.6813936, "kind": "tool_enter", "action": "service", "inflight": 1}
+{"time": 1794059982.4043949, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1722}
+{"time": 1794059982.4057117, "kind": "tool_leave", "action": "service", "inflight": 0}
+{"time": 1794059982.4112782, "kind": "tool_enter", "action": "policy", "inflight": 1}
+{"time": 1794059984.0055618, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1593}
+{"time": 1794059984.0069737, "kind": "tool_leave", "action": "policy", "inflight": 0}

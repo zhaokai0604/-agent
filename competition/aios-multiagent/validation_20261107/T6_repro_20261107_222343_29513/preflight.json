@@ -1,0 +1,18 @@
+{
+  "mode": "preflight",
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "aios_commit": "292d98f78c835499df18cdb6de6325bba1895862",
+  "cerebrum_commit": "ab7e434aa9cf3109ffd819779c06c08569218c71",
+  "model": "qwen2.5:7b",
+  "ollama_endpoint": "http://172.23.0.1:11435",
+  "ollama_num_parallel": "not exposed to this client process",
+  "context_length_reference": "4096 (T5 measured environment; runtime setting depends on Ollama launch)",
+  "kernel_port": 8007,
+  "threshcore_http_status": 302,
+  "threshcore_log_readable": true,
+  "fixture_root": "/home/dministrator/threshcore-g1fresh_a",
+  "write_enabled": false,
+  "role_acl_required": true,
+  "bootstrap": "existing AIOS Python virtual environment passed imports"
+}

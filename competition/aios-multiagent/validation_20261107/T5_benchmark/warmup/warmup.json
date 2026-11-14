@@ -1,0 +1,15 @@
+{
+  "run_id": "a93cd757ed7040edbabab26afbad9d9f",
+  "status": "passed",
+  "started_at": 1794057730.0174575,
+  "finished_at": 1794057730.5346568,
+  "duration_seconds": 0.5171992778778076,
+  "model": "qwen2.5:7b",
+  "backend": "Ollama",
+  "kernel_sha256": "4afeb1dfbd201d529d832f2c119d7166bfdc0df598ae26cf06cbcb4d39276239",
+  "agent_id": "t5warm_164bc80a5df5_log",
+  "model_calls": 1,
+  "output_sha256": "6d160fff74b6c0c19b7d52a992b4d2d277977f90b48f3f546e0a9d36f973008b",
+  "output_chars": 15,
+  "excluded_from_performance_groups": true
+}

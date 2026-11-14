@@ -1,0 +1,11 @@
+captured_at=2026-11-07T20:16:48+08:00
+hostname=WIN-5QU60A7JFD8
+kernel=Linux WIN-5QU60A7JFD8 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+memory=16294031360/14399627264
+root_filesystem=/dev/sdd ext4   1006.9G 14.6G  941G /
+shm_filesystem=none   tmpfs   7.6G    0  7.6G /dev/shm
+fixture_filesystem=not-mounted
+failed_units_begin
+failed_units_end
+fixture_unit_begin
+fixture_unit_end

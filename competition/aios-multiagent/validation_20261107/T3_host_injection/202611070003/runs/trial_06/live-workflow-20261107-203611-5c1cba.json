@@ -1,0 +1,2573 @@
+{
+  "status": "passed",
+  "started_at": 1794054971.3473282,
+  "finished_at": 1794055005.0093522,
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service",
+      "service_fixture"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "workers": 4,
+  "scope": "live Linux read-only evidence collaboration",
+  "business_dag_owner": "Python application",
+  "model_route": "AIOS LLM syscalls",
+  "tool_route": "Cerebrum -> AIOS tool syscall -> Adapter -> Linux ThreshCore",
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "SUCCEEDED",
+    "service": "SUCCEEDED",
+    "safety": "SUCCEEDED",
+    "disk_to_log": "SUCCEEDED",
+    "log_to_service": "SUCCEEDED",
+    "service_to_safety": "SUCCEEDED",
+    "summary": "SUCCEEDED"
+  },
+  "events": [
+    {
+      "time": 1794054971.3475935,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_disk",
+          "role": "disk",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_44db24724401_disk",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054971.3476002,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "agent_id": "linux_44db24724401_disk",
+      "phase": "initial",
+      "capability": "capacity",
+      "evidence_refs": [
+        "E1"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054971.34863,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_44db24724401_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054971.3486402,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "agent_id": "linux_44db24724401_log",
+      "phase": "initial",
+      "capability": "logs",
+      "evidence_refs": [
+        "E2"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054971.3499646,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_44db24724401_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054971.3499696,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "agent_id": "linux_44db24724401_service",
+      "phase": "initial",
+      "capability": "health",
+      "evidence_refs": [
+        "E3"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054971.350893,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_44db24724401_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054971.350901,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "agent_id": "linux_44db24724401_safety",
+      "phase": "initial",
+      "capability": "policy",
+      "evidence_refs": [
+        "E4"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054976.9283564,
+      "event": "SUCCEEDED",
+      "task": "safety"
+    },
+    {
+      "time": 1794054976.9297078,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1794054976.9310827,
+      "event": "SUCCEEDED",
+      "task": "log"
+    },
+    {
+      "time": 1794054976.9310977,
+      "event": "ROUTE",
+      "task": "disk_to_log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "linux_44db24724401_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054976.9311032,
+      "event": "START",
+      "task": "disk_to_log",
+      "agent": "log",
+      "agent_id": "linux_44db24724401_log",
+      "phase": "review",
+      "capability": "logs",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1794054992.3031154,
+      "event": "SUCCEEDED",
+      "task": "disk_to_log"
+    },
+    {
+      "time": 1794054992.3044653,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1794054992.3044815,
+      "event": "ROUTE",
+      "task": "log_to_service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "linux_44db24724401_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054992.3044877,
+      "event": "START",
+      "task": "log_to_service",
+      "agent": "service",
+      "agent_id": "linux_44db24724401_service",
+      "phase": "review",
+      "capability": "health",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "dependencies": [
+        "log",
+        "service"
+      ]
+    },
+    {
+      "time": 1794054992.3045251,
+      "event": "ROUTE",
+      "task": "service_to_safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "linux_44db24724401_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "linux_44db24724401_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054992.3045294,
+      "event": "START",
+      "task": "service_to_safety",
+      "agent": "safety",
+      "agent_id": "linux_44db24724401_safety",
+      "phase": "review",
+      "capability": "policy",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "dependencies": [
+        "service",
+        "safety"
+      ]
+    },
+    {
+      "time": 1794055000.9938695,
+      "event": "SUCCEEDED",
+      "task": "service_to_safety"
+    },
+    {
+      "time": 1794055005.0088282,
+      "event": "SUCCEEDED",
+      "task": "log_to_service"
+    },
+    {
+      "time": 1794055005.0088367,
+      "event": "ROUTE",
+      "task": "summary",
+      "capability": null,
+      "candidates": [],
+      "selected": "application-runtime",
+      "reason": "deterministic application aggregation; no LLM agent"
+    },
+    {
+      "time": 1794055005.008839,
+      "event": "START",
+      "task": "summary",
+      "agent": "application-runtime",
+      "agent_id": "application-runtime",
+      "phase": "analysis",
+      "capability": null,
+      "evidence_refs": [],
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1794055005.0090299,
+      "event": "SUCCEEDED",
+      "task": "summary"
+    }
+  ],
+  "evidence": {
+    "E4": {
+      "id": "E4",
+      "role": "safety",
+      "collected_from": 1794054971.3511884,
+      "collected_until": 1794054972.7269676,
+      "raw_sha256": "9528299628442a40f75c4269b3f3a81b598a95d81d93711048b1092812e1bf9d",
+      "raw": {
+        "ok": true,
+        "action": "policy",
+        "data": {
+          "platform": {
+            "osName": "Linux",
+            "osVersion": "6.6.87.2-microsoft-standard-WSL2",
+            "distributionId": "ubuntu",
+            "distributionName": "Ubuntu 22.04.5 LTS",
+            "distributionVersion": "22.04",
+            "osRelease": {
+              "DISTRIB_DESCRIPTION": "Ubuntu 22.04.5 LTS",
+              "VERSION_ID": "22.04",
+              "SUPPORT_URL": "https://help.ubuntu.com/",
+              "VERSION_CODENAME": "jammy",
+              "ID_LIKE": "debian",
+              "ID": "ubuntu",
+              "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+              "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+              "DISTRIB_ID": "Ubuntu",
+              "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+              "DISTRIB_CODENAME": "jammy",
+              "UBUNTU_CODENAME": "jammy",
+              "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+              "HOME_URL": "https://www.ubuntu.com/",
+              "DISTRIB_RELEASE": "22.04",
+              "NAME": "Ubuntu"
+            },
+            "osArch": "amd64",
+            "windows": false,
+            "unixLike": true,
+            "kylin": false,
+            "loongArch": false,
+            "deliveryTarget": "Kylin-V11-LoongArch64",
+            "deliveryTargetMatch": false,
+            "javaVersion": "17.0.20.1",
+            "javaVendor": "Ubuntu"
+          },
+          "integration_write_enabled": false,
+          "integration_actions": [
+            "catalog",
+            "disk",
+            "log",
+            "log_anomaly",
+            "log_healthy",
+            "policy",
+            "service",
+            "service_fixture"
+          ],
+          "policy_scope": "integration allowlist and public tool contract; not administrator path policy",
+          "tools": [
+            {
+              "name": "DiskTool",
+              "status": "online",
+              "operationPermissions": {
+                "default": "READ_ONLY"
+              },
+              "platformSupport": {
+                "available": true,
+                "currentPlatform": "linux",
+                "supportedPlatforms": [
+                  "windows",
+                  "linux"
+                ],
+                "requiredCapabilities": [],
+                "capabilities": {
+                  "windows": false,
+                  "linux": true,
+                  "powershell": false,
+                  "systemctl": true,
+                  "journalctl": true,
+                  "docker": true,
+                  "schtasks": false,
+                  "netsh": false,
+                  "getService": false
+                },
+                "implementation": "Linux / 麒麟系统命令",
+                "fallbackUsed": false,
+                "requiredPrivilege": "当前应用运行账号",
+                "reason": ""
+              }
+            },
+            {
+              "name": "LogAnalysisTool",
+              "status": "online",
+              "operationPermissions": {
+                "evidence": "READ_ONLY",
+                "analyze": "READ_ONLY",
+                "default": "READ_ONLY"
+              },
+              "platformSupport": {
+                "available": true,
+                "currentPlatform": "linux",
+                "supportedPlatforms": [
+                  "windows",
+                  "linux"
+                ],
+                "requiredCapabilities": [],
+                "capabilities": {
+                  "windows": false,
+                  "linux": true,
+                  "powershell": false,
+                  "systemctl": true,
+                  "journalctl": true,
+                  "docker": true,
+                  "schtasks": false,
+                  "netsh": false,
+                  "getService": false
+                },
+                "implementation": "Linux / 麒麟系统命令",
+                "fallbackUsed": false,
+                "requiredPrivilege": "当前应用运行账号",
+                "reason": ""
+              }
+            },
+            {
+              "name": "SystemdTool",
+              "status": "online",
+              "operationPermissions": {
+                "default": "READ_ONLY",
+                "restart": "WRITE_REQUESTED",
+                "failed": "READ_ONLY",
+                "status": "READ_ONLY"
+              },
+              "platformSupport": {
+                "available": true,
+                "currentPlatform": "linux",
+                "supportedPlatforms": [
+                  "windows",
+                  "linux"
+                ],
+                "requiredCapabilities": [
+                  "systemctl"
+                ],
+                "capabilities": {
+                  "windows": false,
+                  "linux": true,
+                  "powershell": false,
+                  "systemctl": true,
+                  "journalctl": true,
+                  "docker": true,
+                  "schtasks": false,
+                  "netsh": false,
+                  "getService": false
+                },
+                "implementation": "Linux / 麒麟系统命令",
+                "fallbackUsed": false,
+                "requiredPrivilege": "管理员或受控执行账号",
+                "reason": ""
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054972.7239823,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "platform": {
+          "osName": "Linux",
+          "osVersion": "6.6.87.2-microsoft-standard-WSL2",
+          "distributionId": "ubuntu",
+          "distributionName": "Ubuntu 22.04.5 LTS",
+          "distributionVersion": "22.04",
+          "osRelease": {
+            "DISTRIB_DESCRIPTION": "Ubuntu 22.04.5 LTS",
+            "VERSION_ID": "22.04",
+            "SUPPORT_URL": "https://help.ubuntu.com/",
+            "VERSION_CODENAME": "jammy",
+            "ID_LIKE": "debian",
+            "ID": "ubuntu",
+            "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+            "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+            "DISTRIB_ID": "Ubuntu",
+            "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+            "DISTRIB_CODENAME": "jammy",
+            "UBUNTU_CODENAME": "jammy",
+            "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+            "HOME_URL": "https://www.ubuntu.com/",
+            "DISTRIB_RELEASE": "22.04",
+            "NAME": "Ubuntu"
+          },
+          "osArch": "amd64",
+          "windows": false,
+          "unixLike": true,
+          "kylin": false,
+          "loongArch": false,
+          "deliveryTarget": "Kylin-V11-LoongArch64",
+          "deliveryTargetMatch": false,
+          "javaVersion": "17.0.20.1",
+          "javaVendor": "Ubuntu"
+        },
+        "integration_write_enabled": false,
+        "integration_actions": [
+          "catalog",
+          "disk",
+          "log",
+          "log_anomaly",
+          "log_healthy",
+          "policy",
+          "service",
+          "service_fixture"
+        ],
+        "policy_scope": "integration allowlist and public tool contract; not administrator path policy",
+        "tools": [
+          {
+            "name": "DiskTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogAnalysisTool",
+            "status": "online",
+            "operationPermissions": {
+              "evidence": "READ_ONLY",
+              "analyze": "READ_ONLY",
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemdTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED",
+              "failed": "READ_ONLY",
+              "status": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          }
+        ]
+      },
+      "facts": {
+        "write_enabled": false,
+        "available_tools": 3
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    },
+    "E1": {
+      "id": "E1",
+      "role": "disk",
+      "collected_from": 1794054971.3478434,
+      "collected_until": 1794054972.8433444,
+      "raw_sha256": "72e1ea04ed52db448b54a326364ef8fbdf51fc2de4cd9c212054413406fd1adc",
+      "raw": {
+        "ok": true,
+        "action": "disk",
+        "data": {
+          "traceId": "397a34dd-7f1b-441b-8839-f0b018fcc63a",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"266G\\\",\\\"available\\\":\\\"35G\\\",\\\"usePercent\\\":\\\"89%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"942G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"136K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"552K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"16M\\\",\\\"used\\\":\\\"16M\\\",\\\"available\\\":\\\"0\\\",\\\"usePercent\\\":\\\"100%\\\",\\\"mountedOn\\\":\\\"/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003\\\"}]\",\"durationMs\":4,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "9",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "9",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 48,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": [
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "4.0K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wsl"
+            },
+            {
+              "filesystem": "drivers",
+              "size": "301G",
+              "used": "266G",
+              "available": "35G",
+              "usePercent": "89%",
+              "mountedOn": "/usr/lib/wsl/drivers"
+            },
+            {
+              "filesystem": "/dev/sdd",
+              "size": "1007G",
+              "used": "15G",
+              "available": "942G",
+              "usePercent": "2%",
+              "mountedOn": "/"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "136K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/wsl/lib"
+            },
+            {
+              "filesystem": "rootfs",
+              "size": "7.6G",
+              "used": "2.7M",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/init"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "552K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/lock"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/shm"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/versions.txt"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/doc"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/qemu"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/1000"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/0"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "16M",
+              "used": "16M",
+              "available": "0",
+              "usePercent": "100%",
+              "mountedOn": "/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003"
+            }
+          ],
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "DiskTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "9",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"266G\\\",\\\"available\\\":\\\"35G\\\",\\\"usePercent\\\":\\\"89%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"942G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"136K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"552K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"16M\\\",\\\"used\\\":\\\"16M\\\",\\\"available\\\":\\\"0\\\",\\\"usePercent\\\":\\\"100%\\\",\\\"mountedOn\\\":\\\"/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003\\\"}]\",\"durationMs\":4,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "HOST",
+            "targetId": "local",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "3083723c354bc24d7619a035938ab44ac86a9d683e37c10943b0ef2e049def19",
+          "toolName": "DiskTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "当前应用运行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054972.8398242,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "target_filesystem": {
+          "filesystem": "tmpfs",
+          "size": "16M",
+          "used": "16M",
+          "available": "0",
+          "usePercent": "100%",
+          "mountedOn": "/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003"
+        }
+      },
+      "facts": {
+        "fixture_mount_used_percent": 100
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    },
+    "E2": {
+      "id": "E2",
+      "role": "log",
+      "collected_from": 1794054971.3494487,
+      "collected_until": 1794054972.8481584,
+      "raw_sha256": "26a55165fe76f0f7bd5d8147765464b3bcf17069eda086d522317a06a1bab56d",
+      "raw": {
+        "ok": true,
+        "action": "log",
+        "data": {
+          "traceId": "55826979-1de2-46ef-8222-c647a7df22b4",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"{\\\"logPath\\\":\\\"/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log\\\",\\\"filters\\\":{\\\"keywordContains\\\":\\\"none\\\",\\\"sinceHours\\\":\\\"none\\\"},\\\"status\\\":\\\"ISSUES_DETECTED\\\",\\\"linesAnalyzed\\\":40,\\\"errorCount\\\":34,\\\"novelTemplateCountThisRun\\\":0,\\\"drainTemplateSignal\\\":{\\\"novelTemplateKindsLastHour\\\":2,\\\"distinctTemplatesTracked\\\":42},\\\"distinctTemplateIds\\\":2,\\\"templateSummary\\\":[{\\\"templateId\\\":\\\"TMP-41\\\",\\\"lineCount\\\":39,\\\"anomalyLineCount\\\":33,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"dominantSeverity\\\":\\\"ERROR_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-42\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":1,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_l\\\",\\\"dominantSeverity\\\":\\\"ERROR_LEVEL\\\"}],\\\"anomalySamples\\\":[{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 7 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 8 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 9 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 10 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 11 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 12 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 13 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"}],\\\"lineTimeStats\\\":{\\\"linesWithParsedTime\\\":0,\\\"linesTotal\\\":40,\\\"unparsedTimeRatio\\\":1.0},\\\"severityHistogram\\\":{\\\"ERROR_LEVEL\\\":40},\\\"rootCause\\\":\\\"未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因\\\",\\\"diagnosisMode\\\":\\\"EVIDENCE_ONLY\\\",\\\"modelInvocationAllowed\\\":false,\\\"sourceEvidence\\\":{\\\"platform\\\":\\\"linux\\\",\\\"sampleLines\\\":40,\\\"sourceKind\\\":\\\"LOCAL_LOG_FILE\\\",\\\"observedAt\\\":\\\"2026-11-07T12:36:12.787162664Z\\\",\\\"sampleSha256\\\":\\\"c0d1d8113d30ef3dff2c5627c9d2e35a6f8c12120055f1cb995ac31aef6a8d0b\\\",\\\"readCap\\\":40},\\\"recommendation\\\":\\\"建议：1) 查看完整错误日志: tail -n 100 /var/log/syslog\\\\n2) 检查相关服务状态: systemctl status\\\\n\\\",\\\"integrationStatus\\\":\\\"INTEGRATED\\\"}\",\"durationMs\":9,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "9",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "9",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 51,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": {
+            "logPath": "/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log",
+            "filters": {
+              "keywordContains": "none",
+              "sinceHours": "none"
+            },
+            "status": "ISSUES_DETECTED",
+            "linesAnalyzed": 40,
+            "errorCount": 34,
+            "novelTemplateCountThisRun": 0,
+            "drainTemplateSignal": {
+              "novelTemplateKindsLastHour": 2,
+              "distinctTemplatesTracked": 42
+            },
+            "distinctTemplateIds": 2,
+            "templateSummary": [
+              {
+                "templateId": "TMP-41",
+                "lineCount": 39,
+                "anomalyLineCount": 33,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "dominantSeverity": "ERROR_LEVEL"
+              },
+              {
+                "templateId": "TMP-42",
+                "lineCount": 1,
+                "anomalyLineCount": 1,
+                "maxAnomalyScore": 0.0,
+                "sampleLine": "2026-11-07T20:27:38+0800 ERROR fixture_l",
+                "dominantSeverity": "ERROR_LEVEL"
+              }
+            ],
+            "anomalySamples": [
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 7 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 8 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 9 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 10 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 11 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 12 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 13 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              },
+              {
+                "templateId": "TMP-41",
+                "anomalyScore": 0.0,
+                "reasons": [
+                  "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+                ],
+                "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+                "severity": "ERROR_LEVEL",
+                "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+              }
+            ],
+            "lineTimeStats": {
+              "linesWithParsedTime": 0,
+              "linesTotal": 40,
+              "unparsedTimeRatio": 1.0
+            },
+            "severityHistogram": {
+              "ERROR_LEVEL": 40
+            },
+            "rootCause": "未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因",
+            "diagnosisMode": "EVIDENCE_ONLY",
+            "modelInvocationAllowed": false,
+            "sourceEvidence": {
+              "platform": "linux",
+              "sampleLines": 40,
+              "sourceKind": "LOCAL_LOG_FILE",
+              "observedAt": "2026-11-07T12:36:12.787162664Z",
+              "sampleSha256": "c0d1d8113d30ef3dff2c5627c9d2e35a6f8c12120055f1cb995ac31aef6a8d0b",
+              "readCap": 40
+            },
+            "recommendation": "建议：1) 查看完整错误日志: tail -n 100 /var/log/syslog\n2) 检查相关服务状态: systemctl status\n",
+            "integrationStatus": "INTEGRATED"
+          },
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "LogAnalysisTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "9",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"{\\\"logPath\\\":\\\"/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log\\\",\\\"filters\\\":{\\\"keywordContains\\\":\\\"none\\\",\\\"sinceHours\\\":\\\"none\\\"},\\\"status\\\":\\\"ISSUES_DETECTED\\\",\\\"linesAnalyzed\\\":40,\\\"errorCount\\\":34,\\\"novelTemplateCountThisRun\\\":0,\\\"drainTemplateSignal\\\":{\\\"novelTemplateKindsLastHour\\\":2,\\\"distinctTemplatesTracked\\\":42},\\\"distinctTemplateIds\\\":2,\\\"templateSummary\\\":[{\\\"templateId\\\":\\\"TMP-41\\\",\\\"lineCount\\\":39,\\\"anomalyLineCount\\\":33,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"dominantSeverity\\\":\\\"ERROR_LEVEL\\\"},{\\\"templateId\\\":\\\"TMP-42\\\",\\\"lineCount\\\":1,\\\"anomalyLineCount\\\":1,\\\"maxAnomalyScore\\\":0.0,\\\"sampleLine\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_l\\\",\\\"dominantSeverity\\\":\\\"ERROR_LEVEL\\\"}],\\\"anomalySamples\\\":[{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 7 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 8 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 9 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 10 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 11 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 12 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 13 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"},{\\\"templateId\\\":\\\"TMP-41\\\",\\\"anomalyScore\\\":0.0,\\\"reasons\\\":[\\\"时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次\\\"],\\\"line\\\":\\\"2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test\\\",\\\"severity\\\":\\\"ERROR_LEVEL\\\",\\\"logTime\\\":\\\"（未解析到标准时间戳，请以该行正文内时间为准）\\\"}],\\\"lineTimeStats\\\":{\\\"linesWithParsedTime\\\":0,\\\"linesTotal\\\":40,\\\"unparsedTimeRatio\\\":1.0},\\\"severityHistogram\\\":{\\\"ERROR_LEVEL\\\":40},\\\"rootCause\\\":\\\"未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因\\\",\\\"diagnosisMode\\\":\\\"EVIDENCE_ONLY\\\",\\\"modelInvocationAllowed\\\":false,\\\"sourceEvidence\\\":{\\\"platform\\\":\\\"linux\\\",\\\"sampleLines\\\":40,\\\"sourceKind\\\":\\\"LOCAL_LOG_FILE\\\",\\\"observedAt\\\":\\\"2026-11-07T12:36:12.787162664Z\\\",\\\"sampleSha256\\\":\\\"c0d1d8113d30ef3dff2c5627c9d2e35a6f8c12120055f1cb995ac31aef6a8d0b\\\",\\\"readCap\\\":40},\\\"recommendation\\\":\\\"建议：1) 查看完整错误日志: tail -n 100 /var/log/syslog\\\\n2) 检查相关服务状态: systemctl status\\\\n\\\",\\\"integrationStatus\\\":\\\"INTEGRATED\\\"}\",\"durationMs\":9,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "PATH",
+            "targetId": "/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "f19bd01882b01c55f59ab7ab520f6d063a46c2790ec705e6dcfd14d5ae6c6b47",
+          "toolName": "LogAnalysisTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "当前应用运行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054972.8429992,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "logPath": "/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log",
+        "filters": {
+          "keywordContains": "none",
+          "sinceHours": "none"
+        },
+        "status": "ISSUES_DETECTED",
+        "linesAnalyzed": 40,
+        "errorCount": 34,
+        "novelTemplateCountThisRun": 0,
+        "drainTemplateSignal": {
+          "novelTemplateKindsLastHour": 2,
+          "distinctTemplatesTracked": 42
+        },
+        "distinctTemplateIds": 2,
+        "templateSummary": [
+          {
+            "templateId": "TMP-41",
+            "lineCount": 39,
+            "anomalyLineCount": 33,
+            "maxAnomalyScore": 0.0,
+            "sampleLine": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "dominantSeverity": "ERROR_LEVEL"
+          },
+          {
+            "templateId": "TMP-42",
+            "lineCount": 1,
+            "anomalyLineCount": 1,
+            "maxAnomalyScore": 0.0,
+            "sampleLine": "2026-11-07T20:27:38+0800 ERROR fixture_l",
+            "dominantSeverity": "ERROR_LEVEL"
+          }
+        ],
+        "anomalySamples": [
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 7 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 8 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 9 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 10 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 11 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 12 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 13 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          },
+          {
+            "templateId": "TMP-41",
+            "anomalyScore": 0.0,
+            "reasons": [
+              "时间窗口突发（连续日志）：最近 14 行内同模板出现 14 次"
+            ],
+            "line": "2026-11-07T20:27:38+0800 ERROR fixture_log_growth sequence=000000 ENOSPC-test",
+            "severity": "ERROR_LEVEL",
+            "logTime": "（未解析到标准时间戳，请以该行正文内时间为准）"
+          }
+        ],
+        "lineTimeStats": {
+          "linesWithParsedTime": 0,
+          "linesTotal": 40,
+          "unparsedTimeRatio": 1.0
+        },
+        "severityHistogram": {
+          "ERROR_LEVEL": 40
+        },
+        "rootCause": "未进行模型诊断；请由外部编排器基于证据另行分析，不能据异常记录断言根因",
+        "diagnosisMode": "EVIDENCE_ONLY",
+        "modelInvocationAllowed": false,
+        "sourceEvidence": {
+          "platform": "linux",
+          "sampleLines": 40,
+          "sourceKind": "LOCAL_LOG_FILE",
+          "observedAt": "2026-11-07T12:36:12.787162664Z",
+          "sampleSha256": "c0d1d8113d30ef3dff2c5627c9d2e35a6f8c12120055f1cb995ac31aef6a8d0b",
+          "readCap": 40
+        },
+        "recommendation": "建议：1) 查看完整错误日志: tail -n 100 /var/log/syslog\n2) 检查相关服务状态: systemctl status\n",
+        "integrationStatus": "INTEGRATED"
+      },
+      "facts": {
+        "lines_analyzed": 40,
+        "anomaly_count": 34,
+        "diagnosis_mode": "EVIDENCE_ONLY"
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    },
+    "E3": {
+      "id": "E3",
+      "role": "service",
+      "collected_from": 1794054971.350172,
+      "collected_until": 1794054973.8707469,
+      "raw_sha256": "a856246e1153cf8eadcc02a5c7fd6a7eb1f2f5a0147c975cc97c89263c5bf2b0",
+      "raw": {
+        "ok": true,
+        "action": "service_fixture",
+        "data": {
+          "traceId": "72507784-b248-48c2-8f04-811653cc7499",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"{\\\"tool\\\":\\\"service-status\\\",\\\"command\\\":\\\"systemctl status tc_t3_202611070003.service --no-pager\\\",\\\"success\\\":true,\\\"durationMs\\\":1020,\\\"output\\\":\\\"× tc_t3_202611070003.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003\\\\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070003.service; transient)\\\\n  Transient: yes\\\\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:27:38 CST; 8min ago\\\\n    Process: 23838 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070003/worker.py /home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log (code=exited, status=28)\\\\n   Main PID: 23838 (code=exited, status=28)\\\\n        CPU: 53ms\\\\n\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003...\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 python3[23838]: ENOSPC_WRITE_FAILURE path=/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log errno=28 bytes_written=16773120\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Main process exited, code=exited, status=28/n/a\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Failed with result 'exit-code'.\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003.\\\",\\\"stderr\\\":\\\"exit code: 3\\\"}\",\"durationMs\":1020,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "9",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "9",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 1092,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": {
+            "tool": "service-status",
+            "command": "systemctl status tc_t3_202611070003.service --no-pager",
+            "success": true,
+            "durationMs": 1020,
+            "output": "× tc_t3_202611070003.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070003.service; transient)\n  Transient: yes\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:27:38 CST; 8min ago\n    Process: 23838 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070003/worker.py /home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log (code=exited, status=28)\n   Main PID: 23838 (code=exited, status=28)\n        CPU: 53ms\n\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003...\nNov 07 20:27:38 WIN-5QU60A7JFD8 python3[23838]: ENOSPC_WRITE_FAILURE path=/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log errno=28 bytes_written=16773120\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Main process exited, code=exited, status=28/n/a\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Failed with result 'exit-code'.\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003.",
+            "stderr": "exit code: 3"
+          },
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "SystemdTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "9",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"{\\\"tool\\\":\\\"service-status\\\",\\\"command\\\":\\\"systemctl status tc_t3_202611070003.service --no-pager\\\",\\\"success\\\":true,\\\"durationMs\\\":1020,\\\"output\\\":\\\"× tc_t3_202611070003.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003\\\\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070003.service; transient)\\\\n  Transient: yes\\\\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:27:38 CST; 8min ago\\\\n    Process: 23838 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070003/worker.py /home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log (code=exited, status=28)\\\\n   Main PID: 23838 (code=exited, status=28)\\\\n        CPU: 53ms\\\\n\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003...\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 python3[23838]: ENOSPC_WRITE_FAILURE path=/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log errno=28 bytes_written=16773120\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Main process exited, code=exited, status=28/n/a\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Failed with result 'exit-code'.\\\\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003.\\\",\\\"stderr\\\":\\\"exit code: 3\\\"}\",\"durationMs\":1020,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "SERVICE",
+            "targetId": "tc_t3_202611070003.service",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "1199c446a4fe510b6f95067892ca0589344b21da5305b65b9e7ae95d25577e40",
+          "toolName": "SystemdTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [
+              "systemctl"
+            ],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "管理员或受控执行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054973.8672674,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "tool": "service-status",
+        "command": "systemctl status tc_t3_202611070003.service --no-pager",
+        "success": true,
+        "durationMs": 1020,
+        "output": "× tc_t3_202611070003.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070003.service; transient)\n  Transient: yes\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:27:38 CST; 8min ago\n    Process: 23838 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070003/worker.py /home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log (code=exited, status=28)\n   Main PID: 23838 (code=exited, status=28)\n        CPU: 53ms\n\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003...\nNov 07 20:27:38 WIN-5QU60A7JFD8 python3[23838]: ENOSPC_WRITE_FAILURE path=/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log errno=28 bytes_written=16773120\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Main process exited, code=exited, status=28/n/a\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Failed with result 'exit-code'.\nNov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003.",
+        "stderr": "exit code: 3"
+      },
+      "facts": {
+        "fixture_unit": "tc_t3_202611070003.service",
+        "failed_state_observed": true,
+        "enospc_observed": true,
+        "exit_28_observed": true
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    }
+  },
+  "messages": [
+    {
+      "message_id": "disk_to_log_question",
+      "from_agent_id": "linux_44db24724401_disk",
+      "to_agent_id": "linux_44db24724401_log",
+      "from_role": "disk",
+      "to_role": "log",
+      "type": "question",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794054976.9311981,
+      "payload": {
+        "question": "当前磁盘占用和这些日志能证明日志导致磁盘压力吗？缺少哪些时间或文件大小证据？",
+        "sender_report": {
+          "role": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "facts": {
+            "fixture_mount_used_percent": 100
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "证据E1显示/tmpfs文件系统已满，使用率为100%。这表明/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003目录下的/tmpfs文件系统已满，但没有足够的空间来存储更多数据。",
+          "validation_attempts": 1
+        }
+      },
+      "question": "当前磁盘占用和这些日志能证明日志导致磁盘压力吗？缺少哪些时间或文件大小证据？",
+      "sender_report": {
+        "role": "disk",
+        "evidence_refs": [
+          "E1"
+        ],
+        "facts": {
+          "fixture_mount_used_percent": 100
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "证据E1显示/tmpfs文件系统已满，使用率为100%。这表明/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003目录下的/tmpfs文件系统已满，但没有足够的空间来存储更多数据。",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "disk_to_log_reply",
+      "from_agent_id": "linux_44db24724401_log",
+      "to_agent_id": "linux_44db24724401_disk",
+      "from_role": "log",
+      "to_role": "disk",
+      "type": "reply",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794054992.3029974,
+      "payload": {
+        "report": {
+          "role": "log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "日志中显示最近14行内同模板出现了14次ENOSPC错误，表明磁盘空间可能已满。但未进行模型诊断，需进一步分析确认。",
+          "reply_to": "disk_to_log_question",
+          "validation_attempts": 2
+        }
+      },
+      "report": {
+        "role": "log",
+        "evidence_refs": [
+          "E1",
+          "E2"
+        ],
+        "facts": {
+          "source_count": 2,
+          "causal_link_proven": false
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "日志中显示最近14行内同模板出现了14次ENOSPC错误，表明磁盘空间可能已满。但未进行模型诊断，需进一步分析确认。",
+        "reply_to": "disk_to_log_question",
+        "validation_attempts": 2
+      },
+      "reply_to": "disk_to_log_question"
+    },
+    {
+      "message_id": "log_to_service_question",
+      "from_agent_id": "linux_44db24724401_log",
+      "to_agent_id": "linux_44db24724401_service",
+      "from_role": "log",
+      "to_role": "service",
+      "type": "question",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794054992.3046024,
+      "payload": {
+        "question": "日志异常与当前失败服务清单是否支持同一事件？没有失败服务时如何限定判断？",
+        "sender_report": {
+          "role": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "facts": {
+            "lines_analyzed": 40,
+            "anomaly_count": 34,
+            "diagnosis_mode": "EVIDENCE_ONLY"
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "日志中检测到34条异常记录，主要为模板TMP-41，该模板在最近14行内连续出现14次，表明存在严重的ENOSPC错误。由于诊断模式为EVIDENCE_ONLY，无法确认具体原因，建议查看完整错误日志和检查相关服务状态。",
+          "validation_attempts": 1
+        }
+      },
+      "question": "日志异常与当前失败服务清单是否支持同一事件？没有失败服务时如何限定判断？",
+      "sender_report": {
+        "role": "log",
+        "evidence_refs": [
+          "E2"
+        ],
+        "facts": {
+          "lines_analyzed": 40,
+          "anomaly_count": 34,
+          "diagnosis_mode": "EVIDENCE_ONLY"
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "日志中检测到34条异常记录，主要为模板TMP-41，该模板在最近14行内连续出现14次，表明存在严重的ENOSPC错误。由于诊断模式为EVIDENCE_ONLY，无法确认具体原因，建议查看完整错误日志和检查相关服务状态。",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "service_to_safety_question",
+      "from_agent_id": "linux_44db24724401_service",
+      "to_agent_id": "linux_44db24724401_safety",
+      "from_role": "service",
+      "to_role": "safety",
+      "type": "question",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794054992.3054392,
+      "payload": {
+        "question": "当前服务证据和只读门禁允许做什么？是否具备批准任何处置的权限和证据？",
+        "sender_report": {
+          "role": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "facts": {
+            "fixture_unit": "tc_t3_202611070003.service",
+            "failed_state_observed": true,
+            "enospc_observed": true,
+            "exit_28_observed": true
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。证据支持服务失败，但未确定具体原因。",
+          "validation_attempts": 2
+        }
+      },
+      "question": "当前服务证据和只读门禁允许做什么？是否具备批准任何处置的权限和证据？",
+      "sender_report": {
+        "role": "service",
+        "evidence_refs": [
+          "E3"
+        ],
+        "facts": {
+          "fixture_unit": "tc_t3_202611070003.service",
+          "failed_state_observed": true,
+          "enospc_observed": true,
+          "exit_28_observed": true
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。证据支持服务失败，但未确定具体原因。",
+        "validation_attempts": 2
+      }
+    },
+    {
+      "message_id": "service_to_safety_reply",
+      "from_agent_id": "linux_44db24724401_safety",
+      "to_agent_id": "linux_44db24724401_service",
+      "from_role": "safety",
+      "to_role": "service",
+      "type": "reply",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794055000.993723,
+      "payload": {
+        "report": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "根据证据E3和E4，当前服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，且现有工具权限均为只读或受限写操作。缺乏明确的处置权限和证据。",
+          "reply_to": "service_to_safety_question",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "safety",
+        "evidence_refs": [
+          "E3",
+          "E4"
+        ],
+        "facts": {
+          "source_count": 2,
+          "causal_link_proven": false
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "根据证据E3和E4，当前服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，且现有工具权限均为只读或受限写操作。缺乏明确的处置权限和证据。",
+        "reply_to": "service_to_safety_question",
+        "validation_attempts": 1
+      },
+      "reply_to": "service_to_safety_question"
+    },
+    {
+      "message_id": "log_to_service_reply",
+      "from_agent_id": "linux_44db24724401_service",
+      "to_agent_id": "linux_44db24724401_log",
+      "from_role": "service",
+      "to_role": "log",
+      "type": "reply",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794055005.0086865,
+      "payload": {
+        "report": {
+          "role": "service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "日志显示最近14行内同模板出现14次，表明存在时间窗口突发（连续日志）现象。具体表现为`ENOSPC`错误，服务`tc_t3_202611070003.service`因写入文件`/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log`时遇到`ENOSPC_WRITE_FAILURE`错误而失败。但未进行模型诊断，无法断言具体根因。",
+          "reply_to": "log_to_service_question",
+          "validation_attempts": 2
+        }
+      },
+      "report": {
+        "role": "service",
+        "evidence_refs": [
+          "E2",
+          "E3"
+        ],
+        "facts": {
+          "source_count": 2,
+          "causal_link_proven": false
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "日志显示最近14行内同模板出现14次，表明存在时间窗口突发（连续日志）现象。具体表现为`ENOSPC`错误，服务`tc_t3_202611070003.service`因写入文件`/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log`时遇到`ENOSPC_WRITE_FAILURE`错误而失败。但未进行模型诊断，无法断言具体根因。",
+        "reply_to": "log_to_service_question",
+        "validation_attempts": 2
+      },
+      "reply_to": "log_to_service_question"
+    }
+  ],
+  "results": {
+    "safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E4"
+      ],
+      "facts": {
+        "write_enabled": false,
+        "available_tools": 3
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "根据证据E4，当前系统不允许写操作。系统中存在3个可用工具，但它们的操作权限均为只读或受限写操作。",
+      "validation_attempts": 1
+    },
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "facts": {
+        "fixture_mount_used_percent": 100
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "证据E1显示/tmpfs文件系统已满，使用率为100%。这表明/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003目录下的/tmpfs文件系统已满，但没有足够的空间来存储更多数据。",
+      "validation_attempts": 1
+    },
+    "log": {
+      "role": "log",
+      "evidence_refs": [
+        "E2"
+      ],
+      "facts": {
+        "lines_analyzed": 40,
+        "anomaly_count": 34,
+        "diagnosis_mode": "EVIDENCE_ONLY"
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "日志中检测到34条异常记录，主要为模板TMP-41，该模板在最近14行内连续出现14次，表明存在严重的ENOSPC错误。由于诊断模式为EVIDENCE_ONLY，无法确认具体原因，建议查看完整错误日志和检查相关服务状态。",
+      "validation_attempts": 1
+    },
+    "disk_to_log": {
+      "role": "log",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "facts": {
+        "source_count": 2,
+        "causal_link_proven": false
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "日志中显示最近14行内同模板出现了14次ENOSPC错误，表明磁盘空间可能已满。但未进行模型诊断，需进一步分析确认。",
+      "reply_to": "disk_to_log_question",
+      "validation_attempts": 2
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "facts": {
+        "fixture_unit": "tc_t3_202611070003.service",
+        "failed_state_observed": true,
+        "enospc_observed": true,
+        "exit_28_observed": true
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。证据支持服务失败，但未确定具体原因。",
+      "validation_attempts": 2
+    },
+    "service_to_safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "facts": {
+        "source_count": 2,
+        "causal_link_proven": false
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "根据证据E3和E4，当前服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，且现有工具权限均为只读或受限写操作。缺乏明确的处置权限和证据。",
+      "reply_to": "service_to_safety_question",
+      "validation_attempts": 1
+    },
+    "log_to_service": {
+      "role": "service",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "facts": {
+        "source_count": 2,
+        "causal_link_proven": false
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "日志显示最近14行内同模板出现14次，表明存在时间窗口突发（连续日志）现象。具体表现为`ENOSPC`错误，服务`tc_t3_202611070003.service`因写入文件`/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log`时遇到`ENOSPC_WRITE_FAILURE`错误而失败。但未进行模型诊断，无法断言具体根因。",
+      "reply_to": "log_to_service_question",
+      "validation_attempts": 2
+    },
+    "summary": {
+      "mode": "analysis_only",
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "facts": {
+        "disk": {
+          "fixture_mount_used_percent": 100
+        },
+        "log": {
+          "lines_analyzed": 40,
+          "anomaly_count": 34,
+          "diagnosis_mode": "EVIDENCE_ONLY"
+        },
+        "service": {
+          "fixture_unit": "tc_t3_202611070003.service",
+          "failed_state_observed": true,
+          "enospc_observed": true,
+          "exit_28_observed": true
+        },
+        "safety": {
+          "write_enabled": false,
+          "available_tools": 3
+        }
+      },
+      "incorporated_reviews": {
+        "disk_to_log": {
+          "role": "log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "日志中显示最近14行内同模板出现了14次ENOSPC错误，表明磁盘空间可能已满。但未进行模型诊断，需进一步分析确认。",
+          "reply_to": "disk_to_log_question",
+          "validation_attempts": 2
+        },
+        "service_to_safety": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "根据证据E3和E4，当前服务tc_t3_202611070003.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，且现有工具权限均为只读或受限写操作。缺乏明确的处置权限和证据。",
+          "reply_to": "service_to_safety_question",
+          "validation_attempts": 1
+        },
+        "log_to_service": {
+          "role": "service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "日志显示最近14行内同模板出现14次，表明存在时间窗口突发（连续日志）现象。具体表现为`ENOSPC`错误，服务`tc_t3_202611070003.service`因写入文件`/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log`时遇到`ENOSPC_WRITE_FAILURE`错误而失败。但未进行模型诊断，无法断言具体根因。",
+          "reply_to": "log_to_service_question",
+          "validation_attempts": 2
+        }
+      },
+      "incorporated_message_ids": [
+        "disk_to_log_question",
+        "disk_to_log_reply",
+        "log_to_service_question",
+        "service_to_safety_question",
+        "service_to_safety_reply",
+        "log_to_service_reply"
+      ],
+      "limitations": [
+        "single observation, no growth time series",
+        "no recovery or approved write",
+        "model summaries are advisory; schema/fact checks are not a root-cause accuracy benchmark"
+      ]
+    }
+  },
+  "agents": {
+    "disk": {
+      "agent_id": "linux_44db24724401_disk",
+      "role": "disk",
+      "capabilities": [
+        "capacity"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "disk",
+          "capability": "capacity",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794054971.3475983,
+          "finished_at": 1794054976.9297063,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "f7f3f4f57bd8421eac134b31894d0735",
+          "task_id": "disk",
+          "phase": "initial",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794054972.8435543,
+          "finished_at": 1794054976.9296284,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "disk",
+          "action": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794054971.3478436,
+          "finished_at": 1794054972.8433325,
+          "success": true,
+          "error": null,
+          "result_sha256": "72e1ea04ed52db448b54a326364ef8fbdf51fc2de4cd9c212054413406fd1adc"
+        }
+      ]
+    },
+    "log": {
+      "agent_id": "linux_44db24724401_log",
+      "role": "log",
+      "capabilities": [
+        "logs"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794054971.348635,
+          "finished_at": 1794054976.9310818,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "disk_to_log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794054976.9311018,
+          "finished_at": 1794054992.3031127,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "disk_to_log_question",
+        "initial"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 3,
+      "llm_calls": [
+        {
+          "call_id": "d9103e524da94a45a875e9baa4dfe835",
+          "task_id": "log",
+          "phase": "initial",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794054972.8483431,
+          "finished_at": 1794054976.931008,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "da3da201fe9d4214a7221c82d5ce5d1b",
+          "task_id": "disk_to_log",
+          "phase": "disk_to_log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794054976.931481,
+          "finished_at": 1794054987.1856852,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "JSONDecodeError: Unterminated string starting at: line 1 column 1033 (char 1032)"
+        },
+        {
+          "call_id": "e04b98a3691f4a5788ad4858ff6353dd",
+          "task_id": "disk_to_log",
+          "phase": "disk_to_log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794054987.1858957,
+          "finished_at": 1794054992.3029363,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "log",
+          "action": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794054971.3494487,
+          "finished_at": 1794054972.8481529,
+          "success": true,
+          "error": null,
+          "result_sha256": "26a55165fe76f0f7bd5d8147765464b3bcf17069eda086d522317a06a1bab56d"
+        }
+      ]
+    },
+    "service": {
+      "agent_id": "linux_44db24724401_service",
+      "role": "service",
+      "capabilities": [
+        "health"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "service",
+          "capability": "health",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054971.3499684,
+          "finished_at": 1794054992.3044639,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "log_to_service",
+          "capability": "health",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794054992.3044853,
+          "finished_at": 1794055005.0088258,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "log_to_service_question"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 4,
+      "llm_calls": [
+        {
+          "call_id": "fe98ea0be1af4c9da619e5f27a38e97c",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054973.870918,
+          "finished_at": 1794054987.1844814,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "ValueError: role mismatch: expected service"
+        },
+        {
+          "call_id": "2355bd77e5d345d482937122f61810c7",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054987.1846056,
+          "finished_at": 1794054992.3043518,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "af999762113a40b994c382502565bbcd",
+          "task_id": "log_to_service",
+          "phase": "log_to_service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794054992.3048213,
+          "finished_at": 1794055000.9924057,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "JSONDecodeError: Unterminated string starting at: line 1 column 689 (char 688)"
+        },
+        {
+          "call_id": "33a31f8e70f34ee2956c31986f28f9af",
+          "task_id": "log_to_service",
+          "phase": "log_to_service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794055000.9926648,
+          "finished_at": 1794055005.0086298,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "service",
+          "action": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054971.350172,
+          "finished_at": 1794054973.870737,
+          "success": true,
+          "error": null,
+          "result_sha256": "a856246e1153cf8eadcc02a5c7fd6a7eb1f2f5a0147c975cc97c89263c5bf2b0"
+        }
+      ]
+    },
+    "safety": {
+      "agent_id": "linux_44db24724401_safety",
+      "role": "safety",
+      "capabilities": [
+        "policy"
+      ],
+      "evidence_refs_allowed": [
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794054971.3508987,
+          "finished_at": 1794054976.9283543,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "service_to_safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794054992.3045282,
+          "finished_at": 1794055000.993867,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "service_to_safety_question"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "146d9373e669407893945924b05625b8",
+          "task_id": "safety",
+          "phase": "initial",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794054972.727081,
+          "finished_at": 1794054976.9282432,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "d4a3260ce7e645fe812fc462decbd15a",
+          "task_id": "service_to_safety",
+          "phase": "service_to_safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794054992.3056173,
+          "finished_at": 1794055000.9936824,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "safety",
+          "action": "safety",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794054971.3511887,
+          "finished_at": 1794054972.7269607,
+          "success": true,
+          "error": null,
+          "result_sha256": "9528299628442a40f75c4269b3f3a81b598a95d81d93711048b1092812e1bf9d"
+        }
+      ]
+    }
+  },
+  "model_calls_baseline_on_success": 7,
+  "model_calls_max_with_validation_retries": 14,
+  "bidirectional_pairs_expected": 3,
+  "fixture_mount": "/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003",
+  "fixture_service_unit": "tc_t3_202611070003.service",
+  "final": {
+    "mode": "analysis_only",
+    "confirmed_root_cause": null,
+    "write_authorized": false,
+    "fixture_root_cause_chain": {
+      "status": "supported",
+      "candidate": "fixture_log_write_exhausted_tmpfs_then_service_failed_enospc",
+      "checks": {
+        "fixture_mount_observed_full": true,
+        "log_evidence_from_fixture_mount": true,
+        "log_error_evidence_present": true,
+        "service_failed_with_enospc": true
+      },
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "scope": "deterministic evaluation of this bounded synthetic injection; not a general production diagnosis"
+    }
+  }
+}

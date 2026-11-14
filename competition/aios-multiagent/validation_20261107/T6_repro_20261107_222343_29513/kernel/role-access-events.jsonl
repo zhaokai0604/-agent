@@ -1,0 +1,8 @@
+{"time": 1794061440.5405939, "kind": "agent_registration", "agent_id": "linux_4ca27eaea7da_disk", "claimed_role": "disk", "derived_role": "disk", "allowed": true, "reason": "registered"}
+{"time": 1794061440.5435789, "kind": "agent_registration", "agent_id": "linux_4ca27eaea7da_log", "claimed_role": "log", "derived_role": "log", "allowed": true, "reason": "registered"}
+{"time": 1794061440.546342, "kind": "agent_registration", "agent_id": "linux_4ca27eaea7da_safety", "claimed_role": "safety", "derived_role": "safety", "allowed": true, "reason": "registered"}
+{"time": 1794061440.5488784, "kind": "agent_registration", "agent_id": "linux_4ca27eaea7da_service", "claimed_role": "service", "derived_role": "service", "allowed": true, "reason": "registered"}
+{"time": 1794061440.5582092, "kind": "tool_action", "agent_id": "linux_4ca27eaea7da_log", "role": "log", "action": "log", "allowed": true, "reason": "role_action_allowlist"}
+{"time": 1794061440.5608582, "kind": "tool_action", "agent_id": "linux_4ca27eaea7da_service", "role": "service", "action": "service", "allowed": true, "reason": "role_action_allowlist"}
+{"time": 1794061440.5642617, "kind": "tool_action", "agent_id": "linux_4ca27eaea7da_disk", "role": "disk", "action": "disk", "allowed": true, "reason": "role_action_allowlist"}
+{"time": 1794061440.5673075, "kind": "tool_action", "agent_id": "linux_4ca27eaea7da_safety", "role": "safety", "action": "policy", "allowed": true, "reason": "role_action_allowlist"}

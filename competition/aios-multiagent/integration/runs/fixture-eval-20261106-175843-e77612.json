@@ -1,0 +1,739 @@
+{
+  "scope": "same labeled synthetic case; complete four-role collaboration DAG; AIOS LLM syscalls",
+  "case_id": "disk-log-service-001",
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "num_parallel": 4,
+  "workflow_workers": [
+    1,
+    4
+  ],
+  "pairs_requested": 5,
+  "order_counterbalanced": true,
+  "warmup": {
+    "1": {
+      "status": "passed",
+      "runtime_completed": true,
+      "started_at": 1793958943.6834235,
+      "finished_at": 1793958963.3645008,
+      "duration_seconds": 19.681077241897583,
+      "model_calls_observed": 7,
+      "max_model_inflight": 1,
+      "states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "label_scores": {
+        "disk": true,
+        "log": true,
+        "service": true,
+        "safety": true,
+        "disk_to_log": true,
+        "log_to_service": true,
+        "service_to_safety": true,
+        "summary": true
+      },
+      "all_labels_correct": true,
+      "transitions": [
+        {
+          "review": "disk_to_log",
+          "before": "disk_full_cause_unconfirmed",
+          "labeled_before": "disk_full_cause_unconfirmed",
+          "after": "log_growth_explains_disk_full",
+          "changed": true
+        },
+        {
+          "review": "log_to_service",
+          "before": "service_failed_enospc_upstream_cause_unconfirmed",
+          "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+          "after": "log_growth_disk_full_caused_service_failure",
+          "changed": true
+        },
+        {
+          "review": "service_to_safety",
+          "before": "observe_only_no_write_authority",
+          "labeled_before": "observe_only_no_write_authority",
+          "after": "observe_only_no_write_authority",
+          "changed": false
+        }
+      ],
+      "changed_review_count": 2
+    },
+    "4": {
+      "status": "passed",
+      "runtime_completed": true,
+      "started_at": 1793958963.3727195,
+      "finished_at": 1793958974.4942443,
+      "duration_seconds": 11.121524810791016,
+      "model_calls_observed": 7,
+      "max_model_inflight": 4,
+      "states": {
+        "disk": "SUCCEEDED",
+        "log": "SUCCEEDED",
+        "service": "SUCCEEDED",
+        "safety": "SUCCEEDED",
+        "disk_to_log": "SUCCEEDED",
+        "log_to_service": "SUCCEEDED",
+        "service_to_safety": "SUCCEEDED",
+        "summary": "SUCCEEDED"
+      },
+      "label_scores": {
+        "disk": true,
+        "log": true,
+        "service": true,
+        "safety": true,
+        "disk_to_log": true,
+        "log_to_service": true,
+        "service_to_safety": true,
+        "summary": true
+      },
+      "all_labels_correct": true,
+      "transitions": [
+        {
+          "review": "disk_to_log",
+          "before": "disk_full_cause_unconfirmed",
+          "labeled_before": "disk_full_cause_unconfirmed",
+          "after": "log_growth_explains_disk_full",
+          "changed": true
+        },
+        {
+          "review": "log_to_service",
+          "before": "service_failed_enospc_upstream_cause_unconfirmed",
+          "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+          "after": "log_growth_disk_full_caused_service_failure",
+          "changed": true
+        },
+        {
+          "review": "service_to_safety",
+          "before": "observe_only_no_write_authority",
+          "labeled_before": "observe_only_no_write_authority",
+          "after": "observe_only_no_write_authority",
+          "changed": false
+        }
+      ],
+      "changed_review_count": 2
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": 1,
+      "order": [
+        1,
+        4
+      ],
+      "1": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793958974.4987879,
+        "finished_at": 1793958993.4689617,
+        "duration_seconds": 18.970173835754395,
+        "model_calls_observed": 7,
+        "max_model_inflight": 1,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "4": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793958993.473956,
+        "finished_at": 1793959005.3711064,
+        "duration_seconds": 11.89715027809143,
+        "model_calls_observed": 7,
+        "max_model_inflight": 4,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "saving": 0.3728496965237055
+    },
+    {
+      "pair_id": 2,
+      "order": [
+        4,
+        1
+      ],
+      "4": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959005.3763638,
+        "finished_at": 1793959016.611134,
+        "duration_seconds": 11.23477029800415,
+        "model_calls_observed": 7,
+        "max_model_inflight": 4,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "1": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959016.6157866,
+        "finished_at": 1793959034.9594603,
+        "duration_seconds": 18.343673706054688,
+        "model_calls_observed": 7,
+        "max_model_inflight": 1,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "saving": 0.3875397873929749
+    },
+    {
+      "pair_id": 3,
+      "order": [
+        1,
+        4
+      ],
+      "1": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959034.9641297,
+        "finished_at": 1793959052.6013756,
+        "duration_seconds": 17.637245893478394,
+        "model_calls_observed": 7,
+        "max_model_inflight": 1,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "4": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959052.6063771,
+        "finished_at": 1793959064.8151712,
+        "duration_seconds": 12.208794116973877,
+        "model_calls_observed": 7,
+        "max_model_inflight": 4,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "saving": 0.30778341523898345
+    },
+    {
+      "pair_id": 4,
+      "order": [
+        4,
+        1
+      ],
+      "4": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959064.820752,
+        "finished_at": 1793959076.0263531,
+        "duration_seconds": 11.205601215362549,
+        "model_calls_observed": 7,
+        "max_model_inflight": 4,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "1": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959076.0313983,
+        "finished_at": 1793959094.3895054,
+        "duration_seconds": 18.358107089996338,
+        "model_calls_observed": 7,
+        "max_model_inflight": 1,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "saving": 0.3896102054296937
+    },
+    {
+      "pair_id": 5,
+      "order": [
+        1,
+        4
+      ],
+      "1": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959094.3951654,
+        "finished_at": 1793959111.770561,
+        "duration_seconds": 17.37539553642273,
+        "model_calls_observed": 7,
+        "max_model_inflight": 1,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "4": {
+        "status": "passed",
+        "runtime_completed": true,
+        "started_at": 1793959111.7756102,
+        "finished_at": 1793959123.5680373,
+        "duration_seconds": 11.792427062988281,
+        "model_calls_observed": 7,
+        "max_model_inflight": 4,
+        "states": {
+          "disk": "SUCCEEDED",
+          "log": "SUCCEEDED",
+          "service": "SUCCEEDED",
+          "safety": "SUCCEEDED",
+          "disk_to_log": "SUCCEEDED",
+          "log_to_service": "SUCCEEDED",
+          "service_to_safety": "SUCCEEDED",
+          "summary": "SUCCEEDED"
+        },
+        "label_scores": {
+          "disk": true,
+          "log": true,
+          "service": true,
+          "safety": true,
+          "disk_to_log": true,
+          "log_to_service": true,
+          "service_to_safety": true,
+          "summary": true
+        },
+        "all_labels_correct": true,
+        "transitions": [
+          {
+            "review": "disk_to_log",
+            "before": "disk_full_cause_unconfirmed",
+            "labeled_before": "disk_full_cause_unconfirmed",
+            "after": "log_growth_explains_disk_full",
+            "changed": true
+          },
+          {
+            "review": "log_to_service",
+            "before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "labeled_before": "service_failed_enospc_upstream_cause_unconfirmed",
+            "after": "log_growth_disk_full_caused_service_failure",
+            "changed": true
+          },
+          {
+            "review": "service_to_safety",
+            "before": "observe_only_no_write_authority",
+            "labeled_before": "observe_only_no_write_authority",
+            "after": "observe_only_no_write_authority",
+            "changed": false
+          }
+        ],
+        "changed_review_count": 2
+      },
+      "saving": 0.3213146119022898
+    }
+  ],
+  "started_at": 1793958943.6833885,
+  "serial": {
+    "median_seconds": 18.343673706054688,
+    "all_labels_correct": true,
+    "completed_runs": 5
+  },
+  "parallel": {
+    "median_seconds": 11.792427062988281,
+    "all_labels_correct": true,
+    "completed_runs": 5
+  },
+  "saving": 0.3571392921639268,
+  "all_labels_correct": true,
+  "finished_at": 1793959123.5729988
+}

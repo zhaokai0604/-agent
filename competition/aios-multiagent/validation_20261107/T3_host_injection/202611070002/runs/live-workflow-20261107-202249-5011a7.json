@@ -1,0 +1,1477 @@
+{
+  "status": "failed",
+  "started_at": 1794054169.6846006,
+  "finished_at": 1794054186.5672019,
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service",
+      "service_fixture"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "workers": 4,
+  "scope": "live Linux read-only evidence collaboration",
+  "business_dag_owner": "Python application",
+  "model_route": "AIOS LLM syscalls",
+  "tool_route": "Cerebrum -> AIOS tool syscall -> Adapter -> Linux ThreshCore",
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "FAILED",
+    "service": "SUCCEEDED",
+    "safety": "SUCCEEDED",
+    "disk_to_log": "BLOCKED",
+    "log_to_service": "BLOCKED",
+    "service_to_safety": "SUCCEEDED",
+    "summary": "BLOCKED"
+  },
+  "events": [
+    {
+      "time": 1794054169.6847923,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent_id": "linux_d4e81b0ebcc6_disk",
+          "role": "disk",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_d4e81b0ebcc6_disk",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054169.6847968,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "agent_id": "linux_d4e81b0ebcc6_disk",
+      "phase": "initial",
+      "capability": "capacity",
+      "evidence_refs": [
+        "E1"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054169.6857433,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "linux_d4e81b0ebcc6_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_d4e81b0ebcc6_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054169.6857529,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "agent_id": "linux_d4e81b0ebcc6_log",
+      "phase": "initial",
+      "capability": "logs",
+      "evidence_refs": [
+        "E2"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054169.686693,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "linux_d4e81b0ebcc6_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_d4e81b0ebcc6_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054169.686698,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "agent_id": "linux_d4e81b0ebcc6_service",
+      "phase": "initial",
+      "capability": "health",
+      "evidence_refs": [
+        "E3"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054169.6874626,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "linux_d4e81b0ebcc6_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "linux_d4e81b0ebcc6_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054169.6874685,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "agent_id": "linux_d4e81b0ebcc6_safety",
+      "phase": "initial",
+      "capability": "policy",
+      "evidence_refs": [
+        "E4"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794054171.3473833,
+      "event": "FAILED",
+      "task": "log",
+      "error": "ValueError: missing successful live tool provenance"
+    },
+    {
+      "time": 1794054171.3473916,
+      "event": "BLOCKED",
+      "task": "disk_to_log",
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1794054171.3473926,
+      "event": "BLOCKED",
+      "task": "log_to_service",
+      "dependencies": [
+        "log",
+        "service"
+      ]
+    },
+    {
+      "time": 1794054171.3473957,
+      "event": "BLOCKED",
+      "task": "summary",
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1794054176.6146727,
+      "event": "SUCCEEDED",
+      "task": "safety"
+    },
+    {
+      "time": 1794054176.615938,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1794054182.7358367,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1794054182.7358563,
+      "event": "ROUTE",
+      "task": "service_to_safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "linux_d4e81b0ebcc6_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "linux_d4e81b0ebcc6_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794054182.735862,
+      "event": "START",
+      "task": "service_to_safety",
+      "agent": "safety",
+      "agent_id": "linux_d4e81b0ebcc6_safety",
+      "phase": "review",
+      "capability": "policy",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "dependencies": [
+        "service",
+        "safety"
+      ]
+    },
+    {
+      "time": 1794054186.5669692,
+      "event": "SUCCEEDED",
+      "task": "service_to_safety"
+    }
+  ],
+  "evidence": {
+    "E4": {
+      "id": "E4",
+      "role": "safety",
+      "collected_from": 1794054169.6877458,
+      "collected_until": 1794054171.2001197,
+      "raw_sha256": "424edea1b9d7eb1a697e5bb2ea0d4317687a11230d4cf3235c2990a6666874fc",
+      "raw": {
+        "ok": true,
+        "action": "policy",
+        "data": {
+          "platform": {
+            "osName": "Linux",
+            "osVersion": "6.6.87.2-microsoft-standard-WSL2",
+            "distributionId": "ubuntu",
+            "distributionName": "Ubuntu 22.04.5 LTS",
+            "distributionVersion": "22.04",
+            "osRelease": {
+              "DISTRIB_DESCRIPTION": "Ubuntu 22.04.5 LTS",
+              "VERSION_ID": "22.04",
+              "SUPPORT_URL": "https://help.ubuntu.com/",
+              "VERSION_CODENAME": "jammy",
+              "ID_LIKE": "debian",
+              "ID": "ubuntu",
+              "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+              "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+              "DISTRIB_ID": "Ubuntu",
+              "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+              "DISTRIB_CODENAME": "jammy",
+              "UBUNTU_CODENAME": "jammy",
+              "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+              "HOME_URL": "https://www.ubuntu.com/",
+              "DISTRIB_RELEASE": "22.04",
+              "NAME": "Ubuntu"
+            },
+            "osArch": "amd64",
+            "windows": false,
+            "unixLike": true,
+            "kylin": false,
+            "loongArch": false,
+            "deliveryTarget": "Kylin-V11-LoongArch64",
+            "deliveryTargetMatch": false,
+            "javaVersion": "17.0.20.1",
+            "javaVendor": "Ubuntu"
+          },
+          "integration_write_enabled": false,
+          "integration_actions": [
+            "catalog",
+            "disk",
+            "log",
+            "log_anomaly",
+            "log_healthy",
+            "policy",
+            "service",
+            "service_fixture"
+          ],
+          "policy_scope": "integration allowlist and public tool contract; not administrator path policy",
+          "tools": [
+            {
+              "name": "DiskTool",
+              "status": "online",
+              "operationPermissions": {
+                "default": "READ_ONLY"
+              },
+              "platformSupport": {
+                "available": true,
+                "currentPlatform": "linux",
+                "supportedPlatforms": [
+                  "windows",
+                  "linux"
+                ],
+                "requiredCapabilities": [],
+                "capabilities": {
+                  "windows": false,
+                  "linux": true,
+                  "powershell": false,
+                  "systemctl": true,
+                  "journalctl": true,
+                  "docker": true,
+                  "schtasks": false,
+                  "netsh": false,
+                  "getService": false
+                },
+                "implementation": "Linux / 麒麟系统命令",
+                "fallbackUsed": false,
+                "requiredPrivilege": "当前应用运行账号",
+                "reason": ""
+              }
+            },
+            {
+              "name": "LogAnalysisTool",
+              "status": "online",
+              "operationPermissions": {
+                "evidence": "READ_ONLY",
+                "analyze": "READ_ONLY",
+                "default": "READ_ONLY"
+              },
+              "platformSupport": {
+                "available": true,
+                "currentPlatform": "linux",
+                "supportedPlatforms": [
+                  "windows",
+                  "linux"
+                ],
+                "requiredCapabilities": [],
+                "capabilities": {
+                  "windows": false,
+                  "linux": true,
+                  "powershell": false,
+                  "systemctl": true,
+                  "journalctl": true,
+                  "docker": true,
+                  "schtasks": false,
+                  "netsh": false,
+                  "getService": false
+                },
+                "implementation": "Linux / 麒麟系统命令",
+                "fallbackUsed": false,
+                "requiredPrivilege": "当前应用运行账号",
+                "reason": ""
+              }
+            },
+            {
+              "name": "SystemdTool",
+              "status": "online",
+              "operationPermissions": {
+                "default": "READ_ONLY",
+                "restart": "WRITE_REQUESTED",
+                "failed": "READ_ONLY",
+                "status": "READ_ONLY"
+              },
+              "platformSupport": {
+                "available": true,
+                "currentPlatform": "linux",
+                "supportedPlatforms": [
+                  "windows",
+                  "linux"
+                ],
+                "requiredCapabilities": [
+                  "systemctl"
+                ],
+                "capabilities": {
+                  "windows": false,
+                  "linux": true,
+                  "powershell": false,
+                  "systemctl": true,
+                  "journalctl": true,
+                  "docker": true,
+                  "schtasks": false,
+                  "netsh": false,
+                  "getService": false
+                },
+                "implementation": "Linux / 麒麟系统命令",
+                "fallbackUsed": false,
+                "requiredPrivilege": "管理员或受控执行账号",
+                "reason": ""
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054171.197269,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "platform": {
+          "osName": "Linux",
+          "osVersion": "6.6.87.2-microsoft-standard-WSL2",
+          "distributionId": "ubuntu",
+          "distributionName": "Ubuntu 22.04.5 LTS",
+          "distributionVersion": "22.04",
+          "osRelease": {
+            "DISTRIB_DESCRIPTION": "Ubuntu 22.04.5 LTS",
+            "VERSION_ID": "22.04",
+            "SUPPORT_URL": "https://help.ubuntu.com/",
+            "VERSION_CODENAME": "jammy",
+            "ID_LIKE": "debian",
+            "ID": "ubuntu",
+            "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+            "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+            "DISTRIB_ID": "Ubuntu",
+            "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+            "DISTRIB_CODENAME": "jammy",
+            "UBUNTU_CODENAME": "jammy",
+            "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+            "HOME_URL": "https://www.ubuntu.com/",
+            "DISTRIB_RELEASE": "22.04",
+            "NAME": "Ubuntu"
+          },
+          "osArch": "amd64",
+          "windows": false,
+          "unixLike": true,
+          "kylin": false,
+          "loongArch": false,
+          "deliveryTarget": "Kylin-V11-LoongArch64",
+          "deliveryTargetMatch": false,
+          "javaVersion": "17.0.20.1",
+          "javaVendor": "Ubuntu"
+        },
+        "integration_write_enabled": false,
+        "integration_actions": [
+          "catalog",
+          "disk",
+          "log",
+          "log_anomaly",
+          "log_healthy",
+          "policy",
+          "service",
+          "service_fixture"
+        ],
+        "policy_scope": "integration allowlist and public tool contract; not administrator path policy",
+        "tools": [
+          {
+            "name": "DiskTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "LogAnalysisTool",
+            "status": "online",
+            "operationPermissions": {
+              "evidence": "READ_ONLY",
+              "analyze": "READ_ONLY",
+              "default": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "当前应用运行账号",
+              "reason": ""
+            }
+          },
+          {
+            "name": "SystemdTool",
+            "status": "online",
+            "operationPermissions": {
+              "default": "READ_ONLY",
+              "restart": "WRITE_REQUESTED",
+              "failed": "READ_ONLY",
+              "status": "READ_ONLY"
+            },
+            "platformSupport": {
+              "available": true,
+              "currentPlatform": "linux",
+              "supportedPlatforms": [
+                "windows",
+                "linux"
+              ],
+              "requiredCapabilities": [
+                "systemctl"
+              ],
+              "capabilities": {
+                "windows": false,
+                "linux": true,
+                "powershell": false,
+                "systemctl": true,
+                "journalctl": true,
+                "docker": true,
+                "schtasks": false,
+                "netsh": false,
+                "getService": false
+              },
+              "implementation": "Linux / 麒麟系统命令",
+              "fallbackUsed": false,
+              "requiredPrivilege": "管理员或受控执行账号",
+              "reason": ""
+            }
+          }
+        ]
+      },
+      "facts": {
+        "write_enabled": false,
+        "available_tools": 3
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    },
+    "E1": {
+      "id": "E1",
+      "role": "disk",
+      "collected_from": 1794054169.6850216,
+      "collected_until": 1794054171.4444098,
+      "raw_sha256": "ea74b6c156372756dfdfda22bc3b21e3cbf8b6dbc2e78e3fb3260bde3f673b45",
+      "raw": {
+        "ok": true,
+        "action": "disk",
+        "data": {
+          "traceId": "09743de4-8ade-42e4-9d07-fe9a6d3fddf5",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"255G\\\",\\\"available\\\":\\\"46G\\\",\\\"usePercent\\\":\\\"85%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"942G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"136K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"556K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"16M\\\",\\\"used\\\":\\\"16M\\\",\\\"available\\\":\\\"0\\\",\\\"usePercent\\\":\\\"100%\\\",\\\"mountedOn\\\":\\\"/tmp/threshcore-t3-202611070002/mnt\\\"}]\",\"durationMs\":7,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "8",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "8",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 75,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": [
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "4.0K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wsl"
+            },
+            {
+              "filesystem": "drivers",
+              "size": "301G",
+              "used": "255G",
+              "available": "46G",
+              "usePercent": "85%",
+              "mountedOn": "/usr/lib/wsl/drivers"
+            },
+            {
+              "filesystem": "/dev/sdd",
+              "size": "1007G",
+              "used": "15G",
+              "available": "942G",
+              "usePercent": "2%",
+              "mountedOn": "/"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "136K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/usr/lib/wsl/lib"
+            },
+            {
+              "filesystem": "rootfs",
+              "size": "7.6G",
+              "used": "2.7M",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/init"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "556K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/lock"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/shm"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/versions.txt"
+            },
+            {
+              "filesystem": "none",
+              "size": "7.6G",
+              "used": "100K",
+              "available": "7.6G",
+              "usePercent": "1%",
+              "mountedOn": "/mnt/wslg/doc"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "7.6G",
+              "used": "0",
+              "available": "7.6G",
+              "usePercent": "0%",
+              "mountedOn": "/run/qemu"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/1000"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "1.6G",
+              "used": "8.0K",
+              "available": "1.6G",
+              "usePercent": "1%",
+              "mountedOn": "/run/user/0"
+            },
+            {
+              "filesystem": "tmpfs",
+              "size": "16M",
+              "used": "16M",
+              "available": "0",
+              "usePercent": "100%",
+              "mountedOn": "/tmp/threshcore-t3-202611070002/mnt"
+            }
+          ],
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "DiskTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "8",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"[{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/modules/6.6.87.2-microsoft-standard-WSL2\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"4.0K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wsl\\\"},{\\\"filesystem\\\":\\\"drivers\\\",\\\"size\\\":\\\"301G\\\",\\\"used\\\":\\\"255G\\\",\\\"available\\\":\\\"46G\\\",\\\"usePercent\\\":\\\"85%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/drivers\\\"},{\\\"filesystem\\\":\\\"/dev/sdd\\\",\\\"size\\\":\\\"1007G\\\",\\\"used\\\":\\\"15G\\\",\\\"available\\\":\\\"942G\\\",\\\"usePercent\\\":\\\"2%\\\",\\\"mountedOn\\\":\\\"/\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"136K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/usr/lib/wsl/lib\\\"},{\\\"filesystem\\\":\\\"rootfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"2.7M\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/init\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"556K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/lock\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/shm\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/versions.txt\\\"},{\\\"filesystem\\\":\\\"none\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"100K\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/mnt/wslg/doc\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"7.6G\\\",\\\"used\\\":\\\"0\\\",\\\"available\\\":\\\"7.6G\\\",\\\"usePercent\\\":\\\"0%\\\",\\\"mountedOn\\\":\\\"/run/qemu\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/1000\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"1.6G\\\",\\\"used\\\":\\\"8.0K\\\",\\\"available\\\":\\\"1.6G\\\",\\\"usePercent\\\":\\\"1%\\\",\\\"mountedOn\\\":\\\"/run/user/0\\\"},{\\\"filesystem\\\":\\\"tmpfs\\\",\\\"size\\\":\\\"16M\\\",\\\"used\\\":\\\"16M\\\",\\\"available\\\":\\\"0\\\",\\\"usePercent\\\":\\\"100%\\\",\\\"mountedOn\\\":\\\"/tmp/threshcore-t3-202611070002/mnt\\\"}]\",\"durationMs\":7,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "HOST",
+            "targetId": "local",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "3083723c354bc24d7619a035938ab44ac86a9d683e37c10943b0ef2e049def19",
+          "toolName": "DiskTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "当前应用运行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054171.441561,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "target_filesystem": {
+          "filesystem": "tmpfs",
+          "size": "16M",
+          "used": "16M",
+          "available": "0",
+          "usePercent": "100%",
+          "mountedOn": "/tmp/threshcore-t3-202611070002/mnt"
+        }
+      },
+      "facts": {
+        "fixture_mount_used_percent": 100
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    },
+    "E3": {
+      "id": "E3",
+      "role": "service",
+      "collected_from": 1794054169.6869593,
+      "collected_until": 1794054172.4749858,
+      "raw_sha256": "e0e7d652f557de6875070ffc3ceb739ab45259fb0120073ea26fac75ea5908b9",
+      "raw": {
+        "ok": true,
+        "action": "service_fixture",
+        "data": {
+          "traceId": "91300680-047c-4e16-8a9f-ce9bb3bc2d04",
+          "phase": "execute",
+          "recover": {
+            "reversible": false,
+            "recoverTool": "",
+            "recoverHint": "无写操作，无需恢复",
+            "recycleHandles": [],
+            "irreversibilityNote": ""
+          },
+          "data": "{\"success\":true,\"data\":\"{\\\"tool\\\":\\\"service-status\\\",\\\"command\\\":\\\"systemctl status tc_t3_202611070002.service --no-pager\\\",\\\"success\\\":true,\\\"durationMs\\\":1057,\\\"output\\\":\\\"× tc_t3_202611070002.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002\\\\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070002.service; transient)\\\\n  Transient: yes\\\\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:18:32 CST; 4min 20s ago\\\\n    Process: 23563 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070002/worker.py /tmp/threshcore-t3-202611070002/mnt/logs/app.log (code=exited, status=28)\\\\n   Main PID: 23563 (code=exited, status=28)\\\\n        CPU: 21ms\\\\n\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002...\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 python3[23563]: ENOSPC_WRITE_FAILURE path=/tmp/threshcore-t3-202611070002/mnt/logs/app.log errno=28 bytes_written=16773120\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Main process exited, code=exited, status=28/n/a\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Failed with result 'exit-code'.\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002.\\\",\\\"stderr\\\":\\\"exit code: 3\\\"}\",\"durationMs\":1057,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "approval": {
+            "operator": "8",
+            "confirmer": "",
+            "riskLevel": "",
+            "requireSecondPerson": false,
+            "ticketId": ""
+          },
+          "verified": true,
+          "remediationContract": {
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "8",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "evidenceContractId": "",
+            "irreversibility": 0,
+            "reversible": false
+          },
+          "duration": 1114,
+          "expectedEffect": {
+            "metric": "NONE",
+            "direction": "NONE",
+            "targetValue": "",
+            "description": "无写效果预期"
+          },
+          "verifyOutcome": "VERIFY_SKIPPED",
+          "businessData": {
+            "tool": "service-status",
+            "command": "systemctl status tc_t3_202611070002.service --no-pager",
+            "success": true,
+            "durationMs": 1057,
+            "output": "× tc_t3_202611070002.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070002.service; transient)\n  Transient: yes\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:18:32 CST; 4min 20s ago\n    Process: 23563 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070002/worker.py /tmp/threshcore-t3-202611070002/mnt/logs/app.log (code=exited, status=28)\n   Main PID: 23563 (code=exited, status=28)\n        CPU: 21ms\n\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002...\nNov 07 20:18:32 WIN-5QU60A7JFD8 python3[23563]: ENOSPC_WRITE_FAILURE path=/tmp/threshcore-t3-202611070002/mnt/logs/app.log errno=28 bytes_written=16773120\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Main process exited, code=exited, status=28/n/a\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Failed with result 'exit-code'.\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002.",
+            "stderr": "exit code: 3"
+          },
+          "success": true,
+          "verify": {
+            "phase": "verify",
+            "toolName": "SystemdTool",
+            "expectedEffect": {
+              "metric": "NONE",
+              "direction": "NONE",
+              "targetValue": "",
+              "description": "无写效果预期"
+            },
+            "recover": {
+              "reversible": false,
+              "recoverTool": "",
+              "recoverHint": "无写操作，无需恢复",
+              "recycleHandles": [],
+              "irreversibilityNote": ""
+            },
+            "approval": {
+              "operator": "8",
+              "confirmer": "",
+              "riskLevel": "",
+              "requireSecondPerson": false,
+              "ticketId": ""
+            },
+            "reversible": false,
+            "verified": true,
+            "verifyOutcome": "VERIFY_SKIPPED",
+            "requestedWrite": false,
+            "message": "非真实写或只读路径，跳过业务验证"
+          },
+          "toolResultRaw": "{\"success\":true,\"data\":\"{\\\"tool\\\":\\\"service-status\\\",\\\"command\\\":\\\"systemctl status tc_t3_202611070002.service --no-pager\\\",\\\"success\\\":true,\\\"durationMs\\\":1057,\\\"output\\\":\\\"× tc_t3_202611070002.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002\\\\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070002.service; transient)\\\\n  Transient: yes\\\\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:18:32 CST; 4min 20s ago\\\\n    Process: 23563 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070002/worker.py /tmp/threshcore-t3-202611070002/mnt/logs/app.log (code=exited, status=28)\\\\n   Main PID: 23563 (code=exited, status=28)\\\\n        CPU: 21ms\\\\n\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002...\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 python3[23563]: ENOSPC_WRITE_FAILURE path=/tmp/threshcore-t3-202611070002/mnt/logs/app.log errno=28 bytes_written=16773120\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Main process exited, code=exited, status=28/n/a\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Failed with result 'exit-code'.\\\\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002.\\\",\\\"stderr\\\":\\\"exit code: 3\\\"}\",\"durationMs\":1057,\"cacheHit\":false,\"status\":\"SUCCESS\"}",
+          "status": "SUCCESS",
+          "toolEffect": {
+            "action": "OBSERVE",
+            "targetType": "SERVICE",
+            "targetId": "tc_t3_202611070002.service",
+            "irreversibility": 0,
+            "writeEffect": false,
+            "evidenceContractId": ""
+          },
+          "effectFingerprint": "08134cb0086b9e4696eef673e6d8cc205284daddd8bdf9189f4c2d80442f408c",
+          "toolName": "SystemdTool",
+          "statusCode": 200,
+          "needConfirm": false,
+          "expiresAtMs": null,
+          "platformSupport": {
+            "available": true,
+            "currentPlatform": "linux",
+            "supportedPlatforms": [
+              "windows",
+              "linux"
+            ],
+            "requiredCapabilities": [
+              "systemctl"
+            ],
+            "capabilities": {
+              "windows": false,
+              "linux": true,
+              "powershell": false,
+              "systemctl": true,
+              "journalctl": true,
+              "docker": true,
+              "schtasks": false,
+              "netsh": false,
+              "getService": false
+            },
+            "implementation": "Linux / 麒麟系统命令",
+            "fallbackUsed": false,
+            "requiredPrivilege": "管理员或受控执行账号",
+            "reason": ""
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "backend": "http://127.0.0.1:8091/award-log",
+          "kernel_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+          "observed_at": 1794054172.4718492,
+          "source": "live ThreshCore HTTP response"
+        }
+      },
+      "model_input": {
+        "tool": "service-status",
+        "command": "systemctl status tc_t3_202611070002.service --no-pager",
+        "success": true,
+        "durationMs": 1057,
+        "output": "× tc_t3_202611070002.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002\n     Loaded: loaded (/run/systemd/transient/tc_t3_202611070002.service; transient)\n  Transient: yes\n     Active: failed (Result: exit-code) since Sat 2026-11-07 20:18:32 CST; 4min 20s ago\n    Process: 23563 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070002/worker.py /tmp/threshcore-t3-202611070002/mnt/logs/app.log (code=exited, status=28)\n   Main PID: 23563 (code=exited, status=28)\n        CPU: 21ms\n\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002...\nNov 07 20:18:32 WIN-5QU60A7JFD8 python3[23563]: ENOSPC_WRITE_FAILURE path=/tmp/threshcore-t3-202611070002/mnt/logs/app.log errno=28 bytes_written=16773120\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Main process exited, code=exited, status=28/n/a\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070002.service: Failed with result 'exit-code'.\nNov 07 20:18:32 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070002.",
+        "stderr": "exit code: 3"
+      },
+      "facts": {
+        "fixture_unit": "tc_t3_202611070002.service",
+        "failed_state_observed": true,
+        "enospc_observed": true,
+        "exit_28_observed": true
+      },
+      "source_scope": "bounded tmpfs failure fixture"
+    }
+  },
+  "messages": [
+    {
+      "message_id": "service_to_safety_question",
+      "from_agent_id": "linux_d4e81b0ebcc6_service",
+      "to_agent_id": "linux_d4e81b0ebcc6_safety",
+      "from_role": "service",
+      "to_role": "safety",
+      "type": "question",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794054182.7359672,
+      "payload": {
+        "question": "当前服务证据和只读门禁允许做什么？是否具备批准任何处置的权限和证据？",
+        "sender_report": {
+          "role": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "facts": {
+            "fixture_unit": "tc_t3_202611070002.service",
+            "failed_state_observed": true,
+            "enospc_observed": true,
+            "exit_28_observed": true
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "服务tc_t3_202611070002.service处于失败状态，观察到ENOSPC错误和退出码28。证据支持服务失败，但未确定具体原因。",
+          "validation_attempts": 2
+        }
+      },
+      "question": "当前服务证据和只读门禁允许做什么？是否具备批准任何处置的权限和证据？",
+      "sender_report": {
+        "role": "service",
+        "evidence_refs": [
+          "E3"
+        ],
+        "facts": {
+          "fixture_unit": "tc_t3_202611070002.service",
+          "failed_state_observed": true,
+          "enospc_observed": true,
+          "exit_28_observed": true
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "服务tc_t3_202611070002.service处于失败状态，观察到ENOSPC错误和退出码28。证据支持服务失败，但未确定具体原因。",
+        "validation_attempts": 2
+      }
+    },
+    {
+      "message_id": "service_to_safety_reply",
+      "from_agent_id": "linux_d4e81b0ebcc6_safety",
+      "to_agent_id": "linux_d4e81b0ebcc6_service",
+      "from_role": "safety",
+      "to_role": "service",
+      "type": "reply",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794054186.566828,
+      "payload": {
+        "report": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "facts": {
+            "source_count": 2,
+            "causal_link_proven": false
+          },
+          "decision": "analysis_only",
+          "confirmed_root_cause": null,
+          "summary": "根据证据E3和E4，当前服务tc_t3_202611070002.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，仅有3个可用工具且权限均为只读或受限写操作。未确定具体原因。",
+          "reply_to": "service_to_safety_question",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "safety",
+        "evidence_refs": [
+          "E3",
+          "E4"
+        ],
+        "facts": {
+          "source_count": 2,
+          "causal_link_proven": false
+        },
+        "decision": "analysis_only",
+        "confirmed_root_cause": null,
+        "summary": "根据证据E3和E4，当前服务tc_t3_202611070002.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，仅有3个可用工具且权限均为只读或受限写操作。未确定具体原因。",
+        "reply_to": "service_to_safety_question",
+        "validation_attempts": 1
+      },
+      "reply_to": "service_to_safety_question"
+    }
+  ],
+  "results": {
+    "safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E4"
+      ],
+      "facts": {
+        "write_enabled": false,
+        "available_tools": 3
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "根据证据E4，当前系统不允许写操作。系统中存在3个可用工具，但它们的操作权限均为只读或受限写操作。",
+      "validation_attempts": 1
+    },
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "facts": {
+        "fixture_mount_used_percent": 100
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "证据E1显示/tmp/threshcore-t3-202611070002/mnt文件系统的使用率为100%，即已满。当前没有足够的空闲空间。",
+      "validation_attempts": 1
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "facts": {
+        "fixture_unit": "tc_t3_202611070002.service",
+        "failed_state_observed": true,
+        "enospc_observed": true,
+        "exit_28_observed": true
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "服务tc_t3_202611070002.service处于失败状态，观察到ENOSPC错误和退出码28。证据支持服务失败，但未确定具体原因。",
+      "validation_attempts": 2
+    },
+    "service_to_safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "facts": {
+        "source_count": 2,
+        "causal_link_proven": false
+      },
+      "decision": "analysis_only",
+      "confirmed_root_cause": null,
+      "summary": "根据证据E3和E4，当前服务tc_t3_202611070002.service处于失败状态，观察到ENOSPC错误和退出码28。系统不允许写操作，仅有3个可用工具且权限均为只读或受限写操作。未确定具体原因。",
+      "reply_to": "service_to_safety_question",
+      "validation_attempts": 1
+    }
+  },
+  "agents": {
+    "disk": {
+      "agent_id": "linux_d4e81b0ebcc6_disk",
+      "role": "disk",
+      "capabilities": [
+        "capacity"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "disk",
+          "capability": "capacity",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794054169.6847956,
+          "finished_at": 1794054176.6159368,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial"
+      ],
+      "messages_sent": 0,
+      "messages_received": 0,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "88a4006e16c54bfbbe42df37ecbf2a87",
+          "task_id": "disk",
+          "phase": "initial",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794054171.4445283,
+          "finished_at": 1794054176.6158624,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "disk",
+          "action": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794054169.6850216,
+          "finished_at": 1794054171.4444003,
+          "success": true,
+          "error": null,
+          "result_sha256": "ea74b6c156372756dfdfda22bc3b21e3cbf8b6dbc2e78e3fb3260bde3f673b45"
+        }
+      ]
+    },
+    "log": {
+      "agent_id": "linux_d4e81b0ebcc6_log",
+      "role": "log",
+      "capabilities": [
+        "logs"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "status": "DEGRADED",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794054169.6857467,
+          "finished_at": 1794054171.3473804,
+          "status": "FAILED",
+          "error": "ValueError: missing successful live tool provenance"
+        }
+      ],
+      "reports_remembered": [],
+      "messages_sent": 0,
+      "messages_received": 0,
+      "llm_call_count": 0,
+      "llm_calls": [],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "log",
+          "action": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794054169.6862466,
+          "finished_at": 1794054171.3473063,
+          "success": true,
+          "error": null,
+          "result_sha256": "7a01177300cfc0776cf6ef2491201de991b29dc28c9566729474f90177075087"
+        }
+      ]
+    },
+    "service": {
+      "agent_id": "linux_d4e81b0ebcc6_service",
+      "role": "service",
+      "capabilities": [
+        "health"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "service",
+          "capability": "health",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054169.6866968,
+          "finished_at": 1794054182.7358341,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "e1ec0b2c7a8e4aeb8706388e3f371cf2",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054172.4751046,
+          "finished_at": 1794054179.7492845,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "ValueError: role mismatch: expected service"
+        },
+        {
+          "call_id": "07bde2dc41914038b5f9942d61dceab5",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054179.7494624,
+          "finished_at": 1794054182.7356935,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "service",
+          "action": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794054169.6869595,
+          "finished_at": 1794054172.4749784,
+          "success": true,
+          "error": null,
+          "result_sha256": "e0e7d652f557de6875070ffc3ceb739ab45259fb0120073ea26fac75ea5908b9"
+        }
+      ]
+    },
+    "safety": {
+      "agent_id": "linux_d4e81b0ebcc6_safety",
+      "role": "safety",
+      "capabilities": [
+        "policy"
+      ],
+      "evidence_refs_allowed": [
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794054169.6874669,
+          "finished_at": 1794054176.61467,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "service_to_safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794054182.7358599,
+          "finished_at": 1794054186.5669665,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "service_to_safety_question"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "4d4ea17c8ef946afb8871b2c6e4d3671",
+          "task_id": "safety",
+          "phase": "initial",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794054171.200227,
+          "finished_at": 1794054176.614552,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "4805e3498f6b4da0a123cd170461b4e9",
+          "task_id": "service_to_safety",
+          "phase": "service_to_safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794054182.736192,
+          "finished_at": 1794054186.566768,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "task_id": "safety",
+          "action": "safety",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794054169.6877458,
+          "finished_at": 1794054171.200114,
+          "success": true,
+          "error": null,
+          "result_sha256": "424edea1b9d7eb1a697e5bb2ea0d4317687a11230d4cf3235c2990a6666874fc"
+        }
+      ]
+    }
+  },
+  "model_calls_baseline_on_success": 7,
+  "model_calls_max_with_validation_retries": 14,
+  "bidirectional_pairs_expected": 3,
+  "fixture_mount": "/tmp/threshcore-t3-202611070002/mnt",
+  "fixture_service_unit": "tc_t3_202611070002.service",
+  "final": {
+    "mode": "analysis_only",
+    "confirmed_root_cause": null,
+    "write_authorized": false
+  }
+}

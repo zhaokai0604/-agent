@@ -1,0 +1,13 @@
+× tc_t3_202611070003.service - Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003
+     Loaded: loaded (/run/systemd/transient/tc_t3_202611070003.service; transient)
+  Transient: yes
+     Active: failed (Result: exit-code) since Sat 2026-11-07 20:27:38 CST; 23ms ago
+    Process: 23838 ExecStart=/usr/bin/python3 /tmp/threshcore-t3-202611070003/worker.py /home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log (code=exited, status=28)
+   Main PID: 23838 (code=exited, status=28)
+        CPU: 53ms
+
+Nov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Starting Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003...
+Nov 07 20:27:38 WIN-5QU60A7JFD8 python3[23838]: ENOSPC_WRITE_FAILURE path=/home/dministrator/threshcore-g1fresh_a/logs/threshcore-t3-202611070003/logs/app.log errno=28 bytes_written=16773120
+Nov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Main process exited, code=exited, status=28/n/a
+Nov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: tc_t3_202611070003.service: Failed with result 'exit-code'.
+Nov 07 20:27:38 WIN-5QU60A7JFD8 systemd[1]: Failed to start Bounded ThreshCore T3 tmpfs ENOSPC fixture 202611070003.

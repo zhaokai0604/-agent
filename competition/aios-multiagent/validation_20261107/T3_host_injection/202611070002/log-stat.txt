@@ -1,0 +1,1 @@
+path=/tmp/threshcore-t3-202611070002/mnt/logs/app.log size_bytes=16777216 mode=644

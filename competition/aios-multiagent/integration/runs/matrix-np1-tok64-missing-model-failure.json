@@ -1,0 +1,244 @@
+{
+  "scope": "four independent identical-input AIOS LLM requests; excludes tools and collaboration",
+  "model": "qwen2.5:7b",
+  "model_endpoint": "http://172.23.0.1:11435",
+  "kernel": "http://127.0.0.1:8003",
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "num_parallel_declared": 1,
+  "num_parallel_verification": "isolated server startup log must be checked by orchestration",
+  "output_token_cap": 64,
+  "actual_output_proxy": "characters and numeric items; not tokenizer tokens",
+  "temperature": 0,
+  "prompt_sha256": "49815778573691b32008790520fc540d9e83b0f15227f200e9d8f66837db0dd5",
+  "warmup": [
+    {
+      "agent": "matrix_disk",
+      "success": false,
+      "entered_at": 1793940655.399028,
+      "returned_at": 1793940655.8835669,
+      "elapsed_ms": 485,
+      "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": 1,
+      "order": [
+        "serial",
+        "parallel"
+      ],
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 4465,
+        "success": false,
+        "client_peak_inflight": 1,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": false,
+            "entered_at": 1793940655.8835783,
+            "returned_at": 1793940657.0043123,
+            "elapsed_ms": 1121,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_log",
+            "success": false,
+            "entered_at": 1793940657.0043201,
+            "returned_at": 1793940658.1208885,
+            "elapsed_ms": 1117,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_service",
+            "success": false,
+            "entered_at": 1793940658.1208951,
+            "returned_at": 1793940659.2343774,
+            "elapsed_ms": 1113,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_safety",
+            "success": false,
+            "entered_at": 1793940659.2343826,
+            "returned_at": 1793940660.3490303,
+            "elapsed_ms": 1115,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          }
+        ]
+      },
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 1148,
+        "success": false,
+        "client_peak_inflight": 4,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": false,
+            "entered_at": 1793940660.3495216,
+            "returned_at": 1793940661.4937174,
+            "elapsed_ms": 1144,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_log",
+            "success": false,
+            "entered_at": 1793940660.3503726,
+            "returned_at": 1793940661.4969227,
+            "elapsed_ms": 1147,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_service",
+            "success": false,
+            "entered_at": 1793940660.35184,
+            "returned_at": 1793940661.492259,
+            "elapsed_ms": 1140,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_safety",
+            "success": false,
+            "entered_at": 1793940660.352627,
+            "returned_at": 1793940661.4953432,
+            "elapsed_ms": 1143,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          }
+        ]
+      },
+      "saving": 0.742889137737962
+    },
+    {
+      "pair_id": 2,
+      "order": [
+        "parallel",
+        "serial"
+      ],
+      "parallel": {
+        "mode": "parallel",
+        "wall_ms": 1138,
+        "success": false,
+        "client_peak_inflight": 4,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": false,
+            "entered_at": 1793940661.4975398,
+            "returned_at": 1793940662.6309226,
+            "elapsed_ms": 1133,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_log",
+            "success": false,
+            "entered_at": 1793940661.4987156,
+            "returned_at": 1793940662.6338007,
+            "elapsed_ms": 1135,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_service",
+            "success": false,
+            "entered_at": 1793940661.4994583,
+            "returned_at": 1793940662.632298,
+            "elapsed_ms": 1133,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_safety",
+            "success": false,
+            "entered_at": 1793940661.5002148,
+            "returned_at": 1793940662.6352654,
+            "elapsed_ms": 1135,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          }
+        ]
+      },
+      "serial": {
+        "mode": "serial",
+        "wall_ms": 4460,
+        "success": false,
+        "client_peak_inflight": 1,
+        "calls": [
+          {
+            "agent": "matrix_disk",
+            "success": false,
+            "entered_at": 1793940662.6355963,
+            "returned_at": 1793940663.7466235,
+            "elapsed_ms": 1111,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_log",
+            "success": false,
+            "entered_at": 1793940663.7466314,
+            "returned_at": 1793940664.8605072,
+            "elapsed_ms": 1114,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_service",
+            "success": false,
+            "entered_at": 1793940664.8605127,
+            "returned_at": 1793940665.977553,
+            "elapsed_ms": 1117,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          },
+          {
+            "agent": "matrix_safety",
+            "success": false,
+            "entered_at": 1793940665.97756,
+            "returned_at": 1793940667.095541,
+            "elapsed_ms": 1118,
+            "error": "RuntimeError: AIOS syscall failed: {\"response_class\": \"llm\", \"response_message\": null, \"tool_calls\": null, \"finished\": true, \"error\": \"API Error from model 'qwen2.5:7b'. The provider reported an issue.\", \"status_code\": 502}"
+          }
+        ]
+      },
+      "saving": 0.7448430493273542
+    }
+  ],
+  "started_at": 1793940655.3990254,
+  "serial": {
+    "median_ms": 4462.5,
+    "p90_ms": 4465,
+    "success_runs": 0
+  },
+  "parallel": {
+    "median_ms": 1143.0,
+    "p90_ms": 1148,
+    "success_runs": 0
+  },
+  "saving": 0.7438655462184873,
+  "all_valid": false,
+  "output_stats": {
+    "serial": {
+      "median_chars": null
+    },
+    "parallel": {
+      "median_chars": null
+    }
+  },
+  "finished_at": 1793940667.0956786
+}

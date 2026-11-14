@@ -1,0 +1,13 @@
+{"time": 1794054169.6952772, "kind": "tool_enter", "action": "disk", "inflight": 1}
+{"time": 1794054169.6979797, "kind": "tool_enter", "action": "policy", "inflight": 2}
+{"time": 1794054169.6991224, "kind": "tool_enter", "action": "service_fixture", "inflight": 3}
+{"time": 1794054169.7002482, "kind": "tool_enter", "action": "log", "inflight": 4}
+{"time": 1794054169.8451738, "kind": "test_account", "username": "aios_it_0419a245b3d54f5a", "user_id": 8, "credentials_persisted": false}
+{"time": 1794054171.196581, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1497}
+{"time": 1794054171.198128, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794054171.344104, "kind": "tool_result", "action": "log", "success": false, "error_type": "AdapterError", "error": "ThreshCore 拒绝请求 [500]: 路径策略拦截[path-policy-v2-windows-local]: 日志读取路径，请联系管理员调整 agent.paths.* 配置"}
+{"time": 1794054171.3454723, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794054171.4410546, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1744}
+{"time": 1794054171.4423535, "kind": "tool_leave", "action": "disk", "inflight": 1}
+{"time": 1794054172.471215, "kind": "tool_result", "action": "service_fixture", "success": true, "elapsed_ms": 2771}
+{"time": 1794054172.4727826, "kind": "tool_leave", "action": "service_fixture", "inflight": 0}

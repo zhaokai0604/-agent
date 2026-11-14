@@ -1,0 +1,260 @@
+{
+  "captured_at": "2026-11-07T20:16:43.8048997+08:00",
+  "files": [
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\benchmark-4way-first.json",
+      "length": 40662,
+      "sha256": "64E30A1BAF6C63A0381882A52AA867F798DF8866043B488668AA9D85B6B7831B"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\benchmark-4way-repeat.json",
+      "length": 41028,
+      "sha256": "5CF42437B61C10ADC44A83CA578E03ABBD1DE845E3CD683C60900DF6F4A33F89"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\benchmark-4way.json",
+      "length": 41041,
+      "sha256": "18E9A710E157E7C96EA13337629047B0F7937A13C4DA5F8B297DA09AD4A569EB"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\benchmark.json",
+      "length": 20046,
+      "sha256": "245E5DA90D080DB28A3139A319733A62F386C14415B91658CE4906A69BD69A25"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\environment.json",
+      "length": 3902,
+      "sha256": "593CBD195F4DD3EADD8A5AAE6D0F0C08200B26F07B5C07C041BD6E6FC58A4464"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\fixture-eval-20261106-175843-e77612.json",
+      "length": 23477,
+      "sha256": "5E8C0F6CA3DED4EB623CD373B2564E80907C2B13B71FDD03BC09433167318F01"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\fixture-eval-20261107-181153-567d96.json",
+      "length": 23515,
+      "sha256": "84E71AD94F31A0D78899241D33E93C190B50AB638C1F372CA94704067F21C7C0"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\fixture-eval-20261107-182554-33d8a5.json",
+      "length": 255349,
+      "sha256": "D8EF55E2CCD7B015F7F6588801ACFFD2154825D1E5314BC3794B5ECE21D2575E"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\fixture-workflow-20261106-123707-901b33.json",
+      "length": 15705,
+      "sha256": "A519DCC8782BA7880FA5C025036469BD559B3E563823A9EE4C3929ADB0B71607"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\fixture-workflow-20261106-123836-289dd8.json",
+      "length": 15524,
+      "sha256": "10442AA13790440093AC07420EF84124A536497B920CADBA2EAFA165E05DC6E7"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\g0-evidence.json",
+      "length": 4644,
+      "sha256": "C861EB31FBDC90C7667EDC20F84AD1A46889FB8CD83E3BC5FF806BEB3C8FB64F"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\integration-before-csrf-fix.json",
+      "length": 31629,
+      "sha256": "78DB56C3C38A9975C096719EE11AF6BDF822F67E42CFE538F93D3B8105C0188E"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\integration.json",
+      "length": 38470,
+      "sha256": "78CA34DBCA08FDB07C921956A9975BA1BFAE942E021C33A37159D2E3468EE765"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\kernel-inflight.jsonl",
+      "length": 346489,
+      "sha256": "1C9031EC550B084E4252778000C219E830ECDCDE05BC5CA3250929E50ABA6876"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\kernel.log",
+      "length": 727604,
+      "sha256": null
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-evidence-boundary.json",
+      "length": 1755,
+      "sha256": "81B0AFEDD0767AC4EE50013ADCFB9380A5720AC37D6FB557AB509E154BD3402B"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-installation-current.json",
+      "length": 5647,
+      "sha256": "0AD06D461FEDA0C225E361D0D1303D8DBF43B1A3AA2FA00F677BF307C41E0EBA"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-integration-initial-failure.json",
+      "length": 48382,
+      "sha256": "E2E831DE0C18E242D331414C9432F9E63F495773273F242CC8AED584248C5EC0"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-integration-readonly-gate-failure.json",
+      "length": 53632,
+      "sha256": "3470700F91989897D03D83880B76ECF6A72CD0820D9441ED073B179BDC2D22DF"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-integration.json",
+      "length": 62006,
+      "sha256": "C9ED986070976B1A78BA20E7707F4B9D5AA8DF721B1292BE8EC0F7514A88DB0D"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-live-tools-after-session-refresh.json",
+      "length": 91600,
+      "sha256": "03960E7420A8A58F7FF2979751680DAD03B1602A3243FD53FE5838731F0D7801"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-scenario-20261106-002022-ccdd8b.json",
+      "length": 1761,
+      "sha256": "0D49FF5B27ABD15A075DCAFE7B24F94F36D74027D06303633C32601F859012FF"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-scenario-20261106-004112-b0f8eb.json",
+      "length": 1721,
+      "sha256": "1BDB13D76A735FA3FEC667ADF668EFB0D4926225A38188FC9487820EBFAEC901"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-scenario-20261106-004359-1fc664.json",
+      "length": 1796,
+      "sha256": "4C75302823D229556CA4F297F6720BFD523A87B74784E0332CCC1DCD7DA9F019"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\linux-service-gate.json",
+      "length": 453,
+      "sha256": "F2ACB0B68CE850CA44E43CD2B2E7CE8CB104FB1EE6E41A765B4B199979B434E3"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\live-workflow-20261106-002022-1c85dc.json",
+      "length": 4644,
+      "sha256": "B7C949E50806468D405231C981FCB924AD7775684BFB852417FDE770C81BDA06"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\live-workflow-20261106-004047-dc034e.json",
+      "length": 94367,
+      "sha256": "9238A078686D9F74FB197DD4836A7609E32A2CCB4967E138ED7CA0AF38AE1856"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\live-workflow-20261106-004340-92817c.json",
+      "length": 95334,
+      "sha256": "D4F0B90026F6B62FC66EF54E74820B9699E48A8C154C1EE6B59D0D7E9678DF1D"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\live-workflow-20261107-183420-c8c2cf.json",
+      "length": 97476,
+      "sha256": "5FD3CCEEDC474741C366AC727583D5ECAF86D5580A17F2C49D4F132AD26C281B"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\live-workflow-20261107-184716-3cf0c1.json",
+      "length": 90807,
+      "sha256": "F444A31C54FCBAAA10F8EC8D433CA2FD6058763338EEFB2A5BEC70AC152103ED"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np1-tok256-pairs5.json",
+      "length": 28995,
+      "sha256": "D1A24EC6C23B00A76117B2D75AF6AABFB511EBAEB87220A296457D9122118A6A"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np1-tok256.json",
+      "length": 15122,
+      "sha256": "7492BDA0FB9A771A7AB52B7096DC7E94EFA96A50750CBE4AAC94CCD9E329B09C"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np1-tok64-missing-model-failure.json",
+      "length": 10654,
+      "sha256": "25B2176F03B3DFD588EA1F5E9323E50F5D2C12AFE6297DD8AFB39FD65CD5C68A"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np1-tok64-pairs5.json",
+      "length": 28123,
+      "sha256": "50DE1B9C386BB5C46E77E9F863821B50148CB1F3CE5EE6F92CBAAB7980ED8486"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np1-tok64.json",
+      "length": 14697,
+      "sha256": "A2E03ED1A0291449C15215A14F3159D223378B6974A4BF060C1F1C9685733769"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np2-tok256-pairs5.json",
+      "length": 28959,
+      "sha256": "5C4CFC63D6BD94BBBF8A3D952993936776760C59FB690032AC8CFA910B9F9EAB"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np2-tok256.json",
+      "length": 15109,
+      "sha256": "0F0FF6CC08206260E716513FD4D1050474898BE2D77896DF0F17C328914AE4F1"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np2-tok64-pairs5.json",
+      "length": 28133,
+      "sha256": "0AF3506F1F4EE65361B055274FBE4EC0CDF027B727F9E21E2618BAEBEA84B049"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np2-tok64.json",
+      "length": 14695,
+      "sha256": "DA32DC45C60E21C3CA4B2316FED5F45CCF411370E531BB337FA81D9C528F7B44"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np4-tok256-pairs5.json",
+      "length": 28964,
+      "sha256": "D2A0F2E5ECCFC62EA42908491E95C25E36BE06894E970E5F41527959990C1475"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np4-tok256.json",
+      "length": 15114,
+      "sha256": "62E8EC1EDE30C068B3548475E22805D8FE0300A5D6EAC3FFBE93C473B50C5BB3"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np4-tok64-pairs5.json",
+      "length": 28121,
+      "sha256": "177F3F14178515EE147E49FA8AE98CFC3441E95338A0094F1DC5A0331B4E6450"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\matrix-np4-tok64.json",
+      "length": 14695,
+      "sha256": "B355835BB3E3BE00C63D7B3B6F278DAB3A052DEBFC32F36FACFAF0A027142013"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\ollama-config.json",
+      "length": 475,
+      "sha256": "6BC1C6F24E9A5CBC3F52487D1B70ABE124EE4A68D7C6CDCFBC1E6BA0137411D6"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\propose-audit-inconclusive-drift.json",
+      "length": 2431,
+      "sha256": "57F0520ADC228F291A9FD64675EB3E15370CC155B5BA7A3DB7C5BA66E28EBFE9"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\propose-audit.json",
+      "length": 3175,
+      "sha256": "01BE88F7D80491617F2133B4DFC8C432B2F41157FE9B01BB3BD8F91F7B37A9BE"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\read-overlap-after-unlock.json",
+      "length": 3231,
+      "sha256": "08FC9696980FD7FFA797276A5132FFBB98A0F0A2EE1D11A3DE47910EE825D14C"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\tool-events.jsonl",
+      "length": 19192,
+      "sha256": "9CF4C26ABA1CC019C042F51294D79854D8684032855CBEB1B507C4227AC89CB5"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\upstream-lock.json",
+      "length": 597,
+      "sha256": "33F6EBD439C7B642B8AC2682C62FCB7D4443CE02977E75113CEAA0696224B6A0"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\workflow-first-failure.json",
+      "length": 8192,
+      "sha256": "817710C46FF83E2A75DF871883DD316702CED0E43CAFEFE2CBD179FBCE9EEA70"
+    },
+    {
+      "path": "D:\\软件杯历史代码\\53011976源码\\ThreshCore代码\\competition\\aios-multiagent\\integration\\runs\\workflow.json",
+      "length": 9582,
+      "sha256": "3C9EB29459E17518D5546A8839418E0C5CA489D03D6B5235FB0614C78C1B5F8C"
+    }
+  ]
+}

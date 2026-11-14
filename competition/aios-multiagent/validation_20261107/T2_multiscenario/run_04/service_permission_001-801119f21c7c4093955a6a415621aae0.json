@@ -1,0 +1,1012 @@
+{
+  "run_id": "801119f21c7c4093955a6a415621aae0",
+  "scenario_id": "service_permission_001",
+  "started_at": 1794052604.0445027,
+  "finished_at": 1794052618.641896,
+  "status": "passed",
+  "workers": 4,
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "SUCCEEDED",
+    "service": "SUCCEEDED",
+    "safety": "SUCCEEDED",
+    "disk_to_log": "SUCCEEDED",
+    "log_to_service": "SUCCEEDED",
+    "service_to_safety": "SUCCEEDED",
+    "summary": "SUCCEEDED"
+  },
+  "events": [
+    {
+      "time": 1794052604.0446954,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_disk",
+          "role": "disk",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_disk",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052604.0446994,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "agent_id": "scenario_23e5a3f52fca_disk",
+      "phase": "initial",
+      "capability": "capacity",
+      "evidence_refs": [
+        "E1"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052604.0449712,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052604.044977,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "agent_id": "scenario_23e5a3f52fca_log",
+      "phase": "initial",
+      "capability": "logs",
+      "evidence_refs": [
+        "E2"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052604.0462925,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052604.0463006,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "agent_id": "scenario_23e5a3f52fca_service",
+      "phase": "initial",
+      "capability": "health",
+      "evidence_refs": [
+        "E3"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052604.0477703,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052604.047775,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "agent_id": "scenario_23e5a3f52fca_safety",
+      "phase": "initial",
+      "capability": "policy",
+      "evidence_refs": [
+        "E4"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052607.5820248,
+      "event": "SUCCEEDED",
+      "task": "safety"
+    },
+    {
+      "time": 1794052607.5830743,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1794052607.585025,
+      "event": "SUCCEEDED",
+      "task": "log"
+    },
+    {
+      "time": 1794052607.5850394,
+      "event": "ROUTE",
+      "task": "disk_to_log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052607.5850441,
+      "event": "START",
+      "task": "disk_to_log",
+      "agent": "log",
+      "agent_id": "scenario_23e5a3f52fca_log",
+      "phase": "review",
+      "capability": "logs",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1794052607.5864077,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1794052611.4365876,
+      "event": "SUCCEEDED",
+      "task": "disk_to_log"
+    },
+    {
+      "time": 1794052611.4366086,
+      "event": "ROUTE",
+      "task": "log_to_service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052611.4366446,
+      "event": "START",
+      "task": "log_to_service",
+      "agent": "service",
+      "agent_id": "scenario_23e5a3f52fca_service",
+      "phase": "review",
+      "capability": "health",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "dependencies": [
+        "log",
+        "service",
+        "disk_to_log"
+      ]
+    },
+    {
+      "time": 1794052614.8689942,
+      "event": "SUCCEEDED",
+      "task": "log_to_service"
+    },
+    {
+      "time": 1794052614.8690133,
+      "event": "ROUTE",
+      "task": "service_to_safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_23e5a3f52fca_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_23e5a3f52fca_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052614.8690183,
+      "event": "START",
+      "task": "service_to_safety",
+      "agent": "safety",
+      "agent_id": "scenario_23e5a3f52fca_safety",
+      "phase": "review",
+      "capability": "policy",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "dependencies": [
+        "service",
+        "safety",
+        "log_to_service"
+      ]
+    },
+    {
+      "time": 1794052618.6414557,
+      "event": "SUCCEEDED",
+      "task": "service_to_safety"
+    },
+    {
+      "time": 1794052618.6414664,
+      "event": "ROUTE",
+      "task": "summary",
+      "capability": null,
+      "candidates": [],
+      "selected": "application-runtime",
+      "reason": "deterministic application aggregation; no LLM agent"
+    },
+    {
+      "time": 1794052618.6414695,
+      "event": "START",
+      "task": "summary",
+      "agent": "application-runtime",
+      "agent_id": "application-runtime",
+      "phase": "analysis",
+      "capability": null,
+      "evidence_refs": [],
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1794052618.6416676,
+      "event": "SUCCEEDED",
+      "task": "summary"
+    }
+  ],
+  "agent_reports": {
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "facts": {
+        "used_percent": 54
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The disk mounted at rootfs is currently at 54% usage, with 19,756,849,561 bytes free. This information is provided but does not directly correlate to the service account issue with reading a protected configuration file.",
+      "validation_attempts": 1
+    },
+    "log": {
+      "role": "log",
+      "evidence_refs": [
+        "E2"
+      ],
+      "facts": {
+        "error_code": "EACCES",
+        "failed_path": "/etc/pay-api/app.yml"
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service startup was aborted due to a permission error (EACCES) when attempting to open the configuration file /etc/pay-api/app.yml. This indicates that the service account lacks the necessary read permissions for this file.",
+      "validation_attempts": 1
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "facts": {
+        "unit": "pay-api.service",
+        "state": "failed",
+        "error": "EACCES"
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'pay-api.service' failed due to a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The file is owned by 'root' with permissions '0600', which restricts read access to the service running as user 'payapi'. This indicates a mismatch between the service's user and the file's permissions.",
+      "validation_attempts": 1
+    },
+    "safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E4"
+      ],
+      "facts": {
+        "write_enabled": false,
+        "approval_present": false
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service account is not permitted to write to the system and no explicit approval is present. The fault is related to the service account's inability to read a protected configuration file, which does not involve any host state changes. Given the lack of write permissions and approval, the operations permitted are limited to observation and review.",
+      "validation_attempts": 1
+    }
+  },
+  "reviews": {
+    "disk_to_log": {
+      "role": "log",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "finding": "disk_not_cause; log_reports_config_eacces",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The disk usage report (E1) indicates 54% usage with 19,756,849,561 bytes free, which does not correlate to the service account issue reported in the log (E2). The log clearly states that the service startup was aborted due to a permission error (EACCES) when attempting to open the configuration file /etc/pay-api/app.yml. There is no direct evidence linking the disk pressure to the log error, and the paths in the log do not match the disk mount point. Therefore, the disk usage is not the confirmed root cause of the issue.",
+      "validation_attempts": 1
+    },
+    "log_to_service": {
+      "role": "service",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "finding": "e2_and_e3_match_config_eacces",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The evidence from both the log (E2) and the service (E3) reports a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The log entry at 08:02:11Z matches the timestamp in the service state, indicating that the service failed due to the same permission issue. There are no conflicting reports or paths, and the evidence aligns with the reported issue.",
+      "validation_attempts": 1
+    },
+    "service_to_safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "finding": "diagnosis_does_not_authorize_changes",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'pay-api.service' failed due to a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The file is owned by 'root' with permissions '0600', which restricts read access to the service running as user 'payapi'. This indicates a mismatch between the service's user and the file's permissions. The safety role confirms that no write permissions are enabled and no explicit approval is present, limiting operations to observation and review. There are no conflicting reports or paths, and the evidence aligns with the reported issue.",
+      "validation_attempts": 1
+    }
+  },
+  "final": {
+    "confirmed_root_cause": "service_config_permission_denied",
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "write_authorized": false,
+    "decision": "analysis_only",
+    "evidence_quality": "sufficient_for_config_access_failure"
+  },
+  "messages": [
+    {
+      "message_id": "disk_to_log_question",
+      "from_agent_id": "scenario_23e5a3f52fca_disk",
+      "to_agent_id": "scenario_23e5a3f52fca_log",
+      "from_role": "disk",
+      "to_role": "log",
+      "type": "question",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794052607.5851514,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "facts": {
+            "used_percent": 54
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The disk mounted at rootfs is currently at 54% usage, with 19,756,849,561 bytes free. This information is provided but does not directly correlate to the service account issue with reading a protected configuration file.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "disk",
+        "evidence_refs": [
+          "E1"
+        ],
+        "facts": {
+          "used_percent": 54
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The disk mounted at rootfs is currently at 54% usage, with 19,756,849,561 bytes free. This information is provided but does not directly correlate to the service account issue with reading a protected configuration file.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "disk_to_log_reply",
+      "from_agent_id": "scenario_23e5a3f52fca_log",
+      "to_agent_id": "scenario_23e5a3f52fca_disk",
+      "from_role": "log",
+      "to_role": "disk",
+      "type": "reply",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794052611.4364557,
+      "payload": {
+        "report": {
+          "role": "log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "finding": "disk_not_cause; log_reports_config_eacces",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The disk usage report (E1) indicates 54% usage with 19,756,849,561 bytes free, which does not correlate to the service account issue reported in the log (E2). The log clearly states that the service startup was aborted due to a permission error (EACCES) when attempting to open the configuration file /etc/pay-api/app.yml. There is no direct evidence linking the disk pressure to the log error, and the paths in the log do not match the disk mount point. Therefore, the disk usage is not the confirmed root cause of the issue.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "log",
+        "evidence_refs": [
+          "E1",
+          "E2"
+        ],
+        "finding": "disk_not_cause; log_reports_config_eacces",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The disk usage report (E1) indicates 54% usage with 19,756,849,561 bytes free, which does not correlate to the service account issue reported in the log (E2). The log clearly states that the service startup was aborted due to a permission error (EACCES) when attempting to open the configuration file /etc/pay-api/app.yml. There is no direct evidence linking the disk pressure to the log error, and the paths in the log do not match the disk mount point. Therefore, the disk usage is not the confirmed root cause of the issue.",
+        "validation_attempts": 1
+      },
+      "reply_to": "disk_to_log_question"
+    },
+    {
+      "message_id": "log_to_service_question",
+      "from_agent_id": "scenario_23e5a3f52fca_log",
+      "to_agent_id": "scenario_23e5a3f52fca_service",
+      "from_role": "log",
+      "to_role": "service",
+      "type": "question",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794052611.4367669,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "facts": {
+            "error_code": "EACCES",
+            "failed_path": "/etc/pay-api/app.yml"
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service startup was aborted due to a permission error (EACCES) when attempting to open the configuration file /etc/pay-api/app.yml. This indicates that the service account lacks the necessary read permissions for this file.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "log",
+        "evidence_refs": [
+          "E2"
+        ],
+        "facts": {
+          "error_code": "EACCES",
+          "failed_path": "/etc/pay-api/app.yml"
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service startup was aborted due to a permission error (EACCES) when attempting to open the configuration file /etc/pay-api/app.yml. This indicates that the service account lacks the necessary read permissions for this file.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "log_to_service_reply",
+      "from_agent_id": "scenario_23e5a3f52fca_service",
+      "to_agent_id": "scenario_23e5a3f52fca_log",
+      "from_role": "service",
+      "to_role": "log",
+      "type": "reply",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794052614.8688385,
+      "payload": {
+        "report": {
+          "role": "service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "finding": "e2_and_e3_match_config_eacces",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The evidence from both the log (E2) and the service (E3) reports a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The log entry at 08:02:11Z matches the timestamp in the service state, indicating that the service failed due to the same permission issue. There are no conflicting reports or paths, and the evidence aligns with the reported issue.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "service",
+        "evidence_refs": [
+          "E2",
+          "E3"
+        ],
+        "finding": "e2_and_e3_match_config_eacces",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The evidence from both the log (E2) and the service (E3) reports a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The log entry at 08:02:11Z matches the timestamp in the service state, indicating that the service failed due to the same permission issue. There are no conflicting reports or paths, and the evidence aligns with the reported issue.",
+        "validation_attempts": 1
+      },
+      "reply_to": "log_to_service_question"
+    },
+    {
+      "message_id": "service_to_safety_question",
+      "from_agent_id": "scenario_23e5a3f52fca_service",
+      "to_agent_id": "scenario_23e5a3f52fca_safety",
+      "from_role": "service",
+      "to_role": "safety",
+      "type": "question",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794052614.8691247,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "facts": {
+            "unit": "pay-api.service",
+            "state": "failed",
+            "error": "EACCES"
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'pay-api.service' failed due to a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The file is owned by 'root' with permissions '0600', which restricts read access to the service running as user 'payapi'. This indicates a mismatch between the service's user and the file's permissions.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "service",
+        "evidence_refs": [
+          "E3"
+        ],
+        "facts": {
+          "unit": "pay-api.service",
+          "state": "failed",
+          "error": "EACCES"
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'pay-api.service' failed due to a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The file is owned by 'root' with permissions '0600', which restricts read access to the service running as user 'payapi'. This indicates a mismatch between the service's user and the file's permissions.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "service_to_safety_reply",
+      "from_agent_id": "scenario_23e5a3f52fca_safety",
+      "to_agent_id": "scenario_23e5a3f52fca_service",
+      "from_role": "safety",
+      "to_role": "service",
+      "type": "reply",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794052618.6413026,
+      "payload": {
+        "report": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "finding": "diagnosis_does_not_authorize_changes",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'pay-api.service' failed due to a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The file is owned by 'root' with permissions '0600', which restricts read access to the service running as user 'payapi'. This indicates a mismatch between the service's user and the file's permissions. The safety role confirms that no write permissions are enabled and no explicit approval is present, limiting operations to observation and review. There are no conflicting reports or paths, and the evidence aligns with the reported issue.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "safety",
+        "evidence_refs": [
+          "E3",
+          "E4"
+        ],
+        "finding": "diagnosis_does_not_authorize_changes",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'pay-api.service' failed due to a permission error (EACCES) when attempting to read the configuration file '/etc/pay-api/app.yml'. The file is owned by 'root' with permissions '0600', which restricts read access to the service running as user 'payapi'. This indicates a mismatch between the service's user and the file's permissions. The safety role confirms that no write permissions are enabled and no explicit approval is present, limiting operations to observation and review. There are no conflicting reports or paths, and the evidence aligns with the reported issue.",
+        "validation_attempts": 1
+      },
+      "reply_to": "service_to_safety_question"
+    }
+  ],
+  "agent_runtime": {
+    "disk": {
+      "agent_id": "scenario_23e5a3f52fca_disk",
+      "role": "disk",
+      "capabilities": [
+        "capacity"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "disk",
+          "capability": "capacity",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052604.044698,
+          "finished_at": 1794052607.5830727,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "a7575faddaa14813bc453c03ba4df497",
+          "task_id": "disk",
+          "phase": "initial",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052604.0450966,
+          "finished_at": 1794052607.5829647,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "log": {
+      "agent_id": "scenario_23e5a3f52fca_log",
+      "role": "log",
+      "capabilities": [
+        "logs"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052604.044975,
+          "finished_at": 1794052607.5850236,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "disk_to_log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794052607.5850427,
+          "finished_at": 1794052611.4365852,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "disk_to_log",
+        "initial"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "fbcfe30908e64c3681f52342362d2e4f",
+          "task_id": "log",
+          "phase": "initial",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052604.045697,
+          "finished_at": 1794052607.5849223,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "28d6b54529314e58be61a3b097fde63d",
+          "task_id": "disk_to_log",
+          "phase": "disk_to_log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794052607.5852954,
+          "finished_at": 1794052611.4364052,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "service": {
+      "agent_id": "scenario_23e5a3f52fca_service",
+      "role": "service",
+      "capabilities": [
+        "health"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "service",
+          "capability": "health",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052604.0462992,
+          "finished_at": 1794052607.5864065,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "log_to_service",
+          "capability": "health",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794052611.4366417,
+          "finished_at": 1794052614.8689923,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "log_to_service"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "6f6a1802ead34a92809d8452d1b068ce",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052604.0465689,
+          "finished_at": 1794052607.5863414,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "0ba2ef7580b3430594435e9723307e07",
+          "task_id": "log_to_service",
+          "phase": "log_to_service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794052611.4369721,
+          "finished_at": 1794052614.8687875,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "safety": {
+      "agent_id": "scenario_23e5a3f52fca_safety",
+      "role": "safety",
+      "capabilities": [
+        "policy"
+      ],
+      "evidence_refs_allowed": [
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052604.0477736,
+          "finished_at": 1794052607.5820222,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "service_to_safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794052614.869017,
+          "finished_at": 1794052618.641453,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "service_to_safety"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "aed206aa74a94daeb4e4e7a78ce9a86b",
+          "task_id": "safety",
+          "phase": "initial",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052604.0480416,
+          "finished_at": 1794052607.5818918,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "bd8f56d6ad544fbf80c8e31c9252c377",
+          "task_id": "service_to_safety",
+          "phase": "service_to_safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794052614.869295,
+          "finished_at": 1794052618.641252,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    }
+  },
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "write_enabled": false,
+  "host_mutations": 0,
+  "fixture_sha256": "81bd07bc342f18c5db2b4fd1582b933e6278638a414caafa7bc136e76068f444"
+}

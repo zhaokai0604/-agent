@@ -1,0 +1,13 @@
+{"time": 1794061440.5627074, "kind": "tool_enter", "action": "log", "inflight": 1}
+{"time": 1794061440.5653584, "kind": "tool_enter", "action": "service", "inflight": 2}
+{"time": 1794061440.567689, "kind": "tool_enter", "action": "disk", "inflight": 3}
+{"time": 1794061440.5698001, "kind": "tool_enter", "action": "policy", "inflight": 4}
+{"time": 1794061440.6297576, "kind": "test_account", "username": "aios_it_fdd105f8655bbe68", "user_id": 12, "credentials_persisted": false}
+{"time": 1794061441.9040287, "kind": "tool_result", "action": "policy", "success": true, "elapsed_ms": 1333}
+{"time": 1794061441.9058185, "kind": "tool_leave", "action": "policy", "inflight": 3}
+{"time": 1794061441.917192, "kind": "tool_result", "action": "log", "success": true, "elapsed_ms": 1353}
+{"time": 1794061441.918479, "kind": "tool_leave", "action": "log", "inflight": 2}
+{"time": 1794061442.0229528, "kind": "tool_result", "action": "service", "success": true, "elapsed_ms": 1456}
+{"time": 1794061442.024795, "kind": "tool_leave", "action": "service", "inflight": 1}
+{"time": 1794061442.0839987, "kind": "tool_result", "action": "disk", "success": true, "elapsed_ms": 1514}
+{"time": 1794061442.085263, "kind": "tool_leave", "action": "disk", "inflight": 0}

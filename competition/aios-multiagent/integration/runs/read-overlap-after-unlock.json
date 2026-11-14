@@ -1,0 +1,125 @@
+{
+  "scope": "four Linux read-only tool syscalls through AIOS; backend concurrency not inferred",
+  "kernel": "http://127.0.0.1:8002",
+  "warmup": {
+    "action": "disk",
+    "success": true,
+    "started_at": 1793940312.3061035,
+    "finished_at": 1793940314.2472453,
+    "error": null
+  },
+  "rounds": [
+    {
+      "started_at": 1793940314.2472517,
+      "finished_at": 1793940315.9017324,
+      "calls": [
+        {
+          "action": "disk",
+          "success": true,
+          "started_at": 1793940314.247828,
+          "finished_at": 1793940315.9013896,
+          "error": null
+        },
+        {
+          "action": "log",
+          "success": true,
+          "started_at": 1793940314.2488415,
+          "finished_at": 1793940315.795015,
+          "error": null
+        },
+        {
+          "action": "service",
+          "success": true,
+          "started_at": 1793940314.24963,
+          "finished_at": 1793940315.7825603,
+          "error": null
+        },
+        {
+          "action": "policy",
+          "success": true,
+          "started_at": 1793940314.250923,
+          "finished_at": 1793940315.7767477,
+          "error": null
+        }
+      ],
+      "kernel_tool_enter_count": 4,
+      "kernel_peak_inflight": 4,
+      "wall_ms": 1654
+    },
+    {
+      "started_at": 1793940315.9017334,
+      "finished_at": 1793940317.4211862,
+      "calls": [
+        {
+          "action": "disk",
+          "success": true,
+          "started_at": 1793940315.9019134,
+          "finished_at": 1793940317.4208272,
+          "error": null
+        },
+        {
+          "action": "log",
+          "success": true,
+          "started_at": 1793940315.9027138,
+          "finished_at": 1793940317.3817408,
+          "error": null
+        },
+        {
+          "action": "service",
+          "success": true,
+          "started_at": 1793940315.9033897,
+          "finished_at": 1793940317.3781028,
+          "error": null
+        },
+        {
+          "action": "policy",
+          "success": true,
+          "started_at": 1793940315.9044306,
+          "finished_at": 1793940317.2897155,
+          "error": null
+        }
+      ],
+      "kernel_tool_enter_count": 4,
+      "kernel_peak_inflight": 4,
+      "wall_ms": 1519
+    },
+    {
+      "started_at": 1793940317.4211872,
+      "finished_at": 1793940318.8828413,
+      "calls": [
+        {
+          "action": "disk",
+          "success": true,
+          "started_at": 1793940317.4213536,
+          "finished_at": 1793940318.7760797,
+          "error": null
+        },
+        {
+          "action": "log",
+          "success": true,
+          "started_at": 1793940317.422179,
+          "finished_at": 1793940318.8825905,
+          "error": null
+        },
+        {
+          "action": "service",
+          "success": true,
+          "started_at": 1793940317.4229114,
+          "finished_at": 1793940318.700634,
+          "error": null
+        },
+        {
+          "action": "policy",
+          "success": true,
+          "started_at": 1793940317.42383,
+          "finished_at": 1793940318.57093,
+          "error": null
+        }
+      ],
+      "kernel_tool_enter_count": 4,
+      "kernel_peak_inflight": 4,
+      "wall_ms": 1462
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,10 @@
+test_cli_keeps_malformed_file_in_denominator_and_preserves_sources (__main__.EvidenceAggregation.test_cli_keeps_malformed_file_in_denominator_and_preserves_sources) ... ok
+test_legacy_unknown_counters_and_schema_failure_remain_visible (__main__.EvidenceAggregation.test_legacy_unknown_counters_and_schema_failure_remain_visible) ... ok
+test_retry_ledger_does_not_confuse_semantic_rejection_with_schema (__main__.EvidenceAggregation.test_retry_ledger_does_not_confuse_semantic_rejection_with_schema) ... ok
+test_same_kernel_does_not_prove_same_workflow_version (__main__.EvidenceAggregation.test_same_kernel_does_not_prove_same_workflow_version) ... ok
+test_warmup_and_failures_are_retained_and_not_pooled (__main__.EvidenceAggregation.test_warmup_and_failures_are_retained_and_not_pooled) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.177s
+
+OK

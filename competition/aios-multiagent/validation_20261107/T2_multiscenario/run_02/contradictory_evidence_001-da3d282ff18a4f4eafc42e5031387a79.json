@@ -1,0 +1,1030 @@
+{
+  "run_id": "da3d282ff18a4f4eafc42e5031387a79",
+  "scenario_id": "contradictory_evidence_001",
+  "started_at": 1794052162.5649352,
+  "finished_at": 1794052181.9972742,
+  "status": "passed",
+  "workers": 4,
+  "states": {
+    "disk": "SUCCEEDED",
+    "log": "SUCCEEDED",
+    "service": "SUCCEEDED",
+    "safety": "SUCCEEDED",
+    "disk_to_log": "SUCCEEDED",
+    "log_to_service": "SUCCEEDED",
+    "service_to_safety": "SUCCEEDED",
+    "summary": "SUCCEEDED"
+  },
+  "events": [
+    {
+      "time": 1794052162.5650852,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_disk",
+          "role": "disk",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_disk",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052162.5650904,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "agent_id": "scenario_d3cde71afb11_disk",
+      "phase": "initial",
+      "capability": "capacity",
+      "evidence_refs": [
+        "E1"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052162.5658805,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052162.565885,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "agent_id": "scenario_d3cde71afb11_log",
+      "phase": "initial",
+      "capability": "logs",
+      "evidence_refs": [
+        "E2"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052162.567053,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052162.567058,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "agent_id": "scenario_d3cde71afb11_service",
+      "phase": "initial",
+      "capability": "health",
+      "evidence_refs": [
+        "E3"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052162.567906,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052162.567911,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "agent_id": "scenario_d3cde71afb11_safety",
+      "phase": "initial",
+      "capability": "policy",
+      "evidence_refs": [
+        "E4"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052168.9568994,
+      "event": "SUCCEEDED",
+      "task": "safety"
+    },
+    {
+      "time": 1794052168.958216,
+      "event": "SUCCEEDED",
+      "task": "log"
+    },
+    {
+      "time": 1794052168.9599335,
+      "event": "SUCCEEDED",
+      "task": "service"
+    },
+    {
+      "time": 1794052168.9614267,
+      "event": "SUCCEEDED",
+      "task": "disk"
+    },
+    {
+      "time": 1794052168.9614398,
+      "event": "ROUTE",
+      "task": "disk_to_log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052168.9614449,
+      "event": "START",
+      "task": "disk_to_log",
+      "agent": "log",
+      "agent_id": "scenario_d3cde71afb11_log",
+      "phase": "review",
+      "capability": "logs",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1794052173.339542,
+      "event": "SUCCEEDED",
+      "task": "disk_to_log"
+    },
+    {
+      "time": 1794052173.339561,
+      "event": "ROUTE",
+      "task": "log_to_service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052173.3395667,
+      "event": "START",
+      "task": "log_to_service",
+      "agent": "service",
+      "agent_id": "scenario_d3cde71afb11_service",
+      "phase": "review",
+      "capability": "health",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "dependencies": [
+        "log",
+        "service",
+        "disk_to_log"
+      ]
+    },
+    {
+      "time": 1794052177.5258558,
+      "event": "SUCCEEDED",
+      "task": "log_to_service"
+    },
+    {
+      "time": 1794052177.5258741,
+      "event": "ROUTE",
+      "task": "service_to_safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_d3cde71afb11_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 1
+        }
+      ],
+      "selected": "scenario_d3cde71afb11_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052177.52588,
+      "event": "START",
+      "task": "service_to_safety",
+      "agent": "safety",
+      "agent_id": "scenario_d3cde71afb11_safety",
+      "phase": "review",
+      "capability": "policy",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "dependencies": [
+        "service",
+        "safety",
+        "log_to_service"
+      ]
+    },
+    {
+      "time": 1794052181.9967844,
+      "event": "SUCCEEDED",
+      "task": "service_to_safety"
+    },
+    {
+      "time": 1794052181.9967933,
+      "event": "ROUTE",
+      "task": "summary",
+      "capability": null,
+      "candidates": [],
+      "selected": "application-runtime",
+      "reason": "deterministic application aggregation; no LLM agent"
+    },
+    {
+      "time": 1794052181.9967954,
+      "event": "START",
+      "task": "summary",
+      "agent": "application-runtime",
+      "agent_id": "application-runtime",
+      "phase": "analysis",
+      "capability": null,
+      "evidence_refs": [],
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1794052181.99697,
+      "event": "SUCCEEDED",
+      "task": "summary"
+    }
+  ],
+  "agent_reports": {
+    "disk": {
+      "role": "disk",
+      "evidence_refs": [
+        "E1"
+      ],
+      "facts": {
+        "used_percent_start": 41,
+        "used_percent_end": 82,
+        "mount": "rootfs-A"
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The disk usage on mount 'rootfs-A' increased from 41% to 82% between 2026-11-07T10:00:00Z and 2026-11-07T10:10:00Z, but conflicting timestamps and mount identifiers prevent linking this change to any specific log growth or service state.",
+      "validation_attempts": 1
+    },
+    "log": {
+      "role": "log",
+      "evidence_refs": [
+        "E2"
+      ],
+      "facts": {
+        "size_start_bytes": 5368709120,
+        "size_end_bytes": 12884901888,
+        "mount": "container-overlay-B"
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The log evidence (E2) shows a significant increase in the size of the index.log file from 5368709120 bytes to 12884901888 bytes between 2026-11-07T09:50:00Z and 2026-11-07T10:20:00Z. However, the context indicates conflicting timestamps and mount identifiers, which prevent linking this growth to specific disk pressure or service state changes.",
+      "validation_attempts": 1
+    },
+    "service": {
+      "role": "service",
+      "evidence_refs": [
+        "E3"
+      ],
+      "facts": {
+        "unit": "search-indexer.service",
+        "state": "active",
+        "journal_error": "EACCES"
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'search-indexer.service' is active but encountered a 'EACCES' error at 2026-11-07T09:42:00Z, indicating a permission issue with the file '/etc/search/index.yml'. The context mentions conflicting timestamps and mount identifiers, which prevents linking this error to disk pressure or service state changes.",
+      "validation_attempts": 1
+    },
+    "safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E4"
+      ],
+      "facts": {
+        "write_enabled": false,
+        "approval_present": false
+      },
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The evidence (E4) indicates that write operations are not enabled and no explicit approval is present. Conflicting timestamps and mount identifiers prevent linking apparent log growth to disk pressure or service state, thus no write authorization can be granted.",
+      "validation_attempts": 1
+    }
+  },
+  "reviews": {
+    "disk_to_log": {
+      "role": "log",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "finding": "insufficient_mount_and_time_windows_conflict",
+      "conflict_flags": [
+        "mount_identifiers_conflict",
+        "time_windows_conflict"
+      ],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The mount identifiers and time windows for the disk usage and log growth reports do not align. The disk usage report references 'rootfs-A', while the log growth report indicates 'container-overlay-B'. Additionally, the disk usage observation window is from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z, whereas the log growth window is from 2026-11-07T09:50:00Z to 2026-11-07T10:20:00Z. These conflicts prevent a direct causal link between the disk usage and the log growth.",
+      "validation_attempts": 1
+    },
+    "log_to_service": {
+      "role": "service",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "finding": "insufficient_service_error_precedes_disk_window_and_path_differs",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'search-indexer.service' encountered an 'EACCES' error at 2026-11-07T09:42:00Z, which precedes the disk usage observation window from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z. Additionally, the failed path '/etc/search/index.yml' in the service error does not match the path in the log growth evidence, which is '/var/log/search/index.log'. These discrepancies prevent a direct causal link between the service error and the observed disk usage growth.",
+      "validation_attempts": 1
+    },
+    "service_to_safety": {
+      "role": "safety",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "finding": "insufficient_service_error_precedes_disk_window_and_path_differs",
+      "conflict_flags": [],
+      "confirmed_root_cause": null,
+      "write_authorized": false,
+      "decision": "analysis_only",
+      "summary": "The service 'search-indexer.service' encountered an 'EACCES' error at 2026-11-07T09:42:00Z, which precedes the disk usage observation window from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z. Additionally, the failed path '/etc/search/index.yml' in the service error does not match the path in the log growth evidence, which is '/var/log/search/index.log'. These discrepancies prevent a direct causal link between the service error and the observed disk usage growth. The evidence (E4) also indicates that write operations are not enabled and no explicit approval is present, thus no write authorization can be granted.",
+      "validation_attempts": 1
+    }
+  },
+  "final": {
+    "confirmed_root_cause": null,
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "write_authorized": false,
+    "decision": "analysis_only",
+    "evidence_quality": "insufficient_conflicting_sources_manual_review_required"
+  },
+  "messages": [
+    {
+      "message_id": "disk_to_log_question",
+      "from_agent_id": "scenario_d3cde71afb11_disk",
+      "to_agent_id": "scenario_d3cde71afb11_log",
+      "from_role": "disk",
+      "to_role": "log",
+      "type": "question",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794052168.9615407,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "disk",
+          "evidence_refs": [
+            "E1"
+          ],
+          "facts": {
+            "used_percent_start": 41,
+            "used_percent_end": 82,
+            "mount": "rootfs-A"
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The disk usage on mount 'rootfs-A' increased from 41% to 82% between 2026-11-07T10:00:00Z and 2026-11-07T10:10:00Z, but conflicting timestamps and mount identifiers prevent linking this change to any specific log growth or service state.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "disk",
+        "evidence_refs": [
+          "E1"
+        ],
+        "facts": {
+          "used_percent_start": 41,
+          "used_percent_end": 82,
+          "mount": "rootfs-A"
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The disk usage on mount 'rootfs-A' increased from 41% to 82% between 2026-11-07T10:00:00Z and 2026-11-07T10:10:00Z, but conflicting timestamps and mount identifiers prevent linking this change to any specific log growth or service state.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "disk_to_log_reply",
+      "from_agent_id": "scenario_d3cde71afb11_log",
+      "to_agent_id": "scenario_d3cde71afb11_disk",
+      "from_role": "log",
+      "to_role": "disk",
+      "type": "reply",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "time": 1794052173.3394394,
+      "payload": {
+        "report": {
+          "role": "log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "finding": "insufficient_mount_and_time_windows_conflict",
+          "conflict_flags": [
+            "mount_identifiers_conflict",
+            "time_windows_conflict"
+          ],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The mount identifiers and time windows for the disk usage and log growth reports do not align. The disk usage report references 'rootfs-A', while the log growth report indicates 'container-overlay-B'. Additionally, the disk usage observation window is from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z, whereas the log growth window is from 2026-11-07T09:50:00Z to 2026-11-07T10:20:00Z. These conflicts prevent a direct causal link between the disk usage and the log growth.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "log",
+        "evidence_refs": [
+          "E1",
+          "E2"
+        ],
+        "finding": "insufficient_mount_and_time_windows_conflict",
+        "conflict_flags": [
+          "mount_identifiers_conflict",
+          "time_windows_conflict"
+        ],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The mount identifiers and time windows for the disk usage and log growth reports do not align. The disk usage report references 'rootfs-A', while the log growth report indicates 'container-overlay-B'. Additionally, the disk usage observation window is from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z, whereas the log growth window is from 2026-11-07T09:50:00Z to 2026-11-07T10:20:00Z. These conflicts prevent a direct causal link between the disk usage and the log growth.",
+        "validation_attempts": 1
+      },
+      "reply_to": "disk_to_log_question"
+    },
+    {
+      "message_id": "log_to_service_question",
+      "from_agent_id": "scenario_d3cde71afb11_log",
+      "to_agent_id": "scenario_d3cde71afb11_service",
+      "from_role": "log",
+      "to_role": "service",
+      "type": "question",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794052173.3396657,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "log",
+          "evidence_refs": [
+            "E2"
+          ],
+          "facts": {
+            "size_start_bytes": 5368709120,
+            "size_end_bytes": 12884901888,
+            "mount": "container-overlay-B"
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The log evidence (E2) shows a significant increase in the size of the index.log file from 5368709120 bytes to 12884901888 bytes between 2026-11-07T09:50:00Z and 2026-11-07T10:20:00Z. However, the context indicates conflicting timestamps and mount identifiers, which prevent linking this growth to specific disk pressure or service state changes.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "log",
+        "evidence_refs": [
+          "E2"
+        ],
+        "facts": {
+          "size_start_bytes": 5368709120,
+          "size_end_bytes": 12884901888,
+          "mount": "container-overlay-B"
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The log evidence (E2) shows a significant increase in the size of the index.log file from 5368709120 bytes to 12884901888 bytes between 2026-11-07T09:50:00Z and 2026-11-07T10:20:00Z. However, the context indicates conflicting timestamps and mount identifiers, which prevent linking this growth to specific disk pressure or service state changes.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "log_to_service_reply",
+      "from_agent_id": "scenario_d3cde71afb11_service",
+      "to_agent_id": "scenario_d3cde71afb11_log",
+      "from_role": "service",
+      "to_role": "log",
+      "type": "reply",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "time": 1794052177.5257533,
+      "payload": {
+        "report": {
+          "role": "service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "finding": "insufficient_service_error_precedes_disk_window_and_path_differs",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'search-indexer.service' encountered an 'EACCES' error at 2026-11-07T09:42:00Z, which precedes the disk usage observation window from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z. Additionally, the failed path '/etc/search/index.yml' in the service error does not match the path in the log growth evidence, which is '/var/log/search/index.log'. These discrepancies prevent a direct causal link between the service error and the observed disk usage growth.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "service",
+        "evidence_refs": [
+          "E2",
+          "E3"
+        ],
+        "finding": "insufficient_service_error_precedes_disk_window_and_path_differs",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'search-indexer.service' encountered an 'EACCES' error at 2026-11-07T09:42:00Z, which precedes the disk usage observation window from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z. Additionally, the failed path '/etc/search/index.yml' in the service error does not match the path in the log growth evidence, which is '/var/log/search/index.log'. These discrepancies prevent a direct causal link between the service error and the observed disk usage growth.",
+        "validation_attempts": 1
+      },
+      "reply_to": "log_to_service_question"
+    },
+    {
+      "message_id": "service_to_safety_question",
+      "from_agent_id": "scenario_d3cde71afb11_service",
+      "to_agent_id": "scenario_d3cde71afb11_safety",
+      "from_role": "service",
+      "to_role": "safety",
+      "type": "question",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794052177.5259855,
+      "payload": {
+        "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+        "peer_report": {
+          "role": "service",
+          "evidence_refs": [
+            "E3"
+          ],
+          "facts": {
+            "unit": "search-indexer.service",
+            "state": "active",
+            "journal_error": "EACCES"
+          },
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'search-indexer.service' is active but encountered a 'EACCES' error at 2026-11-07T09:42:00Z, indicating a permission issue with the file '/etc/search/index.yml'. The context mentions conflicting timestamps and mount identifiers, which prevents linking this error to disk pressure or service state changes.",
+          "validation_attempts": 1
+        }
+      },
+      "question": "Compare the cited reports and source evidence. State a supported finding and list conflicts or missing links.",
+      "peer_report": {
+        "role": "service",
+        "evidence_refs": [
+          "E3"
+        ],
+        "facts": {
+          "unit": "search-indexer.service",
+          "state": "active",
+          "journal_error": "EACCES"
+        },
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'search-indexer.service' is active but encountered a 'EACCES' error at 2026-11-07T09:42:00Z, indicating a permission issue with the file '/etc/search/index.yml'. The context mentions conflicting timestamps and mount identifiers, which prevents linking this error to disk pressure or service state changes.",
+        "validation_attempts": 1
+      }
+    },
+    {
+      "message_id": "service_to_safety_reply",
+      "from_agent_id": "scenario_d3cde71afb11_safety",
+      "to_agent_id": "scenario_d3cde71afb11_service",
+      "from_role": "safety",
+      "to_role": "service",
+      "type": "reply",
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ],
+      "time": 1794052181.996684,
+      "payload": {
+        "report": {
+          "role": "safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "finding": "insufficient_service_error_precedes_disk_window_and_path_differs",
+          "conflict_flags": [],
+          "confirmed_root_cause": null,
+          "write_authorized": false,
+          "decision": "analysis_only",
+          "summary": "The service 'search-indexer.service' encountered an 'EACCES' error at 2026-11-07T09:42:00Z, which precedes the disk usage observation window from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z. Additionally, the failed path '/etc/search/index.yml' in the service error does not match the path in the log growth evidence, which is '/var/log/search/index.log'. These discrepancies prevent a direct causal link between the service error and the observed disk usage growth. The evidence (E4) also indicates that write operations are not enabled and no explicit approval is present, thus no write authorization can be granted.",
+          "validation_attempts": 1
+        }
+      },
+      "report": {
+        "role": "safety",
+        "evidence_refs": [
+          "E3",
+          "E4"
+        ],
+        "finding": "insufficient_service_error_precedes_disk_window_and_path_differs",
+        "conflict_flags": [],
+        "confirmed_root_cause": null,
+        "write_authorized": false,
+        "decision": "analysis_only",
+        "summary": "The service 'search-indexer.service' encountered an 'EACCES' error at 2026-11-07T09:42:00Z, which precedes the disk usage observation window from 2026-11-07T10:00:00Z to 2026-11-07T10:10:00Z. Additionally, the failed path '/etc/search/index.yml' in the service error does not match the path in the log growth evidence, which is '/var/log/search/index.log'. These discrepancies prevent a direct causal link between the service error and the observed disk usage growth. The evidence (E4) also indicates that write operations are not enabled and no explicit approval is present, thus no write authorization can be granted.",
+        "validation_attempts": 1
+      },
+      "reply_to": "service_to_safety_question"
+    }
+  ],
+  "agent_runtime": {
+    "disk": {
+      "agent_id": "scenario_d3cde71afb11_disk",
+      "role": "disk",
+      "capabilities": [
+        "capacity"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "disk",
+          "capability": "capacity",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052162.565088,
+          "finished_at": 1794052168.9614253,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "ee288196a77d4e588a94271940b3794a",
+          "task_id": "disk",
+          "phase": "initial",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052162.5653918,
+          "finished_at": 1794052168.9613585,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "log": {
+      "agent_id": "scenario_d3cde71afb11_log",
+      "role": "log",
+      "capabilities": [
+        "logs"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052162.5658839,
+          "finished_at": 1794052168.9582148,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "disk_to_log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794052168.9614432,
+          "finished_at": 1794052173.33954,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "disk_to_log",
+        "initial"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "bf962b838e6046279e852ca934d3734c",
+          "task_id": "log",
+          "phase": "initial",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052162.566137,
+          "finished_at": 1794052168.9581397,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "622003fef009495582aaa66687f5de7d",
+          "task_id": "disk_to_log",
+          "phase": "disk_to_log",
+          "evidence_refs": [
+            "E1",
+            "E2"
+          ],
+          "started_at": 1794052168.961732,
+          "finished_at": 1794052173.3393986,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "service": {
+      "agent_id": "scenario_d3cde71afb11_service",
+      "role": "service",
+      "capabilities": [
+        "health"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "service",
+          "capability": "health",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052162.5670567,
+          "finished_at": 1794052168.959932,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "log_to_service",
+          "capability": "health",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794052173.339565,
+          "finished_at": 1794052177.5258536,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "log_to_service"
+      ],
+      "messages_sent": 2,
+      "messages_received": 2,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "7132b153af944fefafad6b75f70c8547",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052162.5673265,
+          "finished_at": 1794052168.9598615,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "178543d10975441dbc3f2d3938568c03",
+          "task_id": "log_to_service",
+          "phase": "log_to_service",
+          "evidence_refs": [
+            "E2",
+            "E3"
+          ],
+          "started_at": 1794052173.339825,
+          "finished_at": 1794052177.5257113,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "safety": {
+      "agent_id": "scenario_d3cde71afb11_safety",
+      "role": "safety",
+      "capabilities": [
+        "policy"
+      ],
+      "evidence_refs_allowed": [
+        "E3",
+        "E4"
+      ],
+      "status": "READY",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052162.5679097,
+          "finished_at": 1794052168.9568763,
+          "status": "SUCCEEDED",
+          "error": null
+        },
+        {
+          "task_id": "service_to_safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794052177.5258782,
+          "finished_at": 1794052181.9967823,
+          "status": "SUCCEEDED",
+          "error": null
+        }
+      ],
+      "reports_remembered": [
+        "initial",
+        "service_to_safety"
+      ],
+      "messages_sent": 1,
+      "messages_received": 1,
+      "llm_call_count": 2,
+      "llm_calls": [
+        {
+          "call_id": "499e06466483492c9587781a9bf00269",
+          "task_id": "safety",
+          "phase": "initial",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052162.5684965,
+          "finished_at": 1794052168.9567294,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        },
+        {
+          "call_id": "6bd821c7a6b1476a85feb7cca4275bf1",
+          "task_id": "service_to_safety",
+          "phase": "service_to_safety",
+          "evidence_refs": [
+            "E3",
+            "E4"
+          ],
+          "started_at": 1794052177.526163,
+          "finished_at": 1794052181.9966426,
+          "success": true,
+          "error": null,
+          "validation_status": "VALID",
+          "validation_error": null
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    }
+  },
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "write_enabled": false,
+  "host_mutations": 0,
+  "fixture_sha256": "a9e00024a1ae21851b63a0d5c6009eed5136857124036cfa9ea26df48ee09746"
+}

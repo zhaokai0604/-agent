@@ -1,0 +1,23 @@
+{
+  "integration": "threshcore-readonly-v2-evidence",
+  "kernel": "AIOS",
+  "code_sha256": "e29b7ba55e0150575dff6b0f34998dd5372f4711e9acfe67ac2e415b2e819246",
+  "tools": [
+    "threshcore/read_only"
+  ],
+  "actions": [
+    "catalog",
+    "disk",
+    "log",
+    "log_anomaly",
+    "log_healthy",
+    "policy",
+    "service",
+    "service_fixture"
+  ],
+  "backend": "http://127.0.0.1:8091/award-log",
+  "model_endpoint": "http://172.23.0.1:11435",
+  "tool_queue_workers": 4,
+  "tool_dispatch": "local read-only workers over AIOS tool queue",
+  "write_enabled": false
+}

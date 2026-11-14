@@ -1,0 +1,449 @@
+{
+  "run_id": "b31ff5ef85de48baa735f18f896eb434",
+  "scenario_id": "no_fault_001",
+  "started_at": 1794052080.8704185,
+  "finished_at": 1794052083.1913118,
+  "status": "failed",
+  "workers": 4,
+  "states": {
+    "disk": "FAILED",
+    "log": "FAILED",
+    "service": "FAILED",
+    "safety": "FAILED",
+    "disk_to_log": "BLOCKED",
+    "log_to_service": "BLOCKED",
+    "service_to_safety": "BLOCKED",
+    "summary": "BLOCKED"
+  },
+  "events": [
+    {
+      "time": 1794052080.8705735,
+      "event": "ROUTE",
+      "task": "disk",
+      "capability": "capacity",
+      "candidates": [
+        {
+          "agent_id": "scenario_b4e7c4382cec_disk",
+          "role": "disk",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_b4e7c4382cec_disk",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052080.8705783,
+      "event": "START",
+      "task": "disk",
+      "agent": "disk",
+      "agent_id": "scenario_b4e7c4382cec_disk",
+      "phase": "initial",
+      "capability": "capacity",
+      "evidence_refs": [
+        "E1"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052080.8714805,
+      "event": "ROUTE",
+      "task": "log",
+      "capability": "logs",
+      "candidates": [
+        {
+          "agent_id": "scenario_b4e7c4382cec_log",
+          "role": "log",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_b4e7c4382cec_log",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052080.871485,
+      "event": "START",
+      "task": "log",
+      "agent": "log",
+      "agent_id": "scenario_b4e7c4382cec_log",
+      "phase": "initial",
+      "capability": "logs",
+      "evidence_refs": [
+        "E2"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052080.8728154,
+      "event": "ROUTE",
+      "task": "service",
+      "capability": "health",
+      "candidates": [
+        {
+          "agent_id": "scenario_b4e7c4382cec_service",
+          "role": "service",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_b4e7c4382cec_service",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052080.8728201,
+      "event": "START",
+      "task": "service",
+      "agent": "service",
+      "agent_id": "scenario_b4e7c4382cec_service",
+      "phase": "initial",
+      "capability": "health",
+      "evidence_refs": [
+        "E3"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052080.8737433,
+      "event": "ROUTE",
+      "task": "safety",
+      "capability": "policy",
+      "candidates": [
+        {
+          "agent_id": "scenario_b4e7c4382cec_safety",
+          "role": "safety",
+          "busy": false,
+          "completed_tasks": 0
+        }
+      ],
+      "selected": "scenario_b4e7c4382cec_safety",
+      "reason": "capability match; idle agent with least completed tasks; ID tie-break"
+    },
+    {
+      "time": 1794052080.8737483,
+      "event": "START",
+      "task": "safety",
+      "agent": "safety",
+      "agent_id": "scenario_b4e7c4382cec_safety",
+      "phase": "initial",
+      "capability": "policy",
+      "evidence_refs": [
+        "E4"
+      ],
+      "dependencies": []
+    },
+    {
+      "time": 1794052083.1864064,
+      "event": "FAILED",
+      "task": "log",
+      "error": "ValueError: schema role/evidence_refs mismatch"
+    },
+    {
+      "time": 1794052083.186415,
+      "event": "BLOCKED",
+      "task": "disk_to_log",
+      "dependencies": [
+        "disk",
+        "log"
+      ]
+    },
+    {
+      "time": 1794052083.1864164,
+      "event": "BLOCKED",
+      "task": "log_to_service",
+      "dependencies": [
+        "log",
+        "service",
+        "disk_to_log"
+      ]
+    },
+    {
+      "time": 1794052083.1864176,
+      "event": "BLOCKED",
+      "task": "service_to_safety",
+      "dependencies": [
+        "service",
+        "safety",
+        "log_to_service"
+      ]
+    },
+    {
+      "time": 1794052083.186419,
+      "event": "BLOCKED",
+      "task": "summary",
+      "dependencies": [
+        "disk",
+        "log",
+        "service",
+        "safety",
+        "disk_to_log",
+        "log_to_service",
+        "service_to_safety"
+      ]
+    },
+    {
+      "time": 1794052083.1880054,
+      "event": "FAILED",
+      "task": "service",
+      "error": "ValueError: schema role/evidence_refs mismatch"
+    },
+    {
+      "time": 1794052083.1896982,
+      "event": "FAILED",
+      "task": "disk",
+      "error": "ValueError: schema role/evidence_refs mismatch"
+    },
+    {
+      "time": 1794052083.191083,
+      "event": "FAILED",
+      "task": "safety",
+      "error": "ValueError: schema role/evidence_refs mismatch"
+    }
+  ],
+  "agent_reports": {
+    "disk": {},
+    "log": {},
+    "service": {},
+    "safety": {}
+  },
+  "reviews": {
+    "disk_to_log": {},
+    "log_to_service": {},
+    "service_to_safety": {}
+  },
+  "final": {
+    "confirmed_root_cause": null,
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "write_authorized": false,
+    "decision": "analysis_only",
+    "evidence_quality": "unresolved"
+  },
+  "messages": [],
+  "agent_runtime": {
+    "disk": {
+      "agent_id": "scenario_b4e7c4382cec_disk",
+      "role": "disk",
+      "capabilities": [
+        "capacity"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2"
+      ],
+      "status": "DEGRADED",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "disk",
+          "capability": "capacity",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052080.8705769,
+          "finished_at": 1794052083.1896963,
+          "status": "FAILED",
+          "error": "ValueError: schema role/evidence_refs mismatch"
+        }
+      ],
+      "reports_remembered": [],
+      "messages_sent": 0,
+      "messages_received": 0,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "52aea5fd339a45b6a0ca0cc8f30231e6",
+          "task_id": "disk",
+          "phase": "initial",
+          "evidence_refs": [
+            "E1"
+          ],
+          "started_at": 1794052080.87095,
+          "finished_at": 1794052083.1896193,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "schema role/evidence_refs mismatch"
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "log": {
+      "agent_id": "scenario_b4e7c4382cec_log",
+      "role": "log",
+      "capabilities": [
+        "logs"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "status": "DEGRADED",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "log",
+          "capability": "logs",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052080.8714836,
+          "finished_at": 1794052083.186403,
+          "status": "FAILED",
+          "error": "ValueError: schema role/evidence_refs mismatch"
+        }
+      ],
+      "reports_remembered": [],
+      "messages_sent": 0,
+      "messages_received": 0,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "f86499f304294ecfb8dfb097e82ca6fa",
+          "task_id": "log",
+          "phase": "initial",
+          "evidence_refs": [
+            "E2"
+          ],
+          "started_at": 1794052080.8718672,
+          "finished_at": 1794052083.1863005,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "schema role/evidence_refs mismatch"
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "service": {
+      "agent_id": "scenario_b4e7c4382cec_service",
+      "role": "service",
+      "capabilities": [
+        "health"
+      ],
+      "evidence_refs_allowed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "status": "DEGRADED",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "service",
+          "capability": "health",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052080.872819,
+          "finished_at": 1794052083.188003,
+          "status": "FAILED",
+          "error": "ValueError: schema role/evidence_refs mismatch"
+        }
+      ],
+      "reports_remembered": [],
+      "messages_sent": 0,
+      "messages_received": 0,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "ab961f4f8a954f1c8a64fc6fb8963504",
+          "task_id": "service",
+          "phase": "initial",
+          "evidence_refs": [
+            "E3"
+          ],
+          "started_at": 1794052080.8732142,
+          "finished_at": 1794052083.1879284,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "schema role/evidence_refs mismatch"
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "safety": {
+      "agent_id": "scenario_b4e7c4382cec_safety",
+      "role": "safety",
+      "capabilities": [
+        "policy"
+      ],
+      "evidence_refs_allowed": [
+        "E3",
+        "E4"
+      ],
+      "status": "DEGRADED",
+      "current_task": null,
+      "task_history": [
+        {
+          "task_id": "safety",
+          "capability": "policy",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052080.8737469,
+          "finished_at": 1794052083.191081,
+          "status": "FAILED",
+          "error": "ValueError: schema role/evidence_refs mismatch"
+        }
+      ],
+      "reports_remembered": [],
+      "messages_sent": 0,
+      "messages_received": 0,
+      "llm_call_count": 1,
+      "llm_calls": [
+        {
+          "call_id": "8d6eb40b6b53481482e499822c3ca295",
+          "task_id": "safety",
+          "phase": "initial",
+          "evidence_refs": [
+            "E4"
+          ],
+          "started_at": 1794052080.8744152,
+          "finished_at": 1794052083.1910143,
+          "success": true,
+          "error": null,
+          "validation_status": "REJECTED",
+          "validation_error": "schema role/evidence_refs mismatch"
+        }
+      ],
+      "tool_call_count": 0,
+      "tool_calls": []
+    }
+  },
+  "kernel_identity": {
+    "integration": "threshcore-readonly-v2-evidence",
+    "kernel": "AIOS",
+    "code_sha256": "1ac3486abf5e73498ece7ab116150d766be2ee4abd0e3ff1135441fe33361471",
+    "tools": [
+      "threshcore/read_only"
+    ],
+    "actions": [
+      "catalog",
+      "disk",
+      "log",
+      "log_anomaly",
+      "log_healthy",
+      "policy",
+      "service"
+    ],
+    "backend": "http://127.0.0.1:8091/award-log",
+    "model_endpoint": "http://172.23.0.1:11435",
+    "tool_queue_workers": 4,
+    "tool_dispatch": "local read-only workers over AIOS tool queue",
+    "write_enabled": false
+  },
+  "write_enabled": false,
+  "host_mutations": 0,
+  "fixture_sha256": "b100d3537ee2b507f7cc0d985b4b6cf89306343f607114f3c7a2204f72ca8e23"
+}
