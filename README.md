@@ -278,7 +278,7 @@ JaCoCo 报告：`target/site/jacoco/index.html`。
 - [功能说明](docs/功能说明.md)
 - [部署文档](docs/deployment/部署文档.md)
 - [部署指南](docs/deployment/部署指南.md)
-- [版权与使用限制](版权声明与使用限制声明.md)
+- [版权声明与开源协议](版权声明与使用限制声明.md)（源代码 Apache-2.0，文档 CC BY-SA 4.0）
 
 ## 维护约定
 
