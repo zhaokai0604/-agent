@@ -34,7 +34,7 @@ KNOWLEDGE_ENABLED="${KNOWLEDGE_ENABLED:-}"
 pids_on_port() {
   local port="$1"
   if command -v lsof >/dev/null 2>&1; then
-    lsof -ti ":${port}" 2>/dev/null || true
+    lsof -ti ":${port}" -sTCP:LISTEN 2>/dev/null || true
     return
   fi
   # 麒麟常见：ss
@@ -49,6 +49,13 @@ pids_on_port() {
   if command -v fuser >/dev/null 2>&1; then
     fuser -n "tcp/${port}" 2>/dev/null || true
   fi
+}
+
+# 判断 PID 是否为 ThreshCore 后端（命令行含 award-log*.jar）
+is_threshcore_pid() {
+  local cmdline
+  cmdline="$({ tr '\0' ' ' < "/proc/$1/cmdline"; } 2>/dev/null || true)"
+  [[ "${cmdline}" =~ award-log[^[:space:]]*\.jar ]]
 }
 
 echo "======== ThreshCore 麒麟生产部署 ========"
@@ -147,16 +154,36 @@ sleep 1
 PORT_PIDS="$(pids_on_port 8088)"
 if [[ -n "${PORT_PIDS}" ]]; then
   echo "端口 8088 被占用，PID: ${PORT_PIDS}"
+  FOREIGN_PIDS=""
   for pid in ${PORT_PIDS}; do
-    PORT_CMD="$(ps -p "${pid}" -o comm= 2>/dev/null || echo unknown)"
-    echo "  结束进程 ${pid} (${PORT_CMD})"
-    kill -9 "${pid}" 2>/dev/null || true
+    PORT_CMD="$(ps -p "${pid}" -o args= 2>/dev/null || echo unknown)"
+    if is_threshcore_pid "${pid}"; then
+      echo "  结束 ThreshCore 旧进程 ${pid}"
+      kill "${pid}" 2>/dev/null || true
+    else
+      echo "  非 ThreshCore 进程占用 ${pid}: ${PORT_CMD}"
+      FOREIGN_PIDS="${FOREIGN_PIDS} ${pid}"
+    fi
   done
-  sleep 2
+  if [[ -n "${FOREIGN_PIDS}" ]]; then
+    echo "端口 8088 被其他程序占用，已停止部署，未结束这些进程:${FOREIGN_PIDS}"
+    echo "请确认后手动处理，或为 ThreshCore 更换端口。"
+    exit 1
+  fi
+  # 等旧进程正常退出；超时后只对已确认属于 ThreshCore 的进程强制结束
+  for _ in 1 2 3 4 5; do
+    [[ -z "$(pids_on_port 8088)" ]] && break
+    sleep 1
+  done
+  for pid in $(pids_on_port 8088); do
+    if is_threshcore_pid "${pid}"; then
+      kill -9 "${pid}" 2>/dev/null || true
+    fi
+  done
+  sleep 1
   if [[ -n "$(pids_on_port 8088)" ]]; then
     echo "端口 8088 仍被占用，请手动处理："
     echo "  ss -lptn 'sport = :8088'"
-    echo "  kill -9 \$(ss -lptn 'sport = :8088' | grep -oE 'pid=[0-9]+' | cut -d= -f2)"
     exit 1
   fi
   echo "端口 8088 已释放"

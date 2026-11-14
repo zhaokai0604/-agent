@@ -176,16 +176,42 @@ else
 fi
 echo "[OK] systemd 单元已安装"
 
-echo "[..] 停止占用 8088 的旧 Java 进程..."
+echo "[..] 停止占用 8088 的旧 ThreshCore 进程..."
 systemctl stop award-log 2>/dev/null || true
-if command -v ss >/dev/null 2>&1; then
-  OLD_PIDS=$(ss -tlnp 2>/dev/null | grep ':8088' | grep -oP 'pid=\K[0-9]+' || true)
-  for pid in $OLD_PIDS; do
-    kill "$pid" 2>/dev/null || kill -9 "$pid" 2>/dev/null || true
-  done
-fi
 pkill -f "award-log.jar" 2>/dev/null || true
 sleep 1
+
+# 判断 PID 是否为 ThreshCore 后端（命令行含 award-log*.jar）
+is_threshcore_pid() {
+  local cmdline
+  cmdline="$({ tr '\0' ' ' < "/proc/$1/cmdline"; } 2>/dev/null || true)"
+  [[ "${cmdline}" =~ award-log[^[:space:]]*\.jar ]]
+}
+
+if command -v ss >/dev/null 2>&1; then
+  PORT_PIDS=$(ss -lptn 'sport = :8088' 2>/dev/null | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)
+  FOREIGN_PIDS=""
+  for pid in $PORT_PIDS; do
+    if is_threshcore_pid "$pid"; then
+      kill "$pid" 2>/dev/null || true
+    else
+      echo "[错误] 8088 被非 ThreshCore 进程占用 $pid: $(ps -p "$pid" -o args= 2>/dev/null || echo unknown)" >&2
+      FOREIGN_PIDS="$FOREIGN_PIDS $pid"
+    fi
+  done
+  if [[ -n "$FOREIGN_PIDS" ]]; then
+    echo "已停止安装，未结束这些进程:$FOREIGN_PIDS。请确认后手动处理，或为 ThreshCore 更换端口。" >&2
+    exit 1
+  fi
+  sleep 2
+  # 仍未退出的 ThreshCore 进程才强制结束
+  for pid in $(ss -lptn 'sport = :8088' 2>/dev/null | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true); do
+    if is_threshcore_pid "$pid"; then
+      kill -9 "$pid" 2>/dev/null || true
+    fi
+  done
+  sleep 1
+fi
 
 systemctl daemon-reload
 systemctl enable award-log

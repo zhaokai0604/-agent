@@ -10,9 +10,16 @@
 
 Defaults:award-agent !requiretty
 
-award-agent ALL=(root) NOPASSWD: /usr/bin/systemctl status *, /usr/bin/systemctl is-active *
-award-agent ALL=(root) NOPASSWD: /usr/bin/journalctl *
-award-agent ALL=(root) NOPASSWD: /usr/sbin/ss *, /usr/bin/ss *
-award-agent ALL=(root) NOPASSWD: /usr/bin/df *, /usr/bin/du *, /usr/bin/ps *
-award-agent ALL=(root) NOPASSWD: /usr/bin/ping *, /usr/bin/find *
-award-agent ALL=(root) NOPASSWD: /usr/bin/crontab -l
+# 安全要点：
+#  - 通配符 `*` 会放行任意追加参数，因此只保留"参数无法执行命令/写文件"的命令；
+#  - 已移除 `find *`（`-exec`/`-delete`/`-fprint` 可直接得到 root 命令执行与任意写）；
+#  - 所有条目加 NOEXEC，阻止 systemctl status / journalctl 的分页器（less）里 `!cmd` 逃逸成 root shell；
+#  - 如需查找文件，请改用固定参数的完整命令行（不带 `*`），或交给 root_helper 的精确策略。
+#  - `du` 的 `--files0-from` 可读取任意文件名清单，仅在确有需要时保留。
+
+award-agent ALL=(root) NOPASSWD: NOEXEC: /usr/bin/systemctl status *, /usr/bin/systemctl is-active *
+award-agent ALL=(root) NOPASSWD: NOEXEC: /usr/bin/journalctl --no-pager *
+award-agent ALL=(root) NOPASSWD: NOEXEC: /usr/sbin/ss *, /usr/bin/ss *
+award-agent ALL=(root) NOPASSWD: NOEXEC: /usr/bin/df *, /usr/bin/du *, /usr/bin/ps *
+award-agent ALL=(root) NOPASSWD: NOEXEC: /usr/bin/ping *
+award-agent ALL=(root) NOPASSWD: NOEXEC: /usr/bin/crontab -l
