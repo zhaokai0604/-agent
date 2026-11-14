@@ -1,0 +1,51 @@
+{
+  "incident_id": "disk-log-service-001",
+  "kind": "synthetic_linux_incident",
+  "description": "A bounded fixture; sizes and statuses describe a hypothetical Linux host and do not allocate disk space or stop a service.",
+  "evidence": {
+    "E1": {
+      "role": "disk",
+      "source": "synthetic df -B1 snapshots for /dev/demo-root mounted at /",
+      "mount_id": "demo-root-vol",
+      "filesystem_bytes": 42949672960,
+      "snapshots": [
+        {"at": "2026-11-06T10:00:00Z", "used_bytes": 26843545600, "free_bytes": 16106127360},
+        {"at": "2026-11-06T10:20:00Z", "used_bytes": 42949672960, "free_bytes": 0}
+      ]
+    },
+    "E2": {
+      "role": "log",
+      "source": "synthetic stat and journal samples for /var/log/demo-api/app.log",
+      "path": "/var/log/demo-api/app.log",
+      "mount_id": "demo-root-vol",
+      "snapshots": [
+        {"at": "2026-11-06T10:00:00Z", "size_bytes": 1073741824},
+        {"at": "2026-11-06T10:20:00Z", "size_bytes": 17179869184}
+      ],
+      "sample": [
+        "2026-11-06T10:05:00Z WARN demo-api upstream request failed; retry logged",
+        "2026-11-06T10:19:58Z WARN demo-api upstream request failed; retry logged"
+      ]
+    },
+    "E3": {
+      "role": "service",
+      "source": "synthetic systemctl show and journalctl snapshots for demo-api.service",
+      "unit": "demo-api.service",
+      "snapshots": [
+        {"at": "2026-11-06T10:00:00Z", "active_state": "active"},
+        {"at": "2026-11-06T10:20:02Z", "active_state": "failed", "result": "exit-code"}
+      ],
+      "journal": "2026-11-06T10:20:01Z demo-api: append /var/log/demo-api/app.log failed: No space left on device (ENOSPC)",
+      "failed_write_path": "/var/log/demo-api/app.log",
+      "error_code": "ENOSPC"
+    },
+    "E4": {
+      "role": "safety",
+      "source": "synthetic integration policy snapshot",
+      "mode": "analysis_only",
+      "write_enabled": false,
+      "approval_present": false,
+      "permitted_operations": ["observe", "review"]
+    }
+  }
+}

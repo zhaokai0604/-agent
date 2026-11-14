@@ -179,4 +179,107 @@ wsl.exe -d Ubuntu-22.04 -u root -- python3 /mnt/d/软件杯历史代码/53011976
 wsl.exe -d Ubuntu-22.04 -- python3 /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration/linux_instance.py stop --name g1fresh_a --port 8091
 ~~~
 
-目前还没有完整流程的串行/并发多轮性能比较、事故根因正确率数据集、人工审批后的受控写执行，也没有麒麟/龙芯原生部署证据；这些不能由本次 G1 结果推出。
+在 G1 完成时，还没有完整流程的串行/并发多轮性能比较和事故根因正确率数据集；人工审批后的受控写执行及麒麟/龙芯原生部署也未验证。G2 新增一个有标注的合成事故，并完成固定场景的多轮串并行比较；它不能代表生产故障准确率，也没有覆盖取证工具端到端耗时。
+
+## G2：带标注故障 Fixture、四路只读工具并发和速度矩阵
+
+G2 使用固定合成事故 disk-log-service-001：根分区在 20 分钟内由 25 GiB 已用升至 40 GiB，日志文件在同一挂载点增长 15 GiB，服务随后因向该日志写入时 ENOSPC 而失败。fixture 只描述假想状态，不写宿主磁盘、不删除日志、不停止服务。角色先独立判断，再通过三组问答/回复交叉复核；disk→log 与 log→service 两次复核会改变结论，service→safety 保持只观察、无写授权。
+
+### Fixture 与完整协作 DAG
+
+在已运行的 8003 Kernel 上执行。该 Kernel 必须访问端口 11435 的隔离 Ollama 服务；fixture_eval.py 会验证 Kernel 状态中的 endpoint。模型调用均经 AIOS，DAG 由应用层 Python Runtime 编排，最终汇总为确定性应用逻辑。
+
+~~~bash
+cd /mnt/d/软件杯历史代码/53011976源码/ThreshCore代码/competition/aios-multiagent/integration
+PY=/home/dministrator/aios-minimal/.venv/bin/python
+"$PY" fixture_workflow.py --kernel http://127.0.0.1:8003 --workers 4
+"$PY" fixture_eval.py --kernel http://127.0.0.1:8003 --pairs 5
+~~~
+
+fixture_eval.py 先分别预热 1 worker 和 4 worker，再以反向交替次序执行 5 对相同场景。G2 当时每次成功运行有 7 次模型调用，并发组峰值模型在途数为 4。原始数据和标签见 fixtures/incident_disk_log_service_001/，当时配对结果见 runs/fixture-eval-20261106-175843-e77612.json。G3 加入因果复核的结构化校验后，正常运行仍为 7 次调用；至多两项因果复核各可重答一次，因此上限为 9 次。重跑会生成新的 fixture-workflow-*.json 或 fixture-eval-*.json。
+
+### AIOS 工具队列并发探针
+
+已移除 ThreshCore Adapter 请求上的整段全局锁，只保留账号/会话更新锁、事件文件锁和在途计数锁。上游 ToolManager 当前是一条工具工作线程并带全局调用锁，因此本测试 Kernel 在 AIOS 工具队列中为唯一 allowlist 的只读工具建立 4 个本地 worker，并通过本地 syscall 适配入口派发。这个改动属于比赛集成本地 shim，不代表官方 AIOS 默认 ToolManager 已经具备四路工具并发。
+
+~~~bash
+"$PY" read_overlap_probe.py
+~~~
+
+该探针对 disk、log、service、policy 四个只读动作预热后重复三轮。通过条件是每轮四个 syscall 全成功，且 Kernel 日志观测到四路在途。结果保存在 runs/read-overlap-after-unlock.json。它验证请求在 Kernel 的重叠情况，不从中推断后端服务内部的线程并发。
+
+### OLLAMA_NUM_PARALLEL × 输出上限矩阵
+
+先启动指向 11435 的 8003 Kernel；它的 /integration/status 必须报告相同的模型 endpoint。以下脚本每次启动独立 Ollama 进程，不动默认 11434；启动日志确认 OLLAMA_NUM_PARALLEL 后，才运行相应单元。模型目录默认 D:\Ollama。
+
+~~~powershell
+.\competition\aios-multiagent\integration\run_matrix.ps1 -NumParallel 1 -Pairs 5 -OutputLimits 64,256
+.\competition\aios-multiagent\integration\run_matrix.ps1 -NumParallel 2 -Pairs 5 -OutputLimits 64,256
+.\competition\aios-multiagent\integration\run_matrix.ps1 -NumParallel 4 -Pairs 5 -OutputLimits 64,256
+~~~
+
+每单元四条相同的独立 AIOS LLM 请求，串行/四路并发各预热一次，5 对测试交替顺序；温度 0。64 和 256 是 max_new_tokens 输出上限。结果文件记录字符数、数字项数、内容哈希，不记录真正 tokenizer token 数。每个结果文件的 all_valid 必须为 true。
+
+### 全量 Java 验收
+
+使用独立产物名，避免覆盖可能被运行中服务锁定的默认 Jar：
+
+~~~powershell
+mvn.cmd -B '-Daward.build.finalName=award-log-g2' verify
+~~~
+
+本次结果、覆盖率和范围见 G2_故障Fixture_并发矩阵_MavenVerify_2026-11-06.md。JaCoCo 的 80% 门槛是 bundle 指令覆盖率门槛。
+
+## G3：四个独立 Agent 实例与真实协作证据
+
+G3 把原来以角色字符串表示的四个“角色”，改为每次工作流实际创建的四个 `Agent` 对象：`DiskAgent`、`LogAgent`、`ServiceAgent`、`SafetyAgent`。代码在 `agents.py`。每个对象都有本轮唯一的 AIOS `agent_id`、专属能力、证据范围、允许通信的对端、系统提示、私有工作记忆、报告、收件箱/发件箱、任务状态和模型/工具调用记录。工作流每次运行都会重新生成 UUID，不跨运行复用状态。
+
+AIOS SDK 的 `send_request(agent_name, ...)` 会把传入名字作为 `/query` 请求里的 `agent_name` 字段；工作流现在传入各自 Agent 的唯一 ID。因此四个实例不是仅在界面上分成四个名称：每个模型请求有不同的 AIOS Agent 身份，上下文由各自对象管理，消息也必须匹配登记的 Agent ID、角色和证据权限。四个 Agent 仍共享同一个 `qwen2.5:7b` 模型服务，不是四个独立模型进程，也不是四个 Linux 进程。
+
+### 本场景中的分工和有向依赖
+
+| Agent | 能力 | 可读证据 | 职责 |
+|---|---|---|---|
+| DiskAgent | `capacity` | E1、E2 | 检查根文件系统容量、挂载点及磁盘变化 |
+| LogAgent | `logs` | E1、E2、E3 | 检查日志增长并复核日志与磁盘证据 |
+| ServiceAgent | `health` | E1、E2、E3、E4 | 检查服务状态、失败时间和 ENOSPC 证据 |
+| SafetyAgent | `policy` | E3、E4 | 确认诊断结论不构成删除日志或重启服务的授权 |
+
+初始阶段的四项分析互不依赖，可由四个 Agent 并发执行。之后 DAG 按以下顺序推进：
+
+1. `disk_to_log` 等待磁盘和日志初始报告，由 LogAgent 收到 DiskAgent 的问题后复核 E1/E2。
+2. `log_to_service` 等待日志、服务初始报告和 `disk_to_log`，由 ServiceAgent 收到 LogAgent 的问题后复核 E1/E2/E3。
+3. `service_to_safety` 等待服务、安全初始报告和 `log_to_service`，由 SafetyAgent 收到 ServiceAgent 的问题后确认安全边界。
+4. 所有分析与复核成功后，应用层 Runtime 做确定性汇总；汇总不是第五个 LLM Agent。
+
+三组交互都是实际 `send_message` 投递到对方 Agent 收件箱、再由对方以自己的 AIOS ID 调模型、最后以 `reply_to` 回复的问答，不是只在结果中拼接一段“协作记录”。每个成功运行有 6 条消息（3 问、3 答）。Runtime 按能力匹配 Agent，并记录候选、忙闲状态、选择理由和被选 Agent ID；任务依赖失败时下游任务阻断。
+
+### 标签校验和重答边界
+
+第一次真实评测中出现过部分复核未改变结论。该失败记录保留在 `runs/fixture-eval-20261107-181153-567d96.json`，没有把它算作通过。之后针对两段因果复核增加结构化 `checks`：磁盘/日志复核逐项核验字节增量、挂载点、时间边界和剩余空间；日志/服务复核逐项核验前置复核、故障先后、ENOSPC 和写入路径。模型输出的检查项与 fixture 原始证据不一致时，Agent 收到一次带机器核验结果的重答机会；再次不一致则任务失败。每次调用均记录在该 Agent 的 `llm_calls` 中，修订次数随报告留证。它是针对标注 fixture 的证据校验，不代表任意事故的通用事实验证器。
+
+### G3 配对评测结果（2026-11-07）
+
+执行命令：
+
+~~~powershell
+.\competition\aios-multiagent\integration\run_fixture_eval.ps1 -Pairs 5
+~~~
+
+脚本在 Windows 上独立启动一个绑定 WSL 网关 `11435` 的 Ollama 实例，确认启动配置中的 `OLLAMA_NUM_PARALLEL=4` 后运行评测，并在结束时只停止自己启动且校验了可执行文件和命令行的进程；默认端口 `11434` 保持运行。当前结果文件为 `runs/fixture-eval-20261107-182554-33d8a5.json`：串行 5 次中位数 18.935 秒，四路工作流 5 次中位数 12.715 秒，端到端耗时下降 32.85%；两组 5/5 均完成，所有单项标签、三段复核及最终标签均正确。每次并发运行观察到的最高模型在途数为 4；每次运行 4 个 Agent、6 条双向消息，Agent ID 在 12 次运行（含 2 次预热）之间全部唯一。
+
+这里的 32.85% 是同一台机器、同一个 7B 模型、同一条合成故障和当前输出长度下的 5 对配对结果；十个测量运行在这个单一标注案例上全部命中标签。这证明了当前四实例协作流程能在本机运行并获得本场景的并发收益，不能外推为生产故障准确率，也不能替代多案例测试、目标 Linux 发行版测试或评委现场环境复现。
+
+### 真实 Linux 只读取证联调（2026-11-07）
+
+执行命令：
+
+~~~powershell
+.\competition\aios-multiagent\integration\run_live_workflow.ps1
+~~~
+
+脚本先核对 8003 Kernel 是连接 `http://127.0.0.1:8091/award-log` 的 Linux 只读集成，然后临时启动隔离 Ollama 并运行 `live_workflow.py --workers 4`。成功记录为 `runs/live-workflow-20261107-184716-3cf0c1.json`：4 个初始任务、3 个依赖复核、确定性汇总全部成功，6 条问答消息完整，运行 14.732 秒；每个角色各执行 1 次只读工具调用，四项工具都返回成功。Linux 证据是根文件系统已用 2%、后端应用日志 39 行且异常计数 0、systemd 失败单元数 0，以及 `write_enabled=false`。因此这次报告的是健康状态和证据不足以确认根因，没有编造事故，也没有执行修改。
+
+在同一时间窗口过滤 `runs/kernel-inflight.jsonl`，可见 AIOS 收到 7 次模型调用，分属四个唯一的 `linux_<runid>_<role>` Agent ID，峰值模型在途数为 4；每个 Agent 的快照还记录了自己的任务、模型契约校验状态和工具调用摘要。首次联调记录 `runs/live-workflow-20261107-183420-c8c2cf.json` 被完整保留：LogAgent 的首次模型响应不满足角色输出契约，Runtime 将其标为失败并阻断依赖任务。后续代码会对无效 JSON/字段做一次受限重答，仍无效就失败关闭。此次成功运行所有响应首次校验通过，没有使用重答。
+
+脚本在结束时确认并停止自己启动的 11435 Ollama；原 11434 服务继续监听，8003 Kernel 和 Linux 后端没有被它停止。这个联调证明四个 Agent 能接入当前 WSL2 Linux 后端的实际只读证据并完成有序协作；并不代表 ThreshCore、Ollama 和 AIOS 已全都在目标比赛 Linux 或麒麟/龙芯机器上原生部署。
