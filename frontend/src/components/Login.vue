@@ -71,7 +71,6 @@
                 type="text" 
                 placeholder="请输入账号" 
                 v-model="loginForm.username"
-                @input="validateAccount('login')"
                 class="form-input"
               >
             </div>
@@ -92,7 +91,6 @@
                   :type="showLoginPassword ? 'text' : 'password'" 
                   placeholder="请输入密码" 
                   v-model="loginForm.password"
-                  @input="validatePassword('login')"
                   class="form-input password-input"
                 >
                 <button type="button" class="password-toggle" @click="toggleLoginPassword">
@@ -497,9 +495,6 @@ const validateRepwd = () => {
 
 // 登录处理
 const handleLogin = async () => {
-  validateAccount('login')
-  validatePassword('login')
-  
   if (loginForm.username.trim() === '') {
     ElMessage.error('请输入账号')
     return
@@ -510,10 +505,6 @@ const handleLogin = async () => {
   }
   if (!loginForm.agree) {
     ElMessage.error('请勾选同意用户服务协议')
-    return
-  }
-  if (loginForm.accountTip.error || loginForm.pwdTip.error) {
-    ElMessage.error('账号或密码格式不正确')
     return
   }
 
