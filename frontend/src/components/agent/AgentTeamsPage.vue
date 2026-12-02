@@ -23,6 +23,7 @@
         <el-alert v-if="run.errorCode" type="warning" :closable="false" :title="errorLabel(run.errorCode)" />
         <el-alert v-if="run.state === 'NEEDS_HUMAN' && run.writeStarted" type="warning" :closable="false" title="此任务已记录写入意图。停止任务不代表外部操作已撤销，请核对回执和实际状态后再接管。" />
         <h3 v-if="run.diagnosis">诊断交接</h3><p v-if="run.diagnosis">{{ run.diagnosis.summary }}</p>
+        <TeamConsiliumDiagnosis :key="run.runId" :run-id="run.runId" />
         <template v-if="run.plan"><h3>处置计划</h3><p>{{ run.plan.summary }}</p>
           <ol><li v-for="(step, i) in run.plan.steps" :key="i"><strong>{{ step.tool }}</strong>：{{ step.expectedOutcome }}<pre>{{ pretty(step.parameters) }}</pre></li></ol>
           <p>停止条件：{{ run.plan.stopConditions.join('；') }}</p>
@@ -54,6 +55,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ElMessage } from 'element-plus'
 import { listAgentTeams, getAgentTeamSkills, getAgentTeam, startAgentTeam, approveAgentTeam, editAgentTeamPlan, cancelAgentTeam, retryAgentTeamEvidence } from '../../api'
 import { canSubmitTeamDraft, teamApprovalChanged, teamPollRetryDelay } from '../../utils/teamRevision.js'
+import TeamConsiliumDiagnosis from './TeamConsiliumDiagnosis.vue'
 const skills = ref([]), skillId = ref(''), goal = ref(''), probesText = ref('[]'), history = ref([]), run = ref(null)
 const busy = ref(false), confirmCode = ref(''), planText = ref(''), evidenceText = ref(''), reason = ref(''), reviewed = ref(false)
 const planRevision = ref(null), evidenceRevision = ref(null)

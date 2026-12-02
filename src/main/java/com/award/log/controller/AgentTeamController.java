@@ -20,7 +20,8 @@ public class AgentTeamController {
     private final AgentTeamService teams;
     private final RequestUserResolver users;
     private final SkillCatalogLoader skills;
-    public AgentTeamController(AgentTeamService teams,RequestUserResolver users,SkillCatalogLoader skills){this.teams=teams;this.users=users;this.skills=skills;}
+    private final TeamConsiliumDiagnosis consilium;
+    public AgentTeamController(AgentTeamService teams,RequestUserResolver users,SkillCatalogLoader skills,TeamConsiliumDiagnosis consilium){this.teams=teams;this.users=users;this.skills=skills;this.consilium=consilium;}
     private int user(HttpServletRequest request){Integer id=users.currentUserId(request);if(id==null)throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Login required");return id;}
     private TeamRunStore.Run owner(HttpServletRequest request,String id){return teams.owned(id,user(request),users.isAdmin(request));}
     @GetMapping public Result<?> list(HttpServletRequest request){return Result.success(teams.list(user(request),users.isAdmin(request)));}
@@ -29,6 +30,15 @@ public class AgentTeamController {
         return Result.success(teams.view(teams.start(user(request),body.requestId(),body.goal(),body.skillId(),body.observations())));
     }
     @GetMapping("/{id}") public Result<?> get(HttpServletRequest request,@PathVariable String id){return Result.success(teams.view(owner(request,id)));}
+    @GetMapping(value="/{id}",params="diagnosis=consilium") public Result<?> consilium(HttpServletRequest request,@PathVariable String id){
+        return Result.success(consilium.get(owner(request,id)));
+    }
+    @PostMapping("/{id}/consilium") public Result<?> startConsilium(HttpServletRequest request,@PathVariable String id){
+        return Result.success(consilium.start(owner(request,id)));
+    }
+    @PostMapping("/{id}/consilium/cancel") public Result<?> cancelConsilium(HttpServletRequest request,@PathVariable String id){
+        return Result.success(consilium.cancel(owner(request,id)));
+    }
     @PostMapping("/{id}/approve") public Result<?> approve(HttpServletRequest request,@PathVariable String id,@RequestBody Approval approval){
         owner(request,id);return Result.success(teams.view(teams.approve(id,approval.revision(),approval.planHash(),approval.confirmCode(),String.valueOf(user(request)))));
     }

@@ -186,6 +186,24 @@ npm run dev
 | 查看工作流记忆 | `GET` | `/award-log/api/ops/workflow/memory` |
 | 查看安全自检 | `GET` | `/award-log/api/security/self-check` |
 
+## 协作处置任务接入 Consilium
+
+在「协作处置任务」的详情页，可以对任务已配置且获准的 Linux 服务发起 Consilium 只读诊断。后端从任务已有的 `ServiceRestartTool` 采集配置识别唯一服务单元，并与 Consilium 服务白名单比对。当前集成只授权该服务的实时取证，页面展示诊断结论、证据跳转、人工复核状态和可下载审计。任务刷新后可重新读取已归档结果。
+
+该能力默认关闭。部署时单独运行 Consilium 的冻结版本 `consilium-contest-20261130`，将其 Dashboard API 放在 ThreshCore 后端可访问的私有回环地址。Consilium 内核需启用角色访问控制、关闭写操作，并使用授权的 Linux 取证后端。以下示例可追加到 ThreshCore 的外部 YAML 配置：
+
+```yaml
+agent:
+  teams:
+    consilium:
+      url: http://127.0.0.1:8010
+      allowed-units: example.service
+```
+
+多个服务用逗号分隔。浏览器通过 ThreshCore API 访问诊断，使用原有协作任务的访问权限。单任务重复发起会返回当前运行。上游忙、不可用、超时和未通过结果校验均有独立状态。点击「停止跟踪」会终止本地结果回挂。冻结版 Consilium 没有远端取消接口，已发出的只读运行可能继续完成。
+
+阶段一只归档诊断。处置计划、人工审批和写操作继续走现有 `OpsExecutionPipeline`。验证覆盖任务归属、目标限制、重复请求、证据回挂、服务不可用、超时和停止跟踪。麒麟现场联调需按部署环境另行验收。
+
 ## 安全边界
 
 - 工具必须先注册才能被调用。
