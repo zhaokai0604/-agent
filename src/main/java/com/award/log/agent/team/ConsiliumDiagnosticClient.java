@@ -21,7 +21,8 @@ import java.util.Map;
 @Component
 class ConsiliumDiagnosticClient {
     private static final int RESPONSE_LIMIT = 512 * 1024;
-    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2))
+    private final HttpClient http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+            .connectTimeout(Duration.ofSeconds(2))
             .proxy(new ProxySelector() {
                 @Override public List<Proxy> select(URI uri) { return List.of(Proxy.NO_PROXY); }
                 @Override public void connectFailed(URI uri, SocketAddress address, IOException error) { }

@@ -169,6 +169,10 @@ class TeamConsiliumIntegrationTest extends IntegrationTestBase {
             HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
             server.createContext("/api/runs", exchange -> {
                 try (exchange) {
+                    if (exchange.getRequestHeaders().containsKey("Upgrade")) {
+                        exchange.sendResponseHeaders(400, -1);
+                        return;
+                    }
                     boolean start = "POST".equals(exchange.getRequestMethod());
                     if (start) {
                         STARTS.incrementAndGet();
