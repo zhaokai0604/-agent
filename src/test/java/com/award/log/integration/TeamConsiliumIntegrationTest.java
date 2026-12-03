@@ -1,12 +1,17 @@
 package com.award.log.integration;
 
 import com.award.log.agent.team.TeamRunStore;
+import com.award.log.agent.team.TeamDataPolicy;
+import com.award.log.agent.team.TeamRoleModel;
+import com.award.log.agent.team.TeamToolGateway;
+import com.award.log.agent.skill.SkillCatalogLoader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -17,10 +22,17 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static com.award.log.agent.team.TeamProtocol.*;
+import static org.awaitility.Awaitility.await;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -38,6 +50,10 @@ class TeamConsiliumIntegrationTest extends IntegrationTestBase {
     @Autowired JdbcTemplate jdbc;
     @Autowired TeamRunStore runs;
     @Autowired ObjectMapper json;
+    @Autowired TeamDataPolicy data;
+    @Autowired SkillCatalogLoader skills;
+    @MockBean TeamRoleModel model;
+    @MockBean TeamToolGateway tools;
     private MockHttpSession owner;
     private int ownerId;
 
@@ -60,6 +76,96 @@ class TeamConsiliumIntegrationTest extends IntegrationTestBase {
     }
 
     @AfterAll static void stop() { CONSILIUM.stop(0); }
+
+    @Test void handsOffEvidenceAndRequiresApprovalBeforeExecution() throws Exception {
+        String task = planningTask();
+        var proposed = restartPlan("fixture");
+        stubPlanning(proposed);
+        int revision = runs.get(task).revision();
+        requestPlan(task,revision,"another-run").andExpect(status().isConflict());
+        requestPlan(task,revision,REMOTE_ID).andExpect(status().isOk());
+        await().atMost(Duration.ofSeconds(6)).until(() -> "WAITING_APPROVAL".equals(runs.get(task).state()));
+        requestPlan(task,revision,REMOTE_ID).andExpect(status().isConflict());
+        verify(tools,never()).execute(any(),any(),anyMap());
+        assertTrue(runs.events(task).stream().anyMatch(event ->
+                "CONSILIUM_HANDOFF".equals(event.get("kind")) && event.get("payload").toString().contains(REMOTE_ID)));
+        verify(model).call(eq("PLANNER"),argThat(input -> input instanceof Map<?,?> map
+                && map.get("consiliumEvidence") instanceof com.award.log.agent.team.TeamConsiliumDiagnosis.Handoff handoff
+                && handoff.evidenceRefs().equals(List.of("E3"))),any());
+
+        var plan = runs.get(task);
+        var staleApproval = post("/api/agent-teams/" + task + "/approve").contentType("application/json")
+                .content(data.encode(Map.of("revision",revision,"planHash",plan.planHash(),"confirmCode","确认执行")));
+        mvc.perform(IntegrationTestSupport.withSession(staleApproval,owner)).andExpect(status().isConflict());
+        verify(tools,never()).execute(any(),any(),anyMap());
+
+        var approval = post("/api/agent-teams/" + task + "/approve").contentType("application/json")
+                .content(data.encode(Map.of("revision",plan.revision(),"planHash",plan.planHash(),"confirmCode","确认执行")));
+        mvc.perform(IntegrationTestSupport.withSession(approval,owner)).andExpect(status().isOk());
+        await().atMost(Duration.ofSeconds(6)).until(() -> "COMPLETED".equals(runs.get(task).state()));
+        verify(tools).execute(any(),eq(proposed.steps().get(0)),anyMap());
+        verify(tools).observe(any(),eq(proposed.verification().get(0)),eq("post-1"));
+    }
+
+    @Test void blocksAPlanThatWritesToAnotherService() throws Exception {
+        String task = planningTask();
+        stubPlanning(restartPlan("another"));
+        requestPlan(task,runs.get(task).revision(),REMOTE_ID).andExpect(status().isOk());
+        await().atMost(Duration.ofSeconds(6)).until(() -> "ROLE_OR_TOOL_CONTRACT_INVALID".equals(runs.get(task).error()));
+        verify(tools,never()).prepare(any(),any());
+        verify(tools,never()).execute(any(),any(),anyMap());
+    }
+
+    @Test void leavesUnresolvedDiagnosisInReview() throws Exception {
+        String task = planningTask(completed(false).replace("\"needs_human_review\":false","\"needs_human_review\":true"));
+        requestPlan(task,runs.get(task).revision(),REMOTE_ID).andExpect(status().isConflict());
+        assertEquals("NEEDS_HUMAN",runs.get(task).state());
+        verifyNoInteractions(model,tools);
+    }
+
+    private String planningTask() throws Exception {
+        return planningTask(completed(false));
+    }
+
+    private String planningTask(String report) throws Exception {
+        String id=UUID.randomUUID().toString();
+        var skill=skills.find("service-restart");
+        var run=runs.create(id,ownerId,UUID.randomUUID().toString(),"Investigate fixture",skill.id(),
+                String.valueOf(skills.status().get("catalogFingerprint")),data.encode(skill),
+                data.encode(List.of(new Probe("ServiceRestartTool",Map.of("serviceName","fixture")))));
+        runs.pause(id,run.execution(),"NEEDS_HUMAN","DIAGNOSIS_NEEDS_EVIDENCE");
+        start(id,owner).andExpect(jsonPath("$.data.status").value("RUNNING"));
+        snapshot=report;
+        read(id,owner).andExpect(jsonPath("$.data.status").value("COMPLETED"));
+        return id;
+    }
+
+    private Plan restartPlan(String unit) {
+        return new Plan("Recover service",List.of(new Step("ServiceRestartTool",Map.of("serviceName",unit),"active")),
+                List.of(new Probe("SystemdTool",Map.of("operation","status","serviceName","fixture.service"))),List.of("stop on mismatch"));
+    }
+
+    private void stubPlanning(Plan plan) {
+        when(tools.writes(any())).thenAnswer(call -> "ServiceRestartTool".equals(((Probe)call.getArgument(0)).tool()));
+        when(tools.observe(any(),any(),anyString())).thenAnswer(call ->
+                new Evidence(call.getArgument(2),((Probe)call.getArgument(1)).tool(),"fixture observation"));
+        when(tools.prepare(any(),any())).thenReturn(new TeamToolGateway.Prepared(
+                plan,List.of(Map.of("success",true)),List.of(Map.of()),System.currentTimeMillis()+60000));
+        when(tools.resources(any())).thenReturn(Set.of("fixture"));
+        when(tools.execute(any(),any(),anyMap())).thenReturn(Map.of("success",true,"verifyOutcome","VERIFIED"));
+        when(model.call(anyString(),any(),any())).thenAnswer(call -> new ModelReply(data.encode(switch ((String)call.getArgument(0)) {
+            case "DIAGNOSIS" -> new Diagnosis("Corroborated",List.of("pre-1","pre-2"),false);
+            case "PLANNER" -> plan;
+            case "VERIFIER" -> new Verification("Service active",List.of("post-1"),"VERIFIED");
+            default -> throw new AssertionError();
+        }),"fixture",1));
+    }
+
+    private org.springframework.test.web.servlet.ResultActions requestPlan(String task,int revision,String diagnosticRunId) throws Exception {
+        var request=post("/api/agent-teams/" + task + "/consilium/plan").contentType("application/json")
+                .content(data.encode(Map.of("revision",revision,"diagnosticRunId",diagnosticRunId)));
+        return mvc.perform(IntegrationTestSupport.withSession(request,owner));
+    }
 
     @Test void bindsTheApprovedUnitAndPersistsTheAuditAfterRefresh() throws Exception {
         String task = task("fixture");
@@ -158,7 +264,8 @@ class TeamConsiliumIntegrationTest extends IntegrationTestBase {
     private String completed(boolean writeEnabled) {
         return """
                {"run_id":"%s","source":"live","status":"passed","report":{"kernel":{"write_enabled":%s,"role_acl_enabled":true},
-               "final":{"observed_target":{"unit":"fixture.service"},"write_authorized":false,
+               "final":{"observed_target":{"unit":"fixture.service","status":"failed"},"write_authorized":false,
+               "cause_status":"supported","needs_human_review":false,
                "summary":"Parent path is a file","evidence_refs":["E3"],"proposed_plan":"not imported"}},
                "events":[{"event":"EVIDENCE","evidence":{"id":"E3","facts":{"errno":20,"authorization":"sensitive"}}}]}
                """.formatted(REMOTE_ID, writeEnabled);

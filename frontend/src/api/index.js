@@ -176,6 +176,7 @@ export const retryAgentTeamEvidence = (id, payload) => request.post(`/api/agent-
 export const getTeamConsilium = (id, signal) => request.get(`/api/agent-teams/${id}`, { params: { diagnosis: 'consilium' }, signal, silent: true })
 export const startTeamConsilium = id => request.post(`/api/agent-teams/${id}/consilium`)
 export const cancelTeamConsilium = id => request.post(`/api/agent-teams/${id}/consilium/cancel`)
+export const planTeamConsilium = (id, payload) => request.post(`/api/agent-teams/${id}/consilium/plan`, payload)
 // DELIVERY: 死封装/无挂载页 — 见 docs/deployment/交付API白名单.md
 export const pauseTask = (taskId) => request.post(`/log/pause/${taskId}`)
 export const resumeTask = (taskId) => request.post(`/log/resume/${taskId}`)

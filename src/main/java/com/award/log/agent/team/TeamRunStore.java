@@ -161,6 +161,17 @@ public class TeamRunStore {
             return newWindow(row(id),"COLLECTING",actor,"HUMAN_EVIDENCE_RETRY",Map.of("reason",reason,"externalEffectsReviewed",reconciled,"observations",data.tree(probes)));
         });
     }
+    public Run planFromConsilium(String id, int revision, String actor, TeamConsiliumDiagnosis.Handoff handoff){
+        return locked(id, () -> {
+            Run run = row(id);
+            if (!Set.of("WAITING_APPROVAL","NEEDS_HUMAN").contains(run.state()) || run.revision()!=revision
+                    || run.revision()>100 || run.remainingMs()<100 || run.modelCalls()+3>maxCalls || run.writeStarted()) {
+                throw new IllegalStateException("Team run cannot start a new Consilium plan");
+            }
+            jdbc.update("UPDATE ops_team_run SET plan_json=NULL,plan_hash=NULL,diagnosis_json=NULL,evidence_json=NULL WHERE run_id=?", id);
+            return newWindow(row(id),"COLLECTING",actor,"CONSILIUM_HANDOFF",handoff);
+        });
+    }
     public Run cancel(String id,String actor){
         return locked(id,()->{Run run=row(id);if(Set.of("COMPLETED","CANCELLED").contains(run.state())
                 ||"NEEDS_HUMAN".equals(run.state())&&"CANCELLED_AFTER_WRITE_INTENT".equals(run.error()))return run;

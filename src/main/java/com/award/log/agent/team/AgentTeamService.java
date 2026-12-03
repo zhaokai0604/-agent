@@ -94,9 +94,25 @@ public class AgentTeamService {
         var run=store.retryEvidence(id,revision,data.encode(probes),data.redact(reason),actor,reconciled);
         approvals.remove(id);submit(run,false,null);return store.get(id);
     }
+    public TeamRunStore.Run planFromConsilium(TeamRunStore.Run current, int revision, String actor,
+                                             TeamConsiliumDiagnosis.Handoff handoff) {
+        String id = current.id();
+        if (current.revision() != revision
+                || workers.values().stream().anyMatch(w -> w.run().id().equals(id) && w.running().get())) {
+            throw new IllegalStateException("Previous worker must exit before Consilium handoff");
+        }
+        var run = store.planFromConsilium(id, revision, actor, handoff);
+        approvals.remove(id);
+        submit(run, false, null, handoff);
+        return store.get(id);
+    }
     private void submit(TeamRunStore.Run run,boolean execute,TeamToolGateway.Prepared prepared){
+        submit(run, execute, prepared, null);
+    }
+    private void submit(TeamRunStore.Run run,boolean execute,TeamToolGateway.Prepared prepared,
+                        TeamConsiliumDiagnosis.Handoff handoff){
         var running=new java.util.concurrent.atomic.AtomicBoolean();
-        FutureTask<Void> future=new FutureTask<>(()->{running.set(true);try{work(run,execute,prepared);return null;}finally{running.set(false);}});
+        FutureTask<Void> future=new FutureTask<>(()->{running.set(true);try{work(run,execute,prepared,handoff);return null;}finally{running.set(false);}});
         if(workers.putIfAbsent(run.execution(),new Worker(run,future,running))!=null)return;
         if(closing){workers.remove(run.execution());future.cancel(true);store.pause(run.id(),run.execution(),"NEEDS_HUMAN","RUNTIME_SHUTDOWN");return;}
         try{executor.execute(future);}catch(RuntimeException rejected){workers.remove(run.execution());future.cancel(true);store.pause(run.id(),run.execution(),"NEEDS_HUMAN","QUEUE_REJECTED");}
@@ -118,13 +134,14 @@ public class AgentTeamService {
         for(String id:ids){if(!known.containsKey(id))throw new TeamFailure("EVIDENCE_REFERENCE_UNKNOWN");sources.add(known.get(id).source());}
         if(sources.size()<min)throw new TeamFailure("EVIDENCE_INSUFFICIENT");
     }
-    private void work(TeamRunStore.Run initial,boolean execute,TeamToolGateway.Prepared prepared){
+    private void work(TeamRunStore.Run initial,boolean execute,TeamToolGateway.Prepared prepared,
+                      TeamConsiliumDiagnosis.Handoff handoff){
         try{
             if(!store.claim(initial))return;
             try(var pin=skills.pinRun(initial.id(),String.valueOf(initial.userId()))){
                 if(!initial.release().equals(String.valueOf(skills.status().get("catalogFingerprint"))))throw new IllegalStateException("Pinned release changed");
                 var skill=data.decode(initial.skillJson(),YamlSkillDefinition.class);
-                if(execute)execute(initial,prepared,skill);else plan(initial,skill);
+                if(execute)execute(initial,prepared,skill);else plan(initial,skill,handoff);
             }
         }catch(RuntimeException error){
             String code=closing?"RUNTIME_SHUTDOWN":Thread.currentThread().isInterrupted()?"EXECUTION_INTERRUPTED":error instanceof TeamFailure failure?failure.code:error instanceof IllegalArgumentException?"ROLE_OR_TOOL_CONTRACT_INVALID":"ROLE_TOOL_OR_BUDGET_FAILED";
@@ -132,21 +149,34 @@ public class AgentTeamService {
             store.pause(initial.id(),initial.execution(),"NEEDS_HUMAN",code);
         }finally{workers.remove(initial.execution());}
     }
-    private void plan(TeamRunStore.Run run,YamlSkillDefinition skill){
+    private void plan(TeamRunStore.Run run,YamlSkillDefinition skill,TeamConsiliumDiagnosis.Handoff handoff){
         run=phase(run,"COLLECTING",Map.of());
-        var evidence=collect(run,probes(run),"pre-");store.evidence(run,evidence);
+        var observations=probes(run);
+        if (handoff != null) {
+            observations=new ArrayList<>(observations);
+            observations.removeIf(probe -> "SystemdTool".equals(probe.tool()));
+            observations.add(new Probe("SystemdTool", Map.of("operation","status","serviceName",handoff.targetUnit())));
+        }
+        var evidence=collect(run,observations,"pre-");store.evidence(run,evidence);
         Plan plan;
         if(run.planJson()==null){
             run=phase(run,"DIAGNOSING",Map.of());
-            var diagnosis=data.decode(ask(run,"DIAGNOSIS",Map.of("goal",run.goal(),"skill",skill,"evidence",evidence)).json(),Diagnosis.class);
+            var input = new LinkedHashMap<String,Object>(Map.of("goal",run.goal(),"skill",skill,"evidence",evidence));
+            if (handoff != null) input.put("consiliumEvidence",handoff);
+            var diagnosis=data.decode(ask(run,"DIAGNOSIS",Map.copyOf(input)).json(),Diagnosis.class);
             if(diagnosis.summary()==null||diagnosis.summary().isBlank())throw new TeamFailure("DIAGNOSIS_EMPTY");
             if(diagnosis.needsMoreEvidence())throw new TeamFailure("DIAGNOSIS_NEEDS_EVIDENCE");
             references(diagnosis.evidenceIds(),evidence,skill.minIndependentSignals());
             run=phase(run,"PLANNING",Map.of("diagnosis_json",data.safe(diagnosis)));
-            var verificationTools=skill.tools().stream().filter(com.award.log.security.effect.ToolOperationPolicy::isReadOnlyOnlyTool).toList();
-            plan=data.decode(ask(run,"PLANNER",Map.of("goal",run.goal(),"skill",skill,"evidence",evidence,"diagnosis",diagnosis,"verificationTools",verificationTools)).json(),Plan.class);
+            var verificationTools=skill.tools().stream().filter(tool ->
+                    com.award.log.security.effect.ToolOperationPolicy.isReadOnlyOnlyTool(tool)
+                            || handoff != null && "SystemdTool".equals(tool)).toList();
+            input.put("diagnosis",diagnosis);
+            input.put("verificationTools",verificationTools);
+            plan=data.decode(ask(run,"PLANNER",input).json(),Plan.class);
         }else plan=data.decode(run.planJson(),Plan.class);
         tools.validate(plan,skill);
+        if (handoff != null) validateHandoffPlan(plan,handoff.targetUnit());
         // Human plans use the same evidence floor and cannot authorize arbitrary tools.
         if(evidence.stream().map(Evidence::source).distinct().count()<skill.minIndependentSignals())throw new TeamFailure("EVIDENCE_INSUFFICIENT");
         String encoded=data.encode(plan);run=phase(run,"PREVIEWING",Map.of("plan_json",encoded,"plan_hash",ConfirmTokenHmac.hashPreview(encoded)));
@@ -156,6 +186,26 @@ public class AgentTeamService {
             var waiting=store.pause(run.id(),run.execution(),"WAITING_APPROVAL",null);
             if("WAITING_APPROVAL".equals(waiting.state()))approvals.put(run.id(),new Bundle(waiting.revision(),waiting.planHash(),prepared));
         }
+    }
+    private void validateHandoffPlan(Plan plan, String targetUnit) {
+        // The restart tool lowercases the service name and removes every ".service" occurrence.
+        boolean exactRestartTarget = targetUnit.equals(targetUnit.toLowerCase(Locale.ROOT))
+                && targetUnit.indexOf(".service") == targetUnit.length() - ".service".length();
+        for (Step step : plan.steps()) {
+            if (tools.writes(step.probe()) && (!"ServiceRestartTool".equals(step.tool())
+                    || !exactRestartTarget || !targetsUnit(step.probe(),targetUnit))) {
+                throw new IllegalArgumentException("Consilium plan write targets a different service");
+            }
+        }
+        if (plan.verification().stream().noneMatch(probe -> "SystemdTool".equals(probe.tool())
+                && "status".equals(probe.parameters().get("operation"))
+                && targetsUnit(probe,targetUnit))) {
+            throw new IllegalArgumentException("Consilium plan requires verification of the diagnosed service");
+        }
+    }
+    private boolean targetsUnit(Probe probe, String targetUnit) {
+        return probe.parameters().get("serviceName") instanceof String name
+                && targetUnit.equals(TeamConsiliumDiagnosis.unitName(name));
     }
     private void execute(TeamRunStore.Run run,TeamToolGateway.Prepared prepared,YamlSkillDefinition skill){
         if(prepared==null)throw new IllegalStateException("No in-process approval binding");

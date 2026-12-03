@@ -22,6 +22,9 @@
         </li></ul>
       </details>
       <el-button link type="primary" @click="downloadAudit">下载诊断审计</el-button>
+      <el-button v-if="canRequestPlan" type="primary" :loading="planning" @click="emit('request-plan', diagnosis.audit.run_id)">
+        采纳诊断并生成预案
+      </el-button>
     </template>
     <p v-if="connectionIssue">暂时无法读取诊断状态，正在重试。</p>
   </section>
@@ -31,7 +34,8 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { cancelTeamConsilium, getTeamConsilium, startTeamConsilium } from '../../api'
 
-const props = defineProps({ runId: { type: String, required: true } })
+const props = defineProps({ runId: { type: String, required: true }, planAvailable: Boolean, planning: Boolean })
+const emit = defineEmits(['request-plan'])
 const diagnosis = ref(null)
 const busy = ref(false)
 const connectionIssue = ref(false)
@@ -50,6 +54,9 @@ const labels = {
 }
 const isActive = computed(() => active.has(diagnosis.value?.status))
 const result = computed(() => diagnosis.value?.audit?.report?.final)
+const canRequestPlan = computed(() => props.planAvailable && diagnosis.value?.enabled
+  && result.value?.cause_status === 'supported' && result.value?.observed_target?.status === 'failed'
+  && result.value?.needs_human_review === false && result.value?.evidence_refs?.length)
 const events = computed(() => diagnosis.value?.audit?.events || [])
 const evidence = computed(() => events.value.filter(event => event.evidence).map(event => event.evidence))
 const reviews = computed(() => events.value.filter(event => event.message).map(event => event.message))

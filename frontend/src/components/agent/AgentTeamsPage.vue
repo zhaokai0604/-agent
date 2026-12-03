@@ -23,7 +23,9 @@
         <el-alert v-if="run.errorCode" type="warning" :closable="false" :title="errorLabel(run.errorCode)" />
         <el-alert v-if="run.state === 'NEEDS_HUMAN' && run.writeStarted" type="warning" :closable="false" title="此任务已记录写入意图。停止任务不代表外部操作已撤销，请核对回执和实际状态后再接管。" />
         <h3 v-if="run.diagnosis">诊断交接</h3><p v-if="run.diagnosis">{{ run.diagnosis.summary }}</p>
-        <TeamConsiliumDiagnosis :key="run.runId" :run-id="run.runId" />
+        <TeamConsiliumDiagnosis :key="run.runId" :run-id="run.runId"
+          :plan-available="run.skillId === 'service-restart' && ['WAITING_APPROVAL', 'NEEDS_HUMAN'].includes(run.state) && !run.writeStarted"
+          :planning="busy" @request-plan="planFromConsilium" />
         <template v-if="run.plan"><h3>处置计划</h3><p>{{ run.plan.summary }}</p>
           <ol><li v-for="(step, i) in run.plan.steps" :key="i"><strong>{{ step.tool }}</strong>：{{ step.expectedOutcome }}<pre>{{ pretty(step.parameters) }}</pre></li></ol>
           <p>停止条件：{{ run.plan.stopConditions.join('；') }}</p>
@@ -53,7 +55,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ElMessage } from 'element-plus'
-import { listAgentTeams, getAgentTeamSkills, getAgentTeam, startAgentTeam, approveAgentTeam, editAgentTeamPlan, cancelAgentTeam, retryAgentTeamEvidence } from '../../api'
+import { listAgentTeams, getAgentTeamSkills, getAgentTeam, startAgentTeam, approveAgentTeam, editAgentTeamPlan, cancelAgentTeam, retryAgentTeamEvidence, planTeamConsilium } from '../../api'
 import { canSubmitTeamDraft, teamApprovalChanged, teamPollRetryDelay } from '../../utils/teamRevision.js'
 import TeamConsiliumDiagnosis from './TeamConsiliumDiagnosis.vue'
 const skills = ref([]), skillId = ref(''), goal = ref(''), probesText = ref('[]'), history = ref([]), run = ref(null)
@@ -107,6 +109,10 @@ function captureEvidenceRevision () { if (evidenceRevision.value === null) evide
 function edit () { const current = run.value; if (!canSubmitTeamDraft(planRevision.value, current)) return; return action(() => editAgentTeamPlan(current.runId,{revision:planRevision.value,plan:JSON.parse(planText.value),reason:reason.value,externalEffectsReviewed:reviewed.value})) }
 function retryEvidence () { const current = run.value; if (!canSubmitTeamDraft(evidenceRevision.value, current)) return; return action(() => retryAgentTeamEvidence(current.runId,{revision:evidenceRevision.value,observations:JSON.parse(evidenceText.value),reason:reason.value,externalEffectsReviewed:reviewed.value})) }
 function cancel () { return action(() => cancelAgentTeam(run.value.runId)) }
+function planFromConsilium (diagnosticRunId) {
+  const { runId, revision } = run.value
+  return action(() => planTeamConsilium(runId, { revision, diagnosticRunId }))
+}
 onMounted(async () => { try { skills.value = await getAgentTeamSkills(); skillId.value = skills.value.find(s => s.id === 'temp-cleanup')?.id || skills.value[0]?.id || ''; suggestProbes(); await loadHistory(); if(history.value.length) await select(history.value[0].run_id) } catch { /* API reports the error */ } })
 onBeforeUnmount(stopPolling)
 </script>

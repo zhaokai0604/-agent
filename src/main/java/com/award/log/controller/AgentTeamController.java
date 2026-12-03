@@ -17,6 +17,7 @@ public class AgentTeamController {
     public record Approval(int revision,String planHash,String confirmCode) {}
     public record Edit(int revision,TeamProtocol.Plan plan,String reason,boolean externalEffectsReviewed) {}
     public record EvidenceRetry(int revision,List<TeamProtocol.Probe> observations,String reason,boolean externalEffectsReviewed) {}
+    public record ConsiliumPlan(int revision,String diagnosticRunId) {}
     private final AgentTeamService teams;
     private final RequestUserResolver users;
     private final SkillCatalogLoader skills;
@@ -38,6 +39,12 @@ public class AgentTeamController {
     }
     @PostMapping("/{id}/consilium/cancel") public Result<?> cancelConsilium(HttpServletRequest request,@PathVariable String id){
         return Result.success(consilium.cancel(owner(request,id)));
+    }
+    @PostMapping("/{id}/consilium/plan") public Result<?> planFromConsilium(HttpServletRequest request,
+            @PathVariable String id, @RequestBody ConsiliumPlan body) {
+        var run = owner(request,id);
+        var handoff = consilium.handoff(run,body.diagnosticRunId());
+        return Result.success(teams.view(teams.planFromConsilium(run,body.revision(),String.valueOf(user(request)),handoff)));
     }
     @PostMapping("/{id}/approve") public Result<?> approve(HttpServletRequest request,@PathVariable String id,@RequestBody Approval approval){
         owner(request,id);return Result.success(teams.view(teams.approve(id,approval.revision(),approval.planHash(),approval.confirmCode(),String.valueOf(user(request)))));

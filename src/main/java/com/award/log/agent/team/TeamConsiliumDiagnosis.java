@@ -12,6 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.io.IOException;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -30,6 +31,8 @@ public class TeamConsiliumDiagnosis {
     private final Set<String> allowedUnits;
 
     public record View(boolean enabled, String targetUnit, String status, JsonNode audit) {}
+    public record Handoff(String runId, String targetUnit, String summary, List<String> evidenceRefs,
+                          List<JsonNode> evidence) {}
     private record Attempt(String id, String unit, String remoteId, String state, Instant started, String audit) {}
 
     TeamConsiliumDiagnosis(JdbcTemplate jdbc, TeamDataPolicy data, ConsiliumDiagnosticClient client,
@@ -106,6 +109,36 @@ public class TeamConsiliumDiagnosis {
             }
         }
         return view(run, find(run.id()));
+    }
+
+    public Handoff handoff(TeamRunStore.Run run, String diagnosticRunId) {
+        Attempt current = find(run.id());
+        if (diagnosticRunId == null || !"service-restart".equals(run.skillId()) || current == null
+                || !"COMPLETED".equals(current.state()) || current.audit() == null
+                || !Objects.equals(current.unit(), target(run))
+                || !Objects.equals(current.remoteId(), diagnosticRunId)) {
+            throw new IllegalStateException("Consilium report is not current for this task");
+        }
+        JsonNode audit = data.tree(current.audit());
+        JsonNode result = audit.path("report").path("final");
+        String summary = result.path("summary").asText();
+        if (!"supported".equals(result.path("cause_status").asText())
+                || !"failed".equals(result.path("observed_target").path("status").asText())
+                || result.path("needs_human_review").asBoolean(true)
+                || summary.isBlank() || result.path("evidence_refs").isEmpty()
+                || !validReferences(audit, result)) {
+            throw new IllegalStateException("Consilium report does not support a scoped handoff");
+        }
+        var refs = new ArrayList<String>();
+        result.path("evidence_refs").forEach(ref -> refs.add(ref.asText()));
+        var evidence = new ArrayList<JsonNode>();
+        for (JsonNode event : audit.path("events")) {
+            JsonNode item = event.path("evidence");
+            if (refs.contains(item.path("id").asText())) evidence.add(item);
+        }
+        var handoff = new Handoff(current.remoteId(), current.unit(), summary, List.copyOf(refs), List.copyOf(evidence));
+        data.bounded(data.safe(handoff), 18000);
+        return handoff;
     }
 
     private void refresh(String runId, Attempt current) {
@@ -206,7 +239,7 @@ public class TeamConsiliumDiagnosis {
         return unit != null && allowedUnits.contains(unit) ? unit : null;
     }
 
-    private static String unitName(String raw) {
+    static String unitName(String raw) {
         raw = raw.strip();
         String name = raw.endsWith(".service") ? raw : raw + ".service";
         return name.matches("[A-Za-z0-9][A-Za-z0-9_.@-]{0,118}\\.service") ? name : null;
