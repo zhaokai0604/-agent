@@ -369,7 +369,7 @@ public class LogAnalysisController {
         if (original == null || original.isBlank()) {
             return "upload.log";
         }
-        String normalized = Paths.get(original).getFileName().toString();
+        String normalized = Paths.get(original.replace('\\', '/')).getFileName().toString();
         String sanitized = normalized.replaceAll("[\\r\\n\\\\/]+", "_");
         if (sanitized.contains("..")) {
             sanitized = sanitized.replace("..", "_");
