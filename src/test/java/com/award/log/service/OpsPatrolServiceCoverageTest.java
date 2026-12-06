@@ -163,7 +163,7 @@ class OpsPatrolServiceCoverageTest {
             @SuppressWarnings("unchecked")
             List<Map<String, Object>> rows = ReflectionTestUtils.invokeMethod(service, "scanDiskHotspots");
             assertNotNull(rows);
-            assertTrue(rows.stream().anyMatch(row -> child.toString().equals(row.get("path"))));
+            assertTrue(rows.stream().anyMatch(row -> child.equals(Path.of((String) row.get("path")))));
             @SuppressWarnings("unchecked")
             List<Map<String, Object>> cached = ReflectionTestUtils.invokeMethod(service, "scanDiskHotspots");
             assertEquals(rows, cached);

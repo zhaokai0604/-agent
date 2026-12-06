@@ -7,9 +7,11 @@ import com.award.log.collector.impl.KafkaLogProducer;
 import com.award.log.security.signal.SecuritySignalService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.core.env.MapPropertySource;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import javax.sql.DataSource;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -25,11 +27,13 @@ class LogCollectorConfigTest {
         var checkpoints = temp.resolve("checkpoints");
         var context = new org.springframework.context.annotation.AnnotationConfigApplicationContext();
         try {
-            org.springframework.test.context.support.TestPropertySourceUtils.addInlinedPropertiesToEnvironment(context,
-                    "log.collector.enabled=true", "log.collector.file.path=" + source,
-                    "log.collector.file.checkpoint-directory=" + checkpoints,
-                    "log.pipeline.collector.start-at-eof=false", "log.collector.network.enabled=false",
-                    "log.collector.db.enabled=false");
+            context.getEnvironment().getPropertySources().addFirst(new MapPropertySource("collector-test", Map.of(
+                    "log.collector.enabled", "true",
+                    "log.collector.file.path", source.toString(),
+                    "log.collector.file.checkpoint-directory", checkpoints.toString(),
+                    "log.pipeline.collector.start-at-eof", "false",
+                    "log.collector.network.enabled", "false",
+                    "log.collector.db.enabled", "false")));
             context.registerBean(DataSource.class, () -> mock(DataSource.class));
             context.registerBean(SecuritySignalService.class, () -> mock(SecuritySignalService.class));
             context.register(LogCollectorConfig.class); context.refresh();
