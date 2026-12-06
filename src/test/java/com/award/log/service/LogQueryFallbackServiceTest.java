@@ -34,10 +34,10 @@ class LogQueryFallbackServiceTest {
     }
 
     @Test
-    void queryRecentShouldReturnEmptyOnFailure() {
+    void queryRecentShouldPropagateDatabaseFailure() {
         when(detailMapper.selectRecentDetails(anyInt(), any(), any(), any(), anyInt()))
                 .thenThrow(new RuntimeException("db down"));
 
-        assertTrue(service.queryRecent(1, null, null, null, 10).isEmpty());
+        assertThrows(RuntimeException.class, () -> service.queryRecent(1, null, null, null, 10));
     }
 }

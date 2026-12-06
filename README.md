@@ -18,7 +18,7 @@ Plan → Preview → Approval → Execute → Verify → Recover → Audit
 | 当前阶段 | 单机版本，主线是把五个场景的闭环做实；多机联邦、扫描包暂不在架构范围内 |
 | 验收清单 | [`docs/product/V1-产品化封口清单.md`](docs/product/V1-产品化封口清单.md) |
 | 场景对照 | [`docs/product/五场景受控处置闭环对照表.md`](docs/product/五场景受控处置闭环对照表.md) |
-| 最近一次工程验证（2026-10-29） | `mvn verify` 通过（1235 用例，0 失败，0 错误，1 跳过；JaCoCo 指令覆盖率 80.8804%，151,358 / 187,138）；前端 9/9 测试与构建通过；Golden Path 和麒麟目标机验收尚未在本次更新后重跑 |
+| 最近一次本地工程验证（2026-12-06，Windows） | `mvn verify` 通过（1294 用例，0 失败，0 错误，6 跳过，JaCoCo 指令覆盖率 81.1355%）；前端 9/9 测试与构建通过。Golden Path 和麒麟目标机验收本轮未重跑。 |
 | 后端 | Java 17、Spring Boot、MyBatis、Spring AI |
 | 前端 | Vue 3、Vite、Element Plus、ECharts |
 | 数据库 | MySQL 8 默认；MariaDB 可通过配置切换 |
@@ -279,17 +279,23 @@ Golden Path 脚本覆盖：健康检查 → 平台验收 → 安全自检 → �
 
 ## 构建与测试
 
-后端：
+从仓库根目录执行后端检查。使用 JDK 17，JaCoCo 指令覆盖率门槛为 80%。
 
 ```powershell
-mvn verify        # 含 JaCoCo 80% 覆盖率门禁
-cd frontend
+mvn --batch-mode --no-transfer-progress verify
+```
+
+进入 `frontend/` 后，使用 Node.js 22.12 或更新的 22.x 版本，按锁文件安装依赖并验证前端。
+
+```powershell
+npm ci
+npm test
 npm run build
 ```
 
-JaCoCo 报告：`target/site/jacoco/index.html`。
+[GitHub Actions CI](.github/workflows/ci.yml) 在分支推送和 PR 上运行 `Backend verify` 与 `Frontend test and build`。后端作业归档 Surefire XML 和 JaCoCo 报告。构建通过后，相应作业提供可下载的应用 JAR 或前端 `dist/`，均可追溯到该次运行的提交。在本地可打开 `target/site/jacoco/index.html` 查看覆盖率。
 
-测试使用 H2 和测试配置，不要求本地启动完整中间件。生产环境仍需按实际部署方式配置数据库、模型和可选组件。
+后端测试使用 H2 和测试配置。部署变更应在对应环境运行 Golden Path。交付到麒麟时还要记录目标机验收结果。验收记录注明提交 SHA、平台和结果，命令见[验证记录](#验证记录)。
 
 ## 排障
 
@@ -322,3 +328,4 @@ JaCoCo 报告：`target/site/jacoco/index.html`。
 - 工具 operation 权限统一维护在 `ToolOperationPolicy`，不要在控制器、前端和 Prompt 中各自新增写工具集合。
 - 修改端口、环境变量、启动步骤时，同步更新本文档。
 - 生成物、缓存、日志、测试结果和本地运行目录不进入仓库。
+- 交付时记录提交 SHA、CI 运行和目标环境验收结果。源码包用 `git archive --format=zip -o threshcore-source.zip <commit>` 按交付提交生成，JAR 和前端构建从同一提交的 CI 运行下载。
