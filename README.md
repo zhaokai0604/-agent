@@ -293,11 +293,11 @@ npm test
 npm run build
 ```
 
-[GitHub Actions CI](.github/workflows/ci.yml) 在分支推送和 PR 上运行 `Backend verify` 与 `Frontend test and build`。后端作业通过 Google Cloud 托管的 Maven Central 镜像解析依赖，并归档 Surefire XML 和 JaCoCo 报告。构建通过后，相应作业提供可下载的应用 JAR 或前端 `dist/`，均可追溯到该次运行的提交。在本地可打开 `target/site/jacoco/index.html` 查看覆盖率。
+[GitHub Actions CI](.github/workflows/ci.yml) 在分支推送和 PR 上运行 `Backend verify` 与 `Frontend test and build`。后端作业在 Windows 执行完整回归，前端作业在 Ubuntu 上构建。后端作业通过 Google Cloud 托管的 Maven Central 镜像解析依赖，并归档 Surefire XML 和 JaCoCo 报告。构建通过后，相应作业提供可下载的应用 JAR 或前端 `dist/`，均可追溯到该次运行的提交。在本地可打开 `target/site/jacoco/index.html` 查看覆盖率。
 
 上传日志时，任务记录只保留文件名，Windows 和 Linux 均识别客户端提交的两种路径分隔符。
 
-后端测试使用 H2 和测试配置。部署变更应在对应环境运行 Golden Path。交付到麒麟时还要记录目标机验收结果。验收记录注明提交 SHA、平台和结果，命令见[验证记录](#验证记录)。
+后端测试使用 H2 和测试配置，MCP 分发测试使用模型替身。Ubuntu 的后端全量回归待补 Windows 专用测试的平台隔离，进展见 [Ubuntu 基线](https://github.com/zhaokai0604/-agent/actions/runs/47667764868)。部署变更应在对应环境运行 Golden Path。交付到麒麟时还要记录目标机验收结果。验收记录注明提交 SHA、平台和结果，命令见[验证记录](#验证记录)。
 
 ## 排障
 

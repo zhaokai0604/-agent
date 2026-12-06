@@ -1,8 +1,10 @@
 package com.award.log.integration;
 
+import com.award.log.service.AiDiagnosisService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
@@ -11,6 +13,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 import java.util.UUID;
 
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -42,6 +46,9 @@ class McpDispatchIntegrationTest extends IntegrationTestBase {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @MockBean
+    private AiDiagnosisService aiDiagnosisService;
+
     private MockHttpSession session;
 
     @BeforeEach
@@ -52,6 +59,7 @@ class McpDispatchIntegrationTest extends IntegrationTestBase {
 
     @Test
     void dispatchReadProbeTools() throws Exception {
+        when(aiDiagnosisService.generateDiagnosisFromFullResult(anyList())).thenReturn("集成测试诊断");
         for (String toolName : READ_PROBE_TOOLS) {
             mockMvc.perform(IntegrationTestSupport.withSession(
                             post("/api/mcp/execute")
