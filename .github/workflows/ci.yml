@@ -26,7 +26,11 @@ jobs:
             pom.xml
             .github/maven-settings.xml
       - name: Test, package, and check coverage
-        run: mvn --batch-mode --no-transfer-progress --settings .github/maven-settings.xml verify
+        run: |
+          # Use the runner's long path instead of the Windows profile's short TEMP alias.
+          $tempDir = (New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'threshcore-jvm') -Force).FullName
+          $env:JAVA_TOOL_OPTIONS = "$env:JAVA_TOOL_OPTIONS `"-Djava.io.tmpdir=$tempDir`"".Trim()
+          mvn --batch-mode --no-transfer-progress --settings .github/maven-settings.xml verify
       - name: Upload test and coverage reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
